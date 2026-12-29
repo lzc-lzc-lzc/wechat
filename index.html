@@ -1,18 +1,307 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>wechat</title>
-  <style>
-    body { max-width: 42rem; margin: 6rem auto; padding: 0 1.25rem; font: 1rem/1.7 system-ui, sans-serif; }
-    h1 { line-height: 1.2; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090c13">
+<title>霭崂村 · 陈诺的手机</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:radial-gradient(ellipse at 50% 15%,#1c2b3e,#0b101b 64%,#05070b);display:grid;place-items:center;color:#f7fbff;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+button{color:inherit;background:none;font:inherit;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid #a4dcff;outline-offset:3px}
+svg{display:block;fill:currentColor;pointer-events:none}
+button>*{pointer-events:none}
+#phone{width:100%;height:100vh;height:100dvh;position:relative;isolation:isolate;overflow:hidden;container-type:size;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#0a0e16}
+@media(min-width:550px),(orientation:landscape){
+ #phone{width:min(100vw,52vh,490px);width:min(100vw,52dvh,490px);box-shadow:0 0 75px #0009}
+}
+#shell{
+ --u:min(.14084507cqw,.087cqh);
+ --top:env(safe-area-inset-top,0px);
+ --bottom:env(safe-area-inset-bottom,0px);
+ position:absolute;inset:0;font-size:calc(18 * var(--u));line-height:1.3
+}
+@media(orientation:landscape){#shell{--top:0px;--bottom:0px}}
+.layer{position:absolute;inset:0;overflow:hidden}
+#status{position:absolute;z-index:3;top:var(--top);width:100%;height:calc(54 * var(--u));display:flex;align-items:center;justify-content:space-between;padding:0 3%;font-weight:600;font-size:calc(19 * var(--u));pointer-events:none}
+#archive{pointer-events:auto;display:flex;align-items:center;justify-content:center;position:absolute;left:50%;transform:translateX(-50%);border-radius:999px;gap:calc(11 * var(--u));width:calc(116 * var(--u));height:calc(37 * var(--u));background:#080b10e6;border:1px solid #ffffff12;line-height:1;font-size:calc(16 * var(--u));font-weight:500}
+#archive:before{content:"";position:absolute;inset:calc(-16 * var(--u)) 0}
+#archive svg{width:calc(21 * var(--u));height:auto;color:#adbecb}
+#archive i{height:calc(15 * var(--u));width:1px;background:#ffffff52}
+#signal{width:calc(102 * var(--u));height:auto}
+#lock{background:radial-gradient(ellipse 50% 90% at 50% 18%,#1a2333 0%,#101520 47%,#090c13 79%,#08090e 100%);touch-action:none;z-index:2;will-change:transform;cursor:grab}
+#lock.dragging{cursor:grabbing}
+#lock *{touch-action:none}
+.clock{display:grid;justify-items:center;position:absolute;top:calc(var(--top) + 6.25cqh);width:100%;color:#cfd6df}
+.clock .padlock{width:calc(22 * var(--u));height:calc(23 * var(--u));opacity:.93}
+.date{margin-top:calc(15 * var(--u));font-size:calc(21 * var(--u));font-weight:400;white-space:nowrap}
+.digits{color:#eff3fa;width:calc(216 * var(--u));height:auto;margin-top:calc(15 * var(--u))}
+.notifications{position:absolute;left:3.25%;right:3.25%;top:calc(var(--top) + max(19.35cqh, 6.25cqh + 194 * var(--u)));display:grid;gap:calc(14 * var(--u));list-style:none;padding:0;margin:0}
+.notice{display:flex;align-items:center;gap:calc(16 * var(--u));background:linear-gradient(120deg,#202631f5,#222530e8);border-radius:calc(25 * var(--u));padding:calc(16 * var(--u)) calc(20 * var(--u));min-height:calc(92 * var(--u));box-shadow:inset 0 0 0 1px #ffffff0d,0 4px 12px #0002;animation:arrive .52s .3s cubic-bezier(.2,.95,.33,1.1) backwards}
+.notice+.notice{animation-delay:1.35s}
+@keyframes arrive{from{transform:translateY(-18%) scale(.96);opacity:0}to{opacity:1;transform:none}}
+.notice .icon{width:calc(56 * var(--u));height:calc(56 * var(--u));box-shadow:inset 0 1px #ffffff1a}
+.notice-copy{flex:1;min-width:0}
+.notice-head{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.notice strong{font-size:calc(19 * var(--u));font-weight:600}
+.notice small{font-size:calc(16 * var(--u));color:#a2a7b2}
+.notice p{margin:calc(5 * var(--u)) 0 0;font-size:calc(18 * var(--u));color:#dfe3ea}
+.lock-tools{position:absolute;display:flex;align-items:center;justify-content:space-between;bottom:calc(var(--bottom) + 3.22cqh);left:7%;right:7%}
+.round,#unlock{background:#ffffff21;border:1px solid #ffffff1a;border-radius:999px;display:grid;place-items:center}
+.round{width:calc(64 * var(--u));aspect-ratio:1}
+.round svg{width:56%;height:auto}
+.round:first-child svg{transform:rotate(39deg)}
+#light[aria-pressed=true]{background:#fff;color:#162031;box-shadow:0 0 35px #ffe6a644}
+#unlock{position:relative;font-size:calc(18 * var(--u));letter-spacing:.03em;padding:0 calc(24 * var(--u));height:calc(48 * var(--u));color:#eaedf1;border-color:#ffffff24;animation:invite 4s 2s ease-in-out infinite}
+#unlock:after{content:"";position:absolute;inset:calc(-17 * var(--u)) -6px}
+@keyframes invite{0%,17%,100%{transform:none}9%{transform:translateY(calc(-6 * var(--u)));background:#ffffff30}}
+#home{background:radial-gradient(ellipse 92% 64% at 33% 20%,#20364f91,transparent 72%),linear-gradient(150deg,#152438 0%,#111b2b 35%,#0b121e 64%,#080b12 97%);transform:scale(1.1);opacity:.3;will-change:transform,opacity}
+.weather{position:absolute;top:calc(var(--top) + 4.75cqh);left:4.225%;right:4.225%;height:calc(129 * var(--u));display:flex;justify-content:space-between;align-items:flex-start;padding:calc(20 * var(--u)) calc(25 * var(--u));border-radius:calc(32 * var(--u));background:linear-gradient(115deg,#1c3756cc,#121a2fbc);box-shadow:inset 0 0 0 1px #ffffff18,0 10px 24px #0003;color:#e8f1ff;font-size:calc(20 * var(--u));font-weight:500}
+.temperature{margin-top:calc(8 * var(--u));width:calc(78 * var(--u));color:white}
+.weather-date{font-size:calc(19 * var(--u));margin-top:calc(3 * var(--u))}
+#apps{position:absolute;top:calc(var(--top) + 4.75cqh + 161 * var(--u));left:2.85%;right:2.85%;display:grid;grid-template-columns:repeat(4,1fr);row-gap:calc(26 * var(--u))}
+.app{display:flex;align-items:center;flex-direction:column;gap:calc(8 * var(--u));justify-self:center}
+.label{font-size:calc(17.5 * var(--u));color:#e0e8f0;text-shadow:0 1px 4px #0008}
+.icon{position:relative;display:grid;place-items:center;flex-shrink:0;width:calc(90 * var(--u));height:calc(90 * var(--u));aspect-ratio:1;border-radius:24.5%;box-shadow:inset 0 1px 1px #ffffff23,inset 0 -1px 1px #0002,0 calc(10 * var(--u)) calc(22 * var(--u)) #0005;transition:filter .15s,transform .15s;color:#fff}
+.app:active .icon,.round:active,#unlock:active{transform:scale(.91);filter:brightness(.77)}
+.icon svg{width:60%;height:60%;min-height:0;min-width:0}
+.chat{background:linear-gradient(150deg,#2ada62,#06b960)}
+.shield{background:linear-gradient(#219ca2,#064f68)}
+.notes{background:linear-gradient(#ffdc65,#ffad15 27%,#edece8 27%,#fff 31%,#f4f5f2);overflow:hidden}
+.notes:before{content:"";position:absolute;top:27%;width:100%;border-top:calc(2 * var(--u)) dashed #c48b3988}
+.notes:after{content:"";width:70%;height:36%;position:absolute;top:40%;background:repeating-linear-gradient(#c8d4de 0 10%,transparent 10% 42%)}
+.photos{background:#fdfdfb}
+.photos svg{width:80%;height:80%}
+.call{background:linear-gradient(#63f47e,#1dba42)}
+.settings{background:linear-gradient(#949ba6,#5c626f)}
+.control{background:linear-gradient(#3e4654,#1e2330)}
+.badge{position:absolute;top:-9%;right:-9%;width:34%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:calc(18 * var(--u));font-weight:600;background:#ff3b30;color:#fff;box-shadow:0 2px 5px #0004}
+#dock{position:absolute;left:4.225%;right:4.225%;bottom:calc(var(--bottom) + 2.8cqh);height:calc(121 * var(--u));display:flex;align-items:center;justify-content:space-between;padding:0 calc(24 * var(--u));border-radius:calc(42 * var(--u));background:linear-gradient(130deg,#ffffff2b,#ffffff24);box-shadow:inset 0 0 0 1px #ffffff12,0 7px 24px #0004}
+#dock .icon{width:calc(87 * var(--u));height:calc(87 * var(--u))}
+#bar{position:absolute;bottom:calc(var(--bottom) + .52cqh);width:27%;height:calc(7 * var(--u));left:36.5%;border-radius:999px;background:#ffffff55}
+#bar:before{position:absolute;inset:-12px;content:""}
+#toast{position:absolute;z-index:5;bottom:calc(var(--bottom) + 2.8cqh + 142 * var(--u));left:4.225%;right:4.225%;text-align:center;padding:calc(17 * var(--u));border-radius:calc(23 * var(--u));background:#292d37f5;border:1px solid #ffffff21;pointer-events:none;opacity:0;transform:translateY(6px);transition:.22s}
+#toast.show{opacity:1;transform:none}
+dialog{color:#f5f7fc;background:#1c2330f7;padding:22px;border:1px solid #ffffff1f;border-radius:23px;max-width:min(85%,350px,44dvh);box-shadow:0 12px 55px #0009;font-size:15px}
+dialog::backdrop{background:#03070d99;backdrop-filter:blur(6px)}
+dialog h2{font-size:18px;margin:0}
+dialog p{line-height:1.75;color:#d4dce8}
+dialog small{color:#b3c2d6}
+dialog form{display:flex;gap:10px;margin-top:20px}
+dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>wechat</h1>
-    <p>欢迎访问。</p>
-  </main>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-shield" viewBox="0 0 60 60">
+<path d="M30 8 46 14V27Q46 44 30 52Q14 44 14 27V14Z" stroke="currentColor" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<circle cx="30" cy="27" r="7.6"/>
+</symbol>
+<symbol id="i-call" viewBox="0 0 60 60">
+<path d="M16 12Q13 12 13 16C14 33 27 47 44 48Q48 48 48 45V38L37 34L32 39Q24 35 20 27L25 22L22 12Z"/>
+</symbol>
+<symbol id="i-chat" viewBox="0 0 60 60">
+<path fill-rule="evenodd" d="M25 10C14 10 6 17 6 26Q6 34 14 39L12 45L19 41Q23 42 26 42C20 31 30 20 43 21Q39 10 25 10ZM16 21a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0M29 21a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0-4.6 0"/>
+<path fill-rule="evenodd" d="M41 24C32 24 26 29 26 36S33 48 41 48L46 47L52 50L50 45Q56 41 56 36C56 29 49 24 41 24ZM34 32a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0-3.8 0M44 32a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0-3.8 0"/>
+</symbol>
+<symbol id="i-control" viewBox="0 0 60 60">
+<path d="M15 20H45M15 39H45" stroke="currentColor" stroke-width="4"/><circle cx="25" cy="20" r="5.5"/><circle cx="35" cy="39" r="5.5"/>
+</symbol>
+<symbol id="i-settings" viewBox="0 0 60 60">
+<g transform="translate(4 4) scale(2.17)" stroke="#f0f3f9" stroke-width="1.6" stroke-linejoin="round" fill="none"><path d="M9.6 4.4 10.3 2h3.4l.7 2.4 1.5.6 2.2-1.2 2.2 2.3-1.2 2.1.6 1.5 2.3.7v3.2l-2.3.7-.6 1.5 1.2 2.1-2.2 2.3-2.2-1.2-1.5.6-.7 2.4h-3.4l-.7-2.4-1.5-.6-2.2 1.2-2.2-2.3 1.2-2.1-.6-1.5-2.3-.7v-3.2l2.3-.7.6-1.5-1.2-2.1 2.2-2.3L8.1 5Z"/><circle cx="12" cy="12" r="3.5"/></g>
+</symbol>
+<symbol id="i-photos" viewBox="0 0 60 60">
+<g opacity=".85"><rect x="20" y="3" width="20" height="34" rx="10" fill="#ffa623"/><rect x="23" y="20" width="34" height="20" rx="10" fill="#00b578" opacity=".9"/><rect x="20" y="23" width="20" height="34" rx="10" fill="#3578eb" opacity=".84"/><rect x="3" y="20" width="34" height="20" rx="10" fill="#f1424f" opacity=".88"/></g>
+</symbol>
+</defs>
+</svg>
+<main id="phone" aria-label="霭崂村 ARG · 陈诺的手机">
+<div id="shell">
+<header id="status">
+ <time>18:30</time>
+ <button id="archive" aria-label="打开游戏档案"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="rotate(-35 12 12)"><ellipse cx="12" cy="12" rx="7" ry="11" fill="none" stroke="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="5" stroke="currentColor" fill="none"/><circle cx="12" cy="12" r="3" fill="#788692"/></g></svg><i></i>档案</button>
+ <svg id="signal" viewBox="0 0 103 28" aria-label="信号满格，Wi-Fi，电量84%">
+ <rect x="1" y="16" width="4" height="6" rx="1"/><rect x="7" y="13" width="4" height="9" rx="1"/><rect x="13" y="10" width="4" height="12" rx="1"/><rect x="19" y="6" width="4" height="16" rx="1"/>
+ <path d="M33 11Q42.5 3 52 11M36.5 15Q42.5 10 48.5 15M40 19Q42.5 17 45 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+ <rect x="62" y="1.5" width="39" height="25" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="81.5" y="19" text-anchor="middle" font-size="15" font-family="Arial,sans-serif" font-weight="bold">84</text>
+ </svg>
+</header>
+<section id="home" class="layer" aria-label="手机桌面" inert aria-hidden="true">
+ <div class="weather">
+  <div>家中
+    <svg class="temperature" viewBox="0 0 79 58" aria-label="16度">
+     <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 15 3V53M57 14C54 -2 27 -5 28 31C28 62 59 59 59 37C59 18 34 17 29 34"/><circle stroke-width="3.4" cx="70" cy="9" r="6.5"/></g>
+    </svg>
+  </div>
+  <div class="weather-date">1月5日 星期二</div>
+ </div>
+ <div id="apps"></div>
+ <div id="dock" aria-label="常用应用"></div>
+ <button id="bar" aria-label="重新锁屏"></button>
+</section>
+<section id="lock" class="layer" aria-label="锁屏">
+ <div class="clock">
+  <svg class="padlock" viewBox="0 0 22 23" aria-hidden="true"><rect x="2" y="9" width="18" height="13.5" rx="2"/><path d="M6.8 10V6a4.2 4.2 0 0 1 8.4 0v4" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+  <div class="date">1月5日 星期二</div>
+  <svg class="digits" viewBox="0 0 216 74" aria-label="18:30">
+   <g fill="none" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 24 5V70"/>
+    <path d="M65 35C37 35 37 4 65 4S93 35 65 35C34 35 34 70 65 70S96 35 65 35Z"/>
+    <path d="M116 19C119 -3 156 -1 155 19Q154 32 137 35C165 35 165 70 136 70Q117 70 114 54"/>
+    <ellipse cx="190" cy="37" rx="22" ry="33"/>
+   </g>
+   <circle cx="100" cy="25" r="3.6"/><circle cx="100" cy="59" r="3.6"/>
+  </svg>
+ </div>
+ <div class="notifications">
+  <article class="notice"><div class="icon call"><svg aria-hidden="true"><use href="#i-call"/></svg></div>
+   <div class="notice-copy"><div class="notice-head"><strong>通讯录</strong><small>现在</small></div><p>您的联系人陈实手机号已注销。</p></div>
+  </article>
+  <article class="notice"><div class="icon shield"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+   <div class="notice-copy"><div class="notice-head"><strong>中国反诈App</strong><small>现在</small></div><p>游客在外，慎防绑架。</p></div>
+  </article>
+ </div>
+ <div class="lock-tools">
+  <button class="round" id="light" aria-label="手电筒" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M10 5H26V12L23 17V31Q23 34 18 34T13 31V17L10 12Z" fill="#a1a3a8"/><rect x="10" y="4" width="16" height="5" rx="2" fill="#fffce0"/><path d="M11 11H25M14 18H22M14 29H22" stroke="#555f6b" stroke-width="2"/><rect x="16.6" y="19" width="3" height="5" rx="1.5" fill="#48515a"/></svg></button>
+  <button id="unlock">向上轻扫或点击解锁</button>
+  <button class="round" id="camera" aria-label="相机"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 11H12L14 7H23L25 11H32V28H4Z" fill="#b9b7b4"/><rect x="3" y="12" width="30" height="18" rx="2" fill="#81858a"/><path d="M3 17H33V27H3Z" fill="#40454b"/><circle cx="18" cy="20" r="8" fill="#15191f" stroke="#d1d2d2" stroke-width="2"/><circle cx="16" cy="18" r="2" fill="#8598b4"/><rect x="6" y="8" width="5" height="3" fill="#d2d2d2"/></svg></button>
+ </div>
+</section>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="file" aria-labelledby="file-title">
+ <h2 id="file-title">霭崂村 · 陈诺的手机</h2>
+ <p>弟弟陈实是名记者。他在花语论坛上读到霭崂村后山的失踪传闻，独自前去调查。发来几条奇怪的消息后，他就失去了联系。</p>
+ <small>虚构解谜游戏 · 消息与通知均为剧情模拟</small>
+ <form method="dialog"><button value="restart">重看开场</button><button value="close" autofocus>返回</button></form>
+</dialog>
+</div>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const lockScreen=el('lock'),home=el('home'),file=el('file'),toast=el('toast');
+const apps={chat:'微信',shield:'反诈App',notes:'备忘录',photos:'照片',call:'电话',settings:'设置',control:'控制中心'};
+// Handle a deliberate tap independently of the browser's post-swipe click delay.
+let tapStart;
+const phone=el('phone');
+phone.addEventListener('touchstart',event=>{
+ const button=event.target.closest('button');
+ const touch=event.touches[0];
+ tapStart=button&&event.touches.length===1
+  ? {button,x:touch.clientX,y:touch.clientY}:null;
+},{passive:true});
+phone.addEventListener('touchcancel',()=>{tapStart=null});
+phone.addEventListener('touchend',event=>{
+ const tap=tapStart;
+ tapStart=null;
+ if(!tap||event.touches.length||!event.cancelable)return;
+ const {clientX,clientY}=event.changedTouches[0];
+ if(Math.hypot(clientX-tap.x,clientY-tap.y)>9)return;
+ if(document.elementFromPoint(clientX,clientY)?.closest('button')!==tap.button)return;
+ event.preventDefault();
+ tap.button.click();
+},{passive:false});
+let toastTimer;
+function inform(message){
+ clearTimeout(toastTimer);
+ toast.textContent=message;
+ toast.classList.add('show');
+ toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);
+}
+function makeApp(id,dock=false){
+ const button=document.createElement('button');
+ button.className='app';
+ button.setAttribute('aria-label',apps[id]+(id==='chat'?'，1 条未读消息':''));
+ button.innerHTML='<span class="icon '+id+'">'+
+  (id==='notes'?'':'<svg aria-hidden="true"><use href="#i-'+id+'"/></svg>')+
+  (id==='chat'?'<span class="badge">1</span>':'')+'</span>'+
+  (dock?'':'<span class="label">'+apps[id]+'</span>');
+ button.onclick=()=>{
+  const source={call:'.notice:first-child p',shield:'.notice:last-child p'}[id];
+  inform(source?document.querySelector(source).textContent:apps[id]+'暂未开放');
+ };
+ return button;
+}
+for(const id of Object.keys(apps))el('apps').append(makeApp(id));
+for(const id of ['call','chat','shield','notes'])el('dock').append(makeApp(id,true));
+
+let unlocked=false, swipe=null;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function position(progress,animate){
+ const motion=animate&&!reduced.matches?'all 430ms cubic-bezier(.2,.76,.2,1)':'none';
+ lockScreen.style.transition=home.style.transition=motion;
+ lockScreen.style.transform='translate3d(0,'+(-100*progress)+'%,0)';
+ lockScreen.style.opacity=1-progress*progress;
+ home.style.transform='scale('+(1.1-.1*progress)+')';
+ home.style.opacity=.3+.7*progress;
+}
+function showHome(value){
+ unlocked=value;
+ swipe=null;
+ lockScreen.classList.remove('dragging');
+ toast.classList.remove('show');
+ if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
+ for(const [panel,hidden] of [[lockScreen,value],[home,!value]]){
+  panel.inert=hidden;
+  panel.setAttribute('aria-hidden',String(hidden));
+  panel.style.pointerEvents=hidden?'none':'';
+ }
+ if(!value){
+  el('light').setAttribute('aria-pressed','false');
+  lockScreen.querySelectorAll('.notice').forEach(item=>{
+   for(const animation of item.getAnimations()){
+    animation.cancel();animation.play();
+   }
+  });
+ }
+ position(value?1:0,true);
+}
+lockScreen.addEventListener('pointerdown',e=>{
+ if(unlocked||!e.isPrimary||e.button!==0)return;
+ swipe={id:e.pointerId,x:e.clientX,y:e.clientY,start:e.timeStamp,drag:false};
+});
+lockScreen.addEventListener('pointermove',e=>{
+ if(!swipe||swipe.id!==e.pointerId)return;
+ const dy=swipe.y-e.clientY;
+ if(!swipe.drag){
+  if(dy<6||dy<Math.abs(e.clientX-swipe.x))return;
+  swipe.drag=true;
+  lockScreen.setPointerCapture(e.pointerId);
+  lockScreen.classList.add('dragging');
+ }
+ position(Math.max(0,Math.min(1,dy/lockScreen.offsetHeight)),false);
+});
+function release(e){
+ if(!swipe||e.pointerId!==swipe.id)return;
+ const {drag,start,x,y}=swipe;
+ swipe=null;
+ lockScreen.classList.remove('dragging');
+ if(e.type!=='pointerup'){position(0,true);return}
+ const dy=y-e.clientY;
+ const fast=dy>30&&dy/Math.max(1,e.timeStamp-start)>.38;
+ if(dy>Math.abs(e.clientX-x)&& (fast||dy>Math.min(85,lockScreen.offsetHeight*.105))){
+  showHome(true);
+ }else if(drag)position(0,true);
+}
+for(const event of ['pointerup','pointercancel','lostpointercapture'])lockScreen.addEventListener(event,release);
+el('unlock').onclick=()=>showHome(true);
+el('bar').onclick=()=>showHome(false);
+el('archive').onclick=()=>{file.returnValue='';file.showModal()};
+file.addEventListener('close',()=>{if(file.returnValue==='restart')showHome(false)});
+el('light').onclick=e=>{
+ const button=e.currentTarget;
+ button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
+};
+el('camera').onclick=()=>inform('相机暂时不可用');
+document.addEventListener('keydown',e=>{
+ if(file.open||e.repeat)return;
+ if(!unlocked&&e.key==='ArrowUp'){e.preventDefault();showHome(true)}
+ else if(unlocked&&e.key==='Escape')showHome(false);
+});
+</script>
 </body>
 </html>
