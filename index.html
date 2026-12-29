@@ -276,6 +276,8 @@ lockScreen.addEventListener('pointermove',e=>{
  position(Math.max(0,Math.min(1,dy/lockScreen.offsetHeight)),false);
 });
 function release(e){
+ // When a button hands touch capture to the lock screen, its own loss event bubbles here.
+ if(e.type==="lostpointercapture"&&e.target!==lockScreen)return;
  if(!swipe||e.pointerId!==swipe.id)return;
  const {drag,start,x,y}=swipe;
  swipe=null;
