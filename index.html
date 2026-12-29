@@ -174,6 +174,38 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
 #panel button:focus-visible{outline-color:#007aff;outline-offset:-3px}
 #scroller:focus-visible{outline:none}
 
+#battery{pointer-events:auto;position:relative;display:grid;place-items:center;height:100%}
+#battery:before{content:"";position:absolute;inset:-4px -8px}
+#quick{
+ position:fixed;inset:calc(var(--top) + 4.32dvh) 0 auto;
+ width:93.45cqw;max-width:none;max-height:calc(92dvh - var(--top));margin:0 auto;
+ padding:3.3cqw;border:1px solid #ffffff29;border-radius:5.25cqw;
+ background:linear-gradient(145deg,#1c202a,#1b2029);color:#f4f6fc;
+ font-size:clamp(11px,2.8cqw,16px);box-shadow:0 18px 70px #0003;
+ overflow:auto;overscroll-behavior:contain;touch-action:pan-y
+}
+#quick[open]{animation:controlIn .22s ease-out}
+@keyframes controlIn{from{opacity:0;transform:translateY(-7%) scale(.98)}to{opacity:1;transform:none}}
+#quick::backdrop{background:rgba(2,4,7,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#quick header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.65cqw}
+#quick h2{font-size:1.08em;letter-spacing:.02em}
+#quickDone{flex:none;padding:.39em 1em;border-radius:99px;background:#ffffff1a;color:#e4e7ef;font-size:.94em;position:relative}
+#quickDone:before{content:"";position:absolute;inset:-7px}
+.quickGrid{display:grid;grid-template-columns:1fr 1fr;gap:2.1cqw}
+.quickGrid button{
+ border-radius:3.25cqw;border:1px solid #ffffff20;background:#ffffff14;
+ padding:2.35cqw 2.45cqw;min-height:19.6cqw;display:flex;flex-direction:column;
+ align-items:flex-start;justify-content:center;gap:.27em;text-align:left;
+ transition:background .16s,border-color .16s,transform .15s
+}
+.quickGrid button:active,#quickDone:active{transform:scale(.96)}
+.quickGrid button[aria-checked=true]{background:linear-gradient(130deg,#ffffff20,#ffffff0a),var(--on);border-color:#ffffff55}
+.quickGrid strong{font-weight:620;font-size:1em}
+.quickGrid small{font-size:.85em;color:#cdd6e2}
+.quickGrid .glyph{width:1.84em;height:1.84em;margin-bottom:.1em}
+#quickNetwork{margin-top:2.35cqw;padding:2.15cqw 2.45cqw;border-radius:2.05cqw;background:#ffffff0f;color:#ccd6e2;font-size:.9em}
+@media(max-height:500px) and (orientation:landscape){#quick{font-size:2.9cqw}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -204,11 +236,11 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
 <header id="status">
  <time>18:30</time>
  <button id="archive" aria-label="打开游戏档案"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="rotate(-35 12 12)"><ellipse cx="12" cy="12" rx="7" ry="11" fill="none" stroke="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="5" stroke="currentColor" fill="none"/><circle cx="12" cy="12" r="3" fill="#788692"/></g></svg><i></i>档案</button>
- <svg id="signal" viewBox="0 0 103 28" aria-label="信号满格，Wi-Fi，电量84%">
+ <button id="battery" aria-label="电量 84%，打开控制中心" aria-haspopup="dialog" aria-controls="quick"><svg id="signal" viewBox="0 0 103 28" aria-label="信号满格，Wi-Fi，电量84%">
  <path class="flightMark" d="M5 12 1 5 4 5 10 10 15 10 10 2 13 2 22 10 27 10Q33 13 27 16H22L13 24 10 24 15 16H10L4 21H1Z"/><g class="bars"><rect x="1" y="16" width="4" height="6" rx="1"/><rect x="7" y="13" width="4" height="9" rx="1"/><rect x="13" y="10" width="4" height="12" rx="1"/><rect x="19" y="6" width="4" height="16" rx="1"/>
  </g><text class="mobileMark" x="42" y="19" font-size="14" text-anchor="middle" font-family="Arial,sans-serif">5G</text><path class="wifiMark" d="M33 11Q42.5 3 52 11M36.5 15Q42.5 10 48.5 15M40 19Q42.5 17 45 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/>
  <rect x="62" y="1.5" width="39" height="25" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="81.5" y="19" text-anchor="middle" font-size="15" font-family="Arial,sans-serif" font-weight="bold">84</text>
- </svg>
+ </svg></button>
 </header>
 <section id="home" class="layer" aria-label="手机桌面" inert aria-hidden="true">
  <div class="weather">
@@ -242,7 +274,7 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
    <div class="notice-copy"><div class="notice-head"><strong>通讯录</strong><small>现在</small></div><p>您的联系人陈实手机号已注销。</p></div>
   </article>
   <article class="notice"><div class="icon shield"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
-   <div class="notice-copy"><div class="notice-head"><strong>中国反诈App</strong><small>现在</small></div><p>游客在外，慎防绑架。</p></div>
+   <div class="notice-copy"><div class="notice-head"><strong>中国反诈App</strong><small>现在</small></div><p>霭崂村多名游客失踪，手机号随后注销。</p></div>
   </article>
  </div>
  <div class="lock-tools">
@@ -310,22 +342,24 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
    </div>
    <div class="news">
     <div class="crumb">当前位置　首页　›　风险提示</div>
-    <h2>游客在外，慎防绑架</h2>
+    <h2>霭崂村游客失踪后，手机号接连注销</h2>
     <div class="byline">发布时间　1月5日　　来源　临雾县反诈中心</div>
-    <p>近日，临雾县接到多起外地游客家属的求助。有人在接到陌生来电后，听见亲人在电话里喊自己的名字。对方随即声称游客已被绑架，要求家属在十分钟内转账。回拨游客本人的号码时，有的电话无人接听，有的则提示号码已注销。</p>
-    <h3>一张提前拍好的照片</h3>
-    <p>一名来临雾拍摄冬景的游客回忆，他在长途车站遇到一位自称旅店接待员的男子。男子说，通往村里的班车已经停运，旅店可以免费派车来接。他还热心地帮游客在站牌下拍了一张照片，说是方便司机认人。</p>
-    <p>当天傍晚，游客的姐姐收到了这张照片。紧跟着发来的是一段只有几秒的语音。风声里，她听见弟弟说了句“姐，来接我”。她认得那个声音，也认得他出门时穿的蓝色外套。</p>
-    <p>所幸，在她准备转账时，弟弟从旅店前台借了电话打回家。他的手机在车站遗失，人却一直平安。那句“姐，来接我”，是他几个月前在另一座城市下火车时发给姐姐的语音。</p>
-    <h3>约好的向导临时换了人</h3>
-    <p>另一起求助中，两名游客通过摄影论坛联系了当地向导。临行前，原本约好的向导突然发来消息，说要由一位亲戚代为接送，还把集合地点从村口改到了后山旧路旁。</p>
-    <p>其中一人留在村口等候，另一人独自前往新地点。半小时后，同伴收到一条消息，说他已先行下山。可他随身携带的相机和背包还放在村口的小店里，店主也没有见他从山上回来。</p>
-    <p>截至本提示发布时，这名游客仍未与家人取得联系。家属收到的最后一条消息里，只有一句话。</p>
-    <p>“我已经下山了，不用来找我。”</p>
-    <h3>把行程留给信得过的人</h3>
-    <p>准备独自进山的游客，请事先与家人约定联系时间，把路线、同行人员和预计返回时间告诉他们。遇到临时更换车辆或集合地点的情况，先通过原有联系方式核实。不要把自己的实时位置、车票和住宿信息公开在陌生人可见的帖子里。</p>
-    <p>如果有人声称绑架了你的亲友，要求你保密、持续通话或立即转账，请保留来电记录和原始消息，尽快报警。可以请身边的人同时通过其他渠道联系当事人和同行者。即使对方能说出家人的名字、发来照片或熟悉的声音，也请先核实情况。</p>
-    <p>对失联者来说，一条由本人账号发出的报平安消息，有时也是家属能找到的最后一条线索。</p>
+    <p>近日，临雾县反诈中心在核实几起针对寻人家属的诈骗线索时，发现一件蹊跷的事。三名先后在霭崂村后山失踪的外地游客，手机号码都在失踪后的第二天被注销。自此，三人杳无音信。</p>
+    <h3>寄存在村口的行李</h3>
+    <p>去年十二月，游客许某独自来到霭崂村。村口杂货店的老板娘记得，他进山前在店里买了两节电池，还把一只深蓝色的旅行包寄存在柜台后面。</p>
+    <p>“他说上去拍几张照片，赶得上四点半那趟车。怕我记不住哪个包是他的，还把名字写在了小票背面。”</p>
+    <p>下午四点二十分，许某给母亲打了个电话，问她要不要带一袋村里晒的笋干。母亲说家里还有，让他早点回来吃饭。通话持续了四十七秒。</p>
+    <p>那天最后一班车开走时，旅行包还在柜台后面。</p>
+    <h3>从无人接听到号码注销</h3>
+    <p>当晚，许某的母亲一遍遍拨打儿子的号码。起初还能听到等候接听的铃声。到了第二天早上，电话里只剩下一段提示音。随后，家属向运营商确认，这个用了十一年的号码已经注销。</p>
+    <p>许某的姐姐翻出了家里的通话记录。失踪前一天，她还特地替弟弟交过话费。那笔缴费的回执至今保存在她的手机里。</p>
+    <p>另外两名游客的家属也有相同的经历。三人进山的日期相隔数月，彼此并不认识。家属至今都没弄清楚，究竟是谁办理了号码注销手续。</p>
+    <h3>三张相同的截图</h3>
+    <p>寻人启事发布后，三户人家先后收到陌生账号发来的私信。对方自称是另一名失踪游客的家属，说自己花钱找人恢复了通话记录，可以帮忙查到最后一次通话的位置。</p>
+    <p>为取信家属，对方分别发来一张地图截图。三张图上的姓名和号码各不相同，标记的位置却分毫不差，都在霭崂村后山一座早已拆除的旧候车亭旁。</p>
+    <p>当许某的姐姐要求对方出示原始记录时，消息旁边出现了一个红色的感叹号。此后，那个账号再也没有上线。</p>
+    <p>临雾县反诈中心提醒，切勿向声称能有偿定位失踪人员的陌生账号转账。上述截图的来源尚未查明，图中的位置也未获证实。</p>
+    <p>截至发稿，三名游客仍然下落不明。许某的母亲一直没有换过号码。她说，儿子从小就能背出这一串数字，哪怕借到一部电话，也能打回家。</p>
     <footer>此内容为虚拟内容</footer>
    </div>
   </article>
@@ -337,6 +371,19 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
  <form method="dialog"><button id="hangup" autofocus>挂断</button></form>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
+<dialog id="quick" aria-labelledby="quickHeading">
+ <header><h2 id="quickHeading">控制中心</h2><button id="quickDone" autofocus>完成</button></header>
+ <div class="quickGrid">
+  <button id="qWifi" role="switch" aria-label="无线局域网" style="--on:#103967"><strong>无线局域网</strong><small></small></button>
+  <button id="qFlight" role="switch" aria-label="飞行模式" style="--on:#653a0e"><strong>飞行模式</strong><small></small></button>
+  <button id="qLight" role="switch" aria-label="手电筒" style="--on:#214e55">
+   <span class="glyph" style="--tile:#15989c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3H19V7H5ZM5 9H19L15.5 13V20Q15.5 22 13.5 22H10.5Q8.5 22 8.5 20V13Z"/><rect x="11" y="13" width="2" height="4" rx="1" fill="#15989c"/></svg></span>
+   <strong>手电筒</strong><small></small>
+  </button>
+  <button id="qMute" role="switch" aria-label="静音" style="--on:#632239"><strong>静音</strong><small></small></button>
+ </div>
+ <div id="quickNetwork" aria-live="polite"></div>
+</dialog>
 <dialog id="file" aria-labelledby="file-title">
  <h2 id="file-title">霭崂村 · 陈诺的手机</h2>
  <p>弟弟陈实是名记者。他在花语论坛上读到霭崂村后山的失踪传闻，独自前去调查。发来几条奇怪的消息后，他就失去了联系。</p>
@@ -385,7 +432,7 @@ function makeApp(id,dock=false){
   (['notes','photos','shield'].includes(id)?'':'<svg aria-hidden="true"><use href="#i-'+id+'"/></svg>')+
   (id==='chat'?'<span class="badge">1</span>':'')+'</span>'+
   (dock?'':'<span class="label">'+apps[id]+'</span>');
- button.onclick=()=>openApp(id,button);
+ button.onclick=id==='control'?openQuick:()=>openApp(id,button);
  return button;
 }
 for(const id of Object.keys(apps))el('apps').append(makeApp(id));
@@ -440,7 +487,46 @@ try{
  const saved=JSON.parse(localStorage.getItem('chenNuo.settings'));
  for(const key of Object.keys(prefs))if(typeof saved?.[key]==='boolean')prefs[key]=saved[key];
 }catch{}
+// The quick switches reuse the settings artwork and values. The lamp is session-only.
+const quick=el('quick');
+let lamp=false;
+for(const [control,setting] of [['qWifi','wifi'],['qFlight','flight'],['qMute','sound']]){
+ el(control).prepend(el(setting).querySelector('.glyph').cloneNode(true));
+}
+el('qMute').querySelector('svg').insertAdjacentHTML('beforeend','<path d="M3 2 22 21" stroke="#ff315b" stroke-width="4"/><path d="M3 2 22 21" stroke="white" stroke-width="2" stroke-linecap="round"/>');
+function updateQuick(){
+ const switches={qWifi:prefs.wifi,qFlight:prefs.flight,qLight:lamp,qMute:!prefs.sound};
+ for(const [id,on] of Object.entries(switches)){
+  el(id).setAttribute('aria-checked',String(on));
+  el(id).querySelector('small').textContent=id==='qWifi'?(on?'已连接':'未连接'):(on?'开启':'关闭');
+ }
+ el('light').setAttribute('aria-pressed',String(lamp));
+ el('quickNetwork').textContent='当前网络：'+(prefs.flight?'无网络（飞行模式）':prefs.wifi?'家中 Wi-Fi':'5G 移动数据');
+}
+function toggleLamp(){
+ lamp=!lamp;
+ updateQuick();
+ switchSound();
+}
+function openQuick(){
+ if(quick.open||result.open||file.open)return;
+ toast.classList.remove('show');
+ quick.showModal();
+}
+el('battery').onclick=openQuick;
+el('quickDone').onclick=()=>quick.close();
+quick.addEventListener('click',e=>{
+ if(e.target!==quick)return;
+ const r=quick.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)quick.close();
+});
+el('qWifi').onclick=()=>togglePref('wifi');
+el('qFlight').onclick=()=>togglePref('flight');
+el('qMute').onclick=()=>togglePref('sound');
+el('qLight').onclick=el('light').onclick=toggleLamp;
+
 function renderPrefs(){
+ updateQuick();
  for(const [key,value] of Object.entries(prefs))el(key).setAttribute('aria-checked',String(value));
  phone.classList.toggle('comfort',prefs.eye);
  phone.classList.toggle('flying',prefs.flight);
@@ -464,16 +550,15 @@ function switchSound(){
   tone.start(at);tone.stop(at+.05);
  }catch{}
 }
-for(const key of Object.keys(prefs)){
- el(key).onclick=()=>{
+function togglePref(key){
   prefs[key]=!prefs[key];
   if(key==='flight'&&prefs.flight)prefs.wifi=false;
   if(key==='wifi'&&prefs.wifi)prefs.flight=false;
   renderPrefs();
   switchSound();
   try{localStorage.setItem('chenNuo.settings',JSON.stringify(prefs))}catch{}
- };
 }
+for(const key of Object.keys(prefs))el(key).onclick=()=>togglePref(key);
 renderPrefs();
 function showCall(name,message){
  el('caller').textContent=name;
@@ -508,7 +593,6 @@ function showHome(value){
   panel.style.pointerEvents=hidden?'none':'';
  }
  if(!value){
-  el('light').setAttribute('aria-pressed','false');
   lockScreen.querySelectorAll('.notice').forEach(item=>{
    for(const animation of item.getAnimations()){
     animation.cancel();animation.play();
@@ -551,13 +635,9 @@ el('unlock').onclick=()=>showHome(true);
 el('bar').onclick=()=>showHome(false);
 el('archive').onclick=()=>{file.returnValue='';file.showModal()};
 file.addEventListener('close',()=>{if(file.returnValue==='restart')showHome(false)});
-el('light').onclick=e=>{
- const button=e.currentTarget;
- button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
-};
 el('camera').onclick=()=>inform('相机暂时不可用');
 document.addEventListener('keydown',e=>{
- if(file.open||result.open||e.repeat)return;
+ if(quick.open||file.open||result.open||e.repeat)return;
  if(activeApp){if(e.key==='Escape')closeApp();return}
  if(!unlocked&&e.key==='ArrowUp'){e.preventDefault();showHome(true)}
  else if(unlocked&&e.key==='Escape')showHome(false);
