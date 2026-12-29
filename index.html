@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090c13">
 <title>霭崂村 · 陈诺的手机</title>
@@ -91,6 +92,88 @@ dialog p{line-height:1.75;color:#d4dce8}
 dialog small{color:#b3c2d6}
 dialog form{display:flex;gap:10px;margin-top:20px}
 dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
+/* Shared in-game app surfaces */
+[hidden]{display:none!important}
+#shell,#shell dialog{transition:filter .32s}
+#phone.comfort #shell,#phone.comfort dialog{filter:brightness(.73) saturate(.48)}
+#archive{color:white}
+#phone.inside #status{color:#141418}
+#phone.offline #signal .wifiMark,#phone.flying #signal .bars,#phone:not(.flying) #signal .flightMark{display:none}
+#panel{
+ --paper:#f2f2f7;--muted:#8e8e95;--blue:#007aff;--rule:#e6e6ec;
+ --base:clamp(12px,calc(21.5 * var(--u)),18px);
+ background:var(--paper);color:#121214;z-index:2;
+ padding-top:calc(var(--top) + 54 * var(--u));display:flex;flex-direction:column;
+ font-size:var(--base);-webkit-text-size-adjust:100%;text-size-adjust:100%;
+ animation:openApp .24s cubic-bezier(.2,.7,.25,1);transform-origin:var(--pivot,50% 25%)
+}
+@keyframes openApp{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+#panel.reading{background:white}
+.appnav{display:grid;place-items:center;position:relative;height:max(38px,calc(64 * var(--u)));flex:none;border-bottom:1px solid #d5d5da}
+.appnav h1{font-weight:650;font-size:1.13em;letter-spacing:.02em;margin:0}
+#returnHome{position:absolute;left:0;top:0;height:100%;padding:0 3%;display:flex;gap:.26em;align-items:center;color:var(--blue);font-weight:500}
+#returnHome svg{width:.53em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.25}
+#returnHome:active,.contact:active,.switchRow:active{opacity:.57}
+#scroller{flex:auto;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#acb1bc90 transparent;padding-bottom:calc(var(--bottom) + 46 * var(--u))}
+#appBar{position:absolute;bottom:0;left:30%;width:40%;height:calc(38 * var(--u) + var(--bottom));touch-action:none}
+#appBar:after{content:"";position:absolute;bottom:calc(.52cqh + var(--bottom));width:68%;left:16%;height:calc(7 * var(--u));background:#0003;border-radius:99px}
+#settingsPage,#callPage{padding:3.25% 2.8%}
+.group,.contact{width:100%;border-radius:calc(20 * var(--u));background:#fff;overflow:hidden;box-shadow:0 0 0 .5px #00000012}
+.group+.group{margin-top:3.48%}
+.switchRow,.infoRow,.contact{display:flex;align-items:center;text-align:left;width:100%;gap:.65em;padding:0 3%;min-height:max(44px,calc(80 * var(--u)))}
+.group>*+*{border-top:.5px solid var(--rule)}
+.glyph{width:2.01em;height:2.01em;border-radius:24%;color:white;display:grid;place-items:center;background:var(--tile)}
+.glyph svg{width:76%;height:76%}
+.switchRow>span:nth-child(2){margin-right:auto}
+.switchRow small,.infoRow span:last-child,.contact small,#photosPage{color:var(--muted);font-size:.91em}
+.switchRow small{font-size:.86em}
+.switchRow:after{content:"";width:3.12em;height:1.87em;border-radius:99px;background:radial-gradient(circle at .94em 50%,white .75em,#0002 .8em,transparent .95em),#cccdd0;flex-shrink:0}
+.switchRow[aria-checked=true]:after{background:radial-gradient(circle at calc(100% - .94em) 50%,white .75em,#0001 .8em,transparent .95em),#31c658}
+.infoRow{justify-content:space-between;min-height:calc(65 * var(--u))}
+#callPage{padding-top:2.8%}
+.contact{justify-content:space-between;min-height:calc(94 * var(--u));padding:0 3.25%}
+.contact+.contact{margin-top:2.15%}
+.contact strong{display:block;font-weight:600;font-size:1.05em}
+.contact small{display:block;margin-top:.21em;font-size:.86em}
+.dial{width:2.48em;height:2.48em;border-radius:50%;background:#30c75a;color:white;display:grid;place-items:center}
+.dial svg{width:81%;height:81%}
+#callResult{width:min(76vw,310px,41dvh);padding:0;text-align:center;color:#16171a;background:#fbfbfdfd;border:0;border-radius:17px}
+#callResult h2{padding:22px 14px 0;font-size:17px}
+#callResult p{margin:8px 10px 18px;line-height:1.5;color:#47474c;font-size:14px}
+#callResult form{margin:0;border-top:1px solid #d1d1d6}
+#callResult button{border-radius:0;color:#007aff;background:none;font-weight:600;min-height:44px}
+#callResult button:active{background:#0001}
+#photosPage{text-align:center;padding-top:10%;font-size:.93em}
+#shieldPage{color:#24292e;background:white;font-size:clamp(14px,calc(23 * var(--u)),19px)}
+.mast{display:flex;align-items:center;padding:3% 5%;gap:3%;color:#182d79}
+.mast svg{width:11%;flex:none}
+.mast strong{font-size:1.46em;letter-spacing:.06em;font-weight:800}
+.mast small{display:block;color:#465675;font:600 .56em/1.6 Arial,sans-serif;letter-spacing:.08em}
+.mast aside{margin-left:auto;font-size:.73em;color:#617797}
+.banner{position:relative;display:flex;align-items:center;padding:0 5.6%;justify-content:space-between;aspect-ratio:710/223;background:linear-gradient(147deg,#003f91,#0758bd 68%,#0d70cb);color:white;overflow:hidden}
+.banner svg{position:absolute;inset:0;width:100%;height:100%}
+.banner strong,.banner small{position:relative;text-shadow:0 1px 3px #03376e55}
+.banner strong{font-size:1.76em;font-weight:800;letter-spacing:.075em}
+.banner small{font-family:"Songti SC",serif;font-size:.96em;line-height:1.55;font-weight:600;margin-right:5%;letter-spacing:.08em}
+.news{padding:0 4.65%;font-family:"Songti SC",STSong,"Noto Serif CJK SC",serif;line-height:1.95}
+.news .crumb{font: .82em/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:3.1% 0 5.6%}
+.news h2,.news h3{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;text-align:center;margin:0;font-weight:650;line-height:1.55}
+.news h2{color:#10326e;font-size:1.13em}
+.news h3{font-size:1em;margin:1.05em 0 .45em}
+.news .byline{text-align:center;color:#858589;font-size:.84em;margin:1.2em 0 1.5em;line-height:1.8}
+.news p{text-indent:2em;margin:.42em 0;text-align:justify;overflow-wrap:anywhere}
+.news footer{margin:2em 0 1.1em;border-top:1px solid #d9e0ec;padding:1.3em 0 .5em;text-align:center;color:#526078;font:500 .9em/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+@media(max-height:500px) and (orientation:landscape){
+ #panel{--base:calc(22 * var(--u))}
+ #shieldPage{font-size:calc(24 * var(--u))}
+ .appnav{height:calc(64 * var(--u))}
+ .switchRow{min-height:calc(80 * var(--u))}
+}
+#phone:not(.keyboard) button:focus-visible{outline:none}
+#phone:not(.offline) .mobileMark,#phone.flying .mobileMark{display:none}
+#panel button:focus-visible{outline-color:#007aff;outline-offset:-3px}
+#scroller:focus-visible{outline:none}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -122,8 +205,8 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
  <time>18:30</time>
  <button id="archive" aria-label="打开游戏档案"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="rotate(-35 12 12)"><ellipse cx="12" cy="12" rx="7" ry="11" fill="none" stroke="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="5" stroke="currentColor" fill="none"/><circle cx="12" cy="12" r="3" fill="#788692"/></g></svg><i></i>档案</button>
  <svg id="signal" viewBox="0 0 103 28" aria-label="信号满格，Wi-Fi，电量84%">
- <rect x="1" y="16" width="4" height="6" rx="1"/><rect x="7" y="13" width="4" height="9" rx="1"/><rect x="13" y="10" width="4" height="12" rx="1"/><rect x="19" y="6" width="4" height="16" rx="1"/>
- <path d="M33 11Q42.5 3 52 11M36.5 15Q42.5 10 48.5 15M40 19Q42.5 17 45 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+ <path class="flightMark" d="M5 12 1 5 4 5 10 10 15 10 10 2 13 2 22 10 27 10Q33 13 27 16H22L13 24 10 24 15 16H10L4 21H1Z"/><g class="bars"><rect x="1" y="16" width="4" height="6" rx="1"/><rect x="7" y="13" width="4" height="9" rx="1"/><rect x="13" y="10" width="4" height="12" rx="1"/><rect x="19" y="6" width="4" height="16" rx="1"/>
+ </g><text class="mobileMark" x="42" y="19" font-size="14" text-anchor="middle" font-family="Arial,sans-serif">5G</text><path class="wifiMark" d="M33 11Q42.5 3 52 11M36.5 15Q42.5 10 48.5 15M40 19Q42.5 17 45 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/>
  <rect x="62" y="1.5" width="39" height="25" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="81.5" y="19" text-anchor="middle" font-size="15" font-family="Arial,sans-serif" font-weight="bold">84</text>
  </svg>
 </header>
@@ -168,6 +251,91 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
   <button class="round" id="camera" aria-label="相机"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 11H12L14 7H23L25 11H32V28H4Z" fill="#b9b7b4"/><rect x="3" y="12" width="30" height="18" rx="2" fill="#81858a"/><path d="M3 17H33V27H3Z" fill="#40454b"/><circle cx="18" cy="20" r="8" fill="#15191f" stroke="#d1d2d2" stroke-width="2"/><circle cx="16" cy="18" r="2" fill="#8598b4"/><rect x="6" y="8" width="5" height="3" fill="#d2d2d2"/></svg></button>
  </div>
 </section>
+<section class="layer" id="panel" hidden aria-labelledby="appTitle">
+ <div class="appnav">
+  <button id="returnHome"><svg viewBox="0 0 10 18" aria-hidden="true"><path d="M8 2 2 9l6 7"/></svg>主屏幕</button>
+  <h1 id="appTitle"></h1>
+ </div>
+ <div id="scroller" tabindex="0">
+  <div id="settingsPage" hidden>
+   <div class="group">
+    <button id="flight" class="switchRow" role="switch" aria-checked="false">
+     <span class="glyph" style="--tile:#ff9600"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9 2 5V3l9 2V2a1.6 1.6 0 0 1 3 0v3l8-2v2l-8 4v8l3 2v2l-4.5-1.3L8 21v-2l3-2V9Z" transform="rotate(46 12 12)"/></svg></span>
+     <span>飞行模式</span>
+    </button>
+    <button id="wifi" class="switchRow" role="switch" aria-checked="false" aria-label="无线局域网">
+     <span class="glyph" style="--tile:#007aff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8Q12 0 22 8M5.7 12Q12 6.9 18.3 12M9 16Q12 13.6 15 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="19.3" r="1.5"/></svg></span>
+     <span>无线局域网</span><small id="networkName"></small>
+    </button>
+   </div>
+   <div class="group">
+    <button id="sound" class="switchRow" role="switch" aria-checked="true">
+     <span class="glyph" style="--tile:#ff315b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9H6L12 4V20L6 15H2Z"/><path d="M15 8Q19 12 15 16M18 5Q25 12 18 19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></svg></span>
+     <span>系统声音</span>
+    </button>
+    <button id="eye" class="switchRow" role="switch" aria-checked="false">
+     <span class="glyph" style="--tile:#5b57dc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.8 12Q12 -2.8 22.2 12Q12 26.8 1.8 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.75"/><circle cx="13.6" cy="10.6" r="1.45" fill="#5b57dc"/></svg></span>
+     <span>护眼模式</span>
+    </button>
+   </div>
+   <div class="group">
+    <div class="infoRow"><span>设备名称</span><span>陈诺的 iPhone</span></div>
+    <div class="infoRow"><span>当前局域网网关</span><span>192.168.1.1</span></div>
+    <div class="infoRow"><span>局域网在线终端</span><span id="deviceCount">—</span></div>
+   </div>
+  </div>
+  <div id="callPage" hidden>
+   <button class="contact" id="dialChen"><span><strong>陈实</strong><small>常用联系人</small></span><span class="dial"><svg aria-hidden="true"><use href="#i-call"/></svg></span></button>
+   <button class="contact" id="dialAlarm"><span><strong>110 紧急报警</strong><small>紧急呼叫</small></span><span class="dial"><svg aria-hidden="true"><use href="#i-call"/></svg></span></button>
+  </div>
+  <div id="photosPage" hidden>暂无照片</div>
+  <article id="shieldPage" hidden>
+   <header class="mast">
+    <svg viewBox="0 0 64 68" aria-hidden="true"><path d="M32 2Q44 10 60 12V31Q60 52 32 66Q4 52 4 31V12Q20 10 32 2Z" fill="#0b529f"/><path d="M32 7Q44 14 55 16V31Q55 49 32 60Q9 49 9 31V16Q21 14 32 7Z" fill="none" stroke="#87bded" stroke-width="1.5"/><path d="M19 32 28 41 45 23" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/></svg>
+    <div><strong>临雾县反诈中心</strong><small>LINWU ANTI-FRAUD CENTER</small></div>
+    <aside>游戏内刊</aside>
+   </header>
+   <div class="banner">
+    <svg viewBox="0 0 710 223" aria-hidden="true">
+     <defs>
+      <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#bce4ff" opacity=".45"/></pattern>
+      <pattern id="city" width="143" height="64" patternUnits="userSpaceOnUse" y="159"><path d="M0 64V42H17V56H23V27H35V53H41V14H46V7H52V14H56V50H65V34H79V53H86V40H98V56H112V21L124 17V51H132V42H143V64Z" fill="#b6e6ff" fill-opacity=".13" stroke="#9bd5ff" stroke-width="1"/><path d="M28 33V56M48 19V57M72 39V58M118 26V56" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="1 3"/></pattern>
+     </defs>
+     <g fill="none" stroke="#b4dcff" opacity=".21"><circle cx="534" cy="212" r="190"/><ellipse cx="534" cy="212" rx="132" ry="190" transform="rotate(-24 534 212)"/><ellipse cx="534" cy="212" rx="56" ry="190" transform="rotate(-24 534 212)"/><path d="M322 199Q444 129 712 111M358 115Q584 34 681 83M588 222 709 53 661 19 707 10M0 13 176 95 204 3 249 154 118 0 150 180 248 1M102 0 172 98 170 0"/></g>
+     <path fill="url(#dots)" d="M348 169Q395 11 558 24L529 42 530 63 568 73 573 101 583 101 597 145 587 158 559 122 521 88 489 101 478 90 456 118 420 125 419 163 386 172 392 118Z M562 27Q659 28 710 144L665 126 644 94 641 117 629 111 608 80Z M604 167 643 155 670 188 645 210 611 203Z"/>
+     <path fill="#b8deff" opacity=".1" d="M92 0H176L165 100ZM390 0H600L362 28Z"/>
+     <path d="M0 159H710V223H0Z" fill="url(#city)" opacity=".75"/>
+    </svg>
+    <strong>旅行安全提示</strong><small>平安出行<br>　谨防受骗</small>
+   </div>
+   <div class="news">
+    <div class="crumb">当前位置　首页　›　风险提示</div>
+    <h2>游客在外，慎防绑架</h2>
+    <div class="byline">发布时间　1月5日　　来源　临雾县反诈中心</div>
+    <p>近日，临雾县接到多起外地游客家属的求助。有人在接到陌生来电后，听见亲人在电话里喊自己的名字。对方随即声称游客已被绑架，要求家属在十分钟内转账。回拨游客本人的号码时，有的电话无人接听，有的则提示号码已注销。</p>
+    <h3>一张提前拍好的照片</h3>
+    <p>一名来临雾拍摄冬景的游客回忆，他在长途车站遇到一位自称旅店接待员的男子。男子说，通往村里的班车已经停运，旅店可以免费派车来接。他还热心地帮游客在站牌下拍了一张照片，说是方便司机认人。</p>
+    <p>当天傍晚，游客的姐姐收到了这张照片。紧跟着发来的是一段只有几秒的语音。风声里，她听见弟弟说了句“姐，来接我”。她认得那个声音，也认得他出门时穿的蓝色外套。</p>
+    <p>所幸，在她准备转账时，弟弟从旅店前台借了电话打回家。他的手机在车站遗失，人却一直平安。那句“姐，来接我”，是他几个月前在另一座城市下火车时发给姐姐的语音。</p>
+    <h3>约好的向导临时换了人</h3>
+    <p>另一起求助中，两名游客通过摄影论坛联系了当地向导。临行前，原本约好的向导突然发来消息，说要由一位亲戚代为接送，还把集合地点从村口改到了后山旧路旁。</p>
+    <p>其中一人留在村口等候，另一人独自前往新地点。半小时后，同伴收到一条消息，说他已先行下山。可他随身携带的相机和背包还放在村口的小店里，店主也没有见他从山上回来。</p>
+    <p>截至本提示发布时，这名游客仍未与家人取得联系。家属收到的最后一条消息里，只有一句话。</p>
+    <p>“我已经下山了，不用来找我。”</p>
+    <h3>把行程留给信得过的人</h3>
+    <p>准备独自进山的游客，请事先与家人约定联系时间，把路线、同行人员和预计返回时间告诉他们。遇到临时更换车辆或集合地点的情况，先通过原有联系方式核实。不要把自己的实时位置、车票和住宿信息公开在陌生人可见的帖子里。</p>
+    <p>如果有人声称绑架了你的亲友，要求你保密、持续通话或立即转账，请保留来电记录和原始消息，尽快报警。可以请身边的人同时通过其他渠道联系当事人和同行者。即使对方能说出家人的名字、发来照片或熟悉的声音，也请先核实情况。</p>
+    <p>对失联者来说，一条由本人账号发出的报平安消息，有时也是家属能找到的最后一条线索。</p>
+    <footer>此内容为虚拟内容</footer>
+   </div>
+  </article>
+ </div>
+ <button id="appBar" aria-label="返回主屏幕"></button>
+</section>
+<dialog id="callResult" aria-labelledby="caller" aria-describedby="callText">
+ <h2 id="caller"></h2><p id="callText"></p>
+ <form method="dialog"><button id="hangup" autofocus>挂断</button></form>
+</dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="file" aria-labelledby="file-title">
  <h2 id="file-title">霭崂村 · 陈诺的手机</h2>
@@ -217,14 +385,105 @@ function makeApp(id,dock=false){
   (['notes','photos','shield'].includes(id)?'':'<svg aria-hidden="true"><use href="#i-'+id+'"/></svg>')+
   (id==='chat'?'<span class="badge">1</span>':'')+'</span>'+
   (dock?'':'<span class="label">'+apps[id]+'</span>');
- button.onclick=()=>{
-  const source={call:'.notice:first-child p',shield:'.notice:last-child p'}[id];
-  inform(source?document.querySelector(source).textContent:apps[id]+'暂未开放');
- };
+ button.onclick=()=>openApp(id,button);
  return button;
 }
 for(const id of Object.keys(apps))el('apps').append(makeApp(id));
 for(const id of ['call','chat','shield','notes'])el('dock').append(makeApp(id,true));
+
+// The grid and the dock share app state, including navigation and settings.
+const panel=el('panel'),scroller=el('scroller'),result=el('callResult');
+const titles={settings:'设置',call:'通讯录与通话',photos:'最近项目',shield:'反诈中心'};
+let activeApp=null,launcher=null;
+function openApp(id,button){
+ if(!titles[id]){inform(apps[id]+'暂未开放');return}
+ if(!unlocked||activeApp)return;
+ toast.classList.remove('show');
+ const r=button.getBoundingClientRect(),box=phone.getBoundingClientRect();
+ panel.style.setProperty('--pivot',(r.x-box.x+r.width/2)+'px '+(r.y-box.y+r.width/2)+'px');
+ launcher=button;
+ activeApp=id;
+ el('appTitle').textContent=titles[id];
+ for(const name of Object.keys(titles))el(name+'Page').hidden=name!==id;
+ panel.classList.toggle('reading',id==='shield');
+ panel.hidden=false;
+ phone.classList.add('inside');
+ scroller.scrollTop=0;
+ el('returnHome').focus({preventScroll:true});
+ home.inert=true;
+ home.setAttribute('aria-hidden','true');
+}
+function closeApp(){
+ if(!activeApp)return;
+ if(result.open)result.close();
+ panel.hidden=true;
+ phone.classList.remove('inside');
+ home.inert=false;
+ home.setAttribute('aria-hidden','false');
+ launcher.focus({preventScroll:true});
+ activeApp=null;
+ launcher=null;
+}
+el('returnHome').onclick=el('appBar').onclick=closeApp;
+let barStart;
+el('appBar').addEventListener('pointerdown',e=>{
+ barStart=e.clientY;
+ e.currentTarget.setPointerCapture(e.pointerId);
+});
+el('appBar').addEventListener('pointerup',e=>{
+ if(barStart-e.clientY>18)closeApp();
+});
+
+// All settings and phone calls operate only in the story.
+const prefs={flight:false,wifi:false,sound:true,eye:false};
+try{
+ const saved=JSON.parse(localStorage.getItem('chenNuo.settings'));
+ for(const key of Object.keys(prefs))if(typeof saved?.[key]==='boolean')prefs[key]=saved[key];
+}catch{}
+function renderPrefs(){
+ for(const [key,value] of Object.entries(prefs))el(key).setAttribute('aria-checked',String(value));
+ phone.classList.toggle('comfort',prefs.eye);
+ phone.classList.toggle('flying',prefs.flight);
+ phone.classList.toggle('offline',!prefs.wifi);
+ el('networkName').textContent=prefs.wifi?'家中 Wi-Fi':'未连接 Wi-Fi';
+ el('deviceCount').textContent=prefs.wifi?'1 台':'—';
+ el('signal').setAttribute('aria-label',(prefs.flight?'飞行模式':'信号满格')+(prefs.wifi?'，Wi-Fi':'')+'，电量84%');
+}
+let audio;
+function switchSound(){
+ if(!prefs.sound||!window.AudioContext)return;
+ try{
+  audio??=new AudioContext();
+  if(audio.state==='suspended')audio.resume().catch(()=>{});
+  const tone=audio.createOscillator(),amp=audio.createGain(),at=audio.currentTime;
+  tone.frequency.setValueAtTime(950,at);
+  tone.frequency.exponentialRampToValueAtTime(330,at+.035);
+  amp.gain.setValueAtTime(.035,at);
+  amp.gain.exponentialRampToValueAtTime(.0001,at+.04);
+  tone.connect(amp).connect(audio.destination);
+  tone.start(at);tone.stop(at+.05);
+ }catch{}
+}
+for(const key of Object.keys(prefs)){
+ el(key).onclick=()=>{
+  prefs[key]=!prefs[key];
+  if(key==='flight'&&prefs.flight)prefs.wifi=false;
+  if(key==='wifi'&&prefs.wifi)prefs.flight=false;
+  renderPrefs();
+  switchSound();
+  try{localStorage.setItem('chenNuo.settings',JSON.stringify(prefs))}catch{}
+ };
+}
+renderPrefs();
+function showCall(name,message){
+ el('caller').textContent=name;
+ el('callText').textContent=message;
+ result.showModal();
+}
+el('dialChen').onclick=()=>showCall('陈实','号码不可用（号码停机或注销）');
+el('dialAlarm').onclick=()=>showCall('110 紧急报警 · 模拟通话','目前没有发生什么，你只好挂掉');
+document.addEventListener('keydown',e=>{if(e.key==='Tab')phone.classList.add('keyboard')});
+phone.addEventListener('pointerdown',()=>phone.classList.remove('keyboard'),true);
 
 let unlocked=false, swipe=null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -237,6 +496,7 @@ function position(progress,animate){
  home.style.opacity=.3+.7*progress;
 }
 function showHome(value){
+ if(activeApp)closeApp();
  unlocked=value;
  swipe=null;
  lockScreen.classList.remove('dragging');
@@ -297,7 +557,8 @@ el('light').onclick=e=>{
 };
 el('camera').onclick=()=>inform('相机暂时不可用');
 document.addEventListener('keydown',e=>{
- if(file.open||e.repeat)return;
+ if(file.open||result.open||e.repeat)return;
+ if(activeApp){if(e.key==='Escape')closeApp();return}
  if(!unlocked&&e.key==='ArrowUp'){e.preventDefault();showHome(true)}
  else if(unlocked&&e.key==='Escape')showHome(false);
 });
