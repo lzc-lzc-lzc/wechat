@@ -280,6 +280,47 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
 .wxComposer .wxInput{flex:1;font-size:.88em;color:#858585;background:#2c2c2c;border:1px solid #343434;border-radius:.56em;min-height:2.82em;margin:0 .25em}
 @media(orientation:landscape) and (max-height:500px){#chatPage{font-size:4.4cqw}}
 
+/* Simulated outgoing call */
+#phone.dialing #status{color:#fff;padding:0 6.5%;font-size:calc(26 * var(--u));height:calc(76 * var(--u))}
+.dialing #archive{display:none}
+.dialing #status time::after{content:"";display:inline-block;width:.29em;height:.29em;background:#f49d4d;border-radius:50%;position:absolute;top:14%;right:23%}
+.dialing #toast{bottom:47%;left:50%;right:auto;transform:translateX(-50%);width:max-content;font-size:calc(25 * var(--u))}
+#outgoing{
+ --key:min(20cqw,10.8cqh);
+ z-index:2;text-align:center;color:#fff;
+ background:radial-gradient(ellipse 115% 48% at 35% 33%,#87652977,transparent),linear-gradient(172deg,#746042 0%,#735321 43%,#42351c 71%,#302c1b 95%);
+ font-size:calc(24 * var(--u));animation:dialIn .18s ease-out;
+}
+@keyframes dialIn{from{opacity:.55;transform:translateY(1.6%)}}
+.dialHeading{padding-top:max(11.2cqh,calc(var(--top) + 95 * var(--u)))}
+.dialStatus{display:flex;align-items:center;justify-content:center;gap:.34em;font-size:1.55em}
+.dialStatus span{background:white;color:#131313;border-radius:.19em;font-size:.49em;line-height:1.4;padding:0 .33em;font-weight:650}
+.dialStatus strong{color:#ffffff92;font-weight:550}
+#dialName{font-weight:600;font-size:2.32em;line-height:1.25;margin:.085em 0 0}
+#dialInfo{font-size:1.1em;margin:1em 0;color:#fffdddde;letter-spacing:.02em}
+#dialActions,#dialKeys{display:grid;grid-template-columns:repeat(3,1fr);width:89.6%;position:absolute;left:5.2%;bottom:max(calc(var(--bottom) + 2.2cqh),6.25cqh);row-gap:2.95cqh}
+#outgoing button{display:flex;align-items:center;flex-direction:column;gap:.41em;line-height:1.18;white-space:nowrap}
+#outgoing button>span{
+ width:var(--key);height:var(--key);border-radius:50%;display:grid;place-items:center;
+ background:linear-gradient(#ffffff22,#ffffff21);box-shadow:inset 0 1px 1px #ffefc692,inset 0 -1px 2px #ffeac57a,0 0 0 .6px #0009;
+ transition:transform .12s,background-color .12s
+}
+#outgoing button:active>span{transform:scale(.94);background-color:#ffffff30}
+#outgoing button[aria-pressed=true]>span{color:#403422;background:#fff}
+#outgoing #endCall>span{background:#c62b1f;box-shadow:inset 0 1px 2px #ff776d,inset 0 -1px 1px #ff3d32}
+#outgoing svg{width:41%;height:41%}
+#videoBtn svg{opacity:.5}
+#dialKeys{row-gap:1.5cqh;bottom:max(22.3cqh,calc(var(--bottom) + 18.3cqh))}
+#dialKeys button>span{font-size:2.05em;width:calc(.84 * var(--key));height:calc(.84 * var(--key))}
+#outgoing.keypad #dialActions button:not(#keypadBtn):not(#endCall){display:none}
+#outgoing.keypad #endCall{grid-column:2}
+#outgoing.keypad #keypadBtn span{display:none}
+#outgoing.keypad #keypadBtn{justify-content:center}
+#outgoing.keypad #dialInfo{font-size:1.65em;margin:.3em auto 0;max-width:85%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wxComposer.wxClosed{padding-inline:.78em}
+.wxClosed .wxInput{display:grid;place-items:center;color:#aaa;line-height:1.6;font-size:.86em;min-height:2.95em;margin:0}
+#padLabel{font-weight:inherit}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -392,7 +433,6 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
    </div>
   </div>
   <div id="callPage" hidden>
-   <button class="contact" id="dialChen"><span><strong>陈实</strong><small>常用联系人</small></span><span class="dial"><svg aria-hidden="true"><use href="#i-call"/></svg></span></button>
    <button class="contact" id="dialAlarm"><span><strong>110 紧急报警</strong><small>紧急呼叫</small></span><span class="dial"><svg aria-hidden="true"><use href="#i-call"/></svg></span></button>
   </div>
   <div id="photosPage" hidden>暂无照片</div>
@@ -440,6 +480,45 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
   </article>
  </div>
  <button id="appBar" aria-label="返回主屏幕"></button>
+</section>
+<section id="outgoing" class="layer" aria-label="模拟呼叫" hidden>
+ <div class="dialHeading">
+  <div class="dialStatus"><span>主号 2</span><strong id="dialState" aria-live="polite">正在呼叫…</strong></div>
+  <h2 id="dialName"></h2>
+  <p id="dialInfo" role="status"></p>
+ </div>
+ <div id="dialActions">
+  <button id="speakerBtn" aria-pressed="false">
+   <span><svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M3 11h4l6-5q2-1.5 2 1v18q0 2.5-2 1l-6-5H3q-2 0-2-2v-6q0-2 2-2"/>
+    <path d="M19 12q3 4 0 8m4-11q5 7 0 14m4-17q7 10 0 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+   </svg></span>免提
+  </button>
+  <button id="videoBtn" aria-disabled="true">
+   <span><svg viewBox="0 0 32 32" aria-hidden="true">
+    <path fill-rule="evenodd" d="M6 7h12q4 0 4 4v10q0 4-4 4H6q-4 0-4-4V11q0-4 4-4M24 13l5-4q2-1 2 1v12q0 2-2 1l-5-4ZM8.2 13.2c0-5 8-5 8-.4 0 2.9-3.3 3.2-3.3 5.1h-2.1c0-3.2 3-3.4 3-5.1 0-2-3.2-1.9-3.2.4Zm2.3 7.5a1.4 1.4 0 1 0 2.8 0 1.4 1.4 0 0 0-2.8 0"/>
+   </svg></span>FaceTime 通话
+  </button>
+  <button id="muteBtn" aria-pressed="false">
+   <span><svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M12 7a4 4 0 0 1 8 0v8L12 7Zm0 6 7.2 7.2A4.3 4.3 0 0 1 12 17Z"/>
+    <path d="M9 14v3a7 7 0 0 0 11 5.8m3-4.3V14M16 24v4m-5 0h10M6 6l20 20" stroke="currentColor" stroke-linecap="round" stroke-width="2" fill="none"/>
+   </svg></span>静音
+  </button>
+  <button id="moreBtn">
+   <span><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="16" r="2.4"/><circle cx="16" cy="16" r="2.4"/><circle cx="25" cy="16" r="2.4"/></svg></span>更多
+  </button>
+  <button id="endCall">
+   <span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 19C2 8 30 8 30 19q0 2.8-2.4 2.2l-3.8-.6c-2.5-.4-1.6-4.4-3.3-4.8a21 21 0 0 0-9 0c-1.7.4-.8 4.4-3.3 4.8l-3.8.6Q2 21.8 2 19"/></svg></span>结束
+  </button>
+  <button id="keypadBtn" aria-controls="dialKeys" aria-expanded="false">
+   <span><svg viewBox="0 0 32 32" aria-hidden="true">
+    <g id="dialDots"><circle cx="7.5" cy="8" r="3.4"/><circle cx="16" cy="8" r="3.4"/><circle cx="24.5" cy="8" r="3.4"/></g>
+    <use href="#dialDots" y="8"/><use href="#dialDots" y="16"/>
+   </svg></span><b id="padLabel">拨号键盘</b>
+  </button>
+ </div>
+ <div id="dialKeys" hidden></div>
 </section>
 <dialog id="callResult" aria-labelledby="caller" aria-describedby="callText">
  <h2 id="caller"></h2><p id="callText"></p>
@@ -540,6 +619,7 @@ function openApp(id,button){
 function closeApp(){
  if(!activeApp)return;
  if(result.open)result.close();
+ if(!outgoing.hidden)endCall();
  panel.hidden=true;
  phone.classList.remove('inside','wxOpen');
  toast.classList.remove('show');
@@ -643,7 +723,68 @@ function showCall(name,message){
  el('callText').textContent=message;
  result.showModal();
 }
-el('dialChen').onclick=()=>showCall('陈实','号码不可用（号码停机或注销）');
+const people=[
+  {name:'陈实',closed:true,letter:'C',id:'chenshi_press'},
+  {name:'房东六姐',letter:'F',id:'liujie_06'},
+  {name:'妈妈',letter:'M',id:'pingan_365'},
+  {name:'刘老板',letter:'L',id:'laoliu_88'},
+  {name:'贾经理',letter:'J',id:'jia_work'}
+ ];
+// Only simulate outgoing calls inside the game, never dial the device.
+const outgoing=el('outgoing'),keys=el('dialKeys'),padButton=el('keypadBtn');
+let callingFrom=null;
+for(const person of people){
+ const button=document.createElement('button');
+ button.className='contact';
+ button.innerHTML='<span><strong></strong><small>常用联系人</small></span><span class="dial"><svg aria-hidden="true"><use href="#i-call"/></svg></span>';
+ button.querySelector('strong').textContent=person.name;
+ if(person.closed)button.id='dialChen';
+ button.onclick=()=>{
+  if(person.closed)return showCall(person.name,'号码不可用（号码停机或注销）');
+  callingFrom=button;
+  el('dialName').textContent=person.name;
+  el('dialInfo').textContent='';
+  for(const toggle of outgoing.querySelectorAll('[aria-pressed]'))toggle.setAttribute('aria-pressed','false');
+  setKeypad(false);
+  toast.classList.remove('show');
+  phone.classList.add('dialing');
+  panel.inert=true;
+  outgoing.hidden=false;
+  el('endCall').focus({preventScroll:true});
+ };
+ el('dialAlarm').before(button);
+}
+function endCall(){
+ outgoing.hidden=true;
+ phone.classList.remove('dialing');
+ toast.classList.remove('show');
+ panel.inert=false;
+ callingFrom?.focus({preventScroll:true});
+ callingFrom=null;
+}
+el('endCall').onclick=endCall;
+for(const toggle of outgoing.querySelectorAll('[aria-pressed]')){
+ toggle.onclick=()=>toggle.setAttribute('aria-pressed',String(toggle.getAttribute('aria-pressed')!=='true'));
+}
+el('moreBtn').onclick=el('videoBtn').onclick=()=>inform('暂未启用该功能');
+for(const digit of '123456789*0#'){
+ const key=document.createElement('button');
+ key.innerHTML='<span>'+digit+'</span>';
+ key.onclick=()=>{
+  const info=el('dialInfo');
+  info.textContent=(info.textContent+digit).slice(-12);
+ };
+ keys.append(key);
+}
+function setKeypad(open){
+ outgoing.classList.toggle('keypad',open);
+ keys.hidden=!open;
+ el('dialInfo').hidden=!open;
+ padButton.setAttribute('aria-expanded',String(open));
+ el('padLabel').textContent=open?'隐藏':'拨号键盘';
+}
+padButton.onclick=()=>setKeypad(keys.hidden);
+
 el('dialAlarm').onclick=()=>showCall('110 紧急报警 · 模拟通话','目前没有发生什么，你只好挂掉');
 document.addEventListener('keydown',e=>{if(e.key==='Tab')phone.classList.add('keyboard')});
 phone.addEventListener('pointerdown',()=>phone.classList.remove('keyboard'),true);
@@ -718,7 +859,10 @@ document.addEventListener('keydown',e=>{
  if(quick.open||file.open||result.open||e.repeat)return;
  if(activeApp){
   if(e.key==='Escape'){
-   if(activeApp==='chat')wx.back();
+   if(!outgoing.hidden){
+    if(!keys.hidden)setKeypad(false);
+    else endCall();
+   }else if(activeApp==='chat')wx.back();
    else closeApp();
   }
   return;
@@ -730,13 +874,6 @@ document.addEventListener('keydown',e=>{
 // In-game WeChat. The two launchers use one contact list and one read state.
 const wx=(()=>{
  const root=el('chatPage');
- const people=[
-  {name:'陈实',letter:'C',id:'chenshi_press'},
-  {name:'房东六姐',letter:'F',id:'liujie_06'},
-  {name:'妈妈',letter:'M',id:'pingan_365'},
-  {name:'刘老板',letter:'L',id:'laoliu_88'},
-  {name:'贾经理',letter:'J',id:'jia_work'}
- ];
  const tabs=['微信','通讯录','发现','我'];
  const face='M2.5 21v-1.2c0-2.4 6.8-3.2 7.1-5v-1.6c-1.1-1-1.9-2.1-1.9-5.8a4.3 4.3 0 0 1 8.6 0c0 3.7-.8 4.8-1.9 5.8v1.6c.3 1.8 7.1 2.6 7.1 5V21Z';
  const ring='<circle cx="12" cy="12" r="10.3"/>';
@@ -818,6 +955,7 @@ const wx=(()=>{
    '<div class="wxGroup"><button class="wxAction" data-wx="chat" data-user="'+i+'">'+svg('bubble')+'发消息</button>'+
    '<button class="wxAction" data-wx="off">'+svg('call')+'音视频通话</button></div>';
  }
+ const closedComposer='<div class="wxComposer wxClosed"><span class="wxInput" role="status">该帐号已注销，无法发送消息</span></div>';
  const composer='<div class="wxComposer">'+iconButton('voice','语音')+
   '<button class="wxInput" data-wx="off">可按住 转文字</button>'+iconButton('smile','表情')+iconButton('add','更多功能')+'</div>';
  function nav(index){
@@ -839,7 +977,7 @@ const wx=(()=>{
   root.dataset.view=view||['list','book','discover','me'][tab];
   root.innerHTML='<header class="wxTop">'+iconButton('back',top?'返回主屏幕':'返回','back')+
    '<h2>'+title+'</h2><div>'+actions+'</div></header><div class="wxScroll">'+main+'</div>'+
-   (top?nav(tab):chat?composer:'');
+   (top?nav(tab):chat?(people[i].closed?closedComposer:composer):'');
   root.querySelector('.wxScroll').scrollTop=y;
   root.querySelector('[data-wx="back"]').focus({preventScroll:true});
  }
