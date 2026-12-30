@@ -5,7 +5,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090c13">
-<title>霭崂村 · 陈诺的手机</title>
+<title>兰亭村 · 陈诺的手机</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
@@ -206,6 +206,80 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
 #quickNetwork{margin-top:2.35cqw;padding:2.15cqw 2.45cqw;border-radius:2.05cqw;background:#ffffff0f;color:#ccd6e2;font-size:.9em}
 @media(max-height:500px) and (orientation:landscape){#quick{font-size:2.9cqw}}
 
+/* WeChat inside the phone shell */
+#phone.wxOpen #status{color:#fff;font-size:calc(23 * var(--u));padding:0 5%}
+.wxOpen #panel{background:#111;color:#d7d7d7}
+.wxOpen #panel .appnav{display:none}
+.wxOpen #scroller{display:flex;overflow:hidden;padding:0}
+.wxOpen #appBar:after{background:#ffffff65}
+.wxOpen #toast{bottom:48%;left:50%;right:auto;transform:translate(-50%,50%);width:max-content;font-size:clamp(13px,3.8cqw,18px);padding:.9em 1.4em;background:#363636f7;border-radius:.75em;box-shadow:0 4px 25px #0004}
+#chatPage{
+ --wxSafe:calc(var(--bottom) + 39 * var(--u));--wxLine:#303030;--wxGray:#888;
+ --wxCard:#191919;--wxGreen:#07c160;
+ flex:1;min-width:0;display:flex;flex-direction:column;
+ font-size:clamp(11px,4.4cqw,22px);line-height:1.35;
+}
+#chatPage svg{width:1.36em;height:1.36em;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.45}
+#chatPage button:active{background-color:#ffffff0d}
+.wxTop{flex:none;display:flex;align-items:center;justify-content:space-between;height:2.65em;position:relative;padding:0 .4em;border-bottom:1px solid #282828}
+.wxTop h2{position:absolute;left:25%;right:25%;font-size:1em;text-align:center;font-weight:550;margin:0;pointer-events:none}
+.wxTop div,.wxNav,.wxComposer{display:flex;align-items:center}
+.wxTop button,.wxComposer button:not(.wxInput){display:grid;place-items:center;width:2.35em;height:2.5em}
+.wxTop button[data-wx=back]{justify-items:start;padding-left:.25em}
+.wxScroll{flex:auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:var(--wxSafe);-webkit-overflow-scrolling:touch}
+.wxScroll::-webkit-scrollbar{display:none}
+#chatPage[data-view=list] .wxScroll,#chatPage[data-view=book] .wxScroll{background:var(--wxCard);padding-bottom:0}
+#chatPage[data-view=me] .wxTop,#chatPage[data-view=card] .wxTop{background:var(--wxCard);border:0}
+#chatPage[data-view=chat] .wxTop{border:0}
+#chatPage[data-view=me] .wxScroll,#chatPage[data-view=discover] .wxScroll{padding-bottom:.6em}
+.wxNav,.wxComposer{flex:none;align-items:stretch;padding-bottom:var(--wxSafe);background:#1d1d1d;border-top:1px solid var(--wxLine)}
+.wxNav button{position:relative;width:25%;display:flex;align-items:center;flex-direction:column;gap:.48em;font-size:.61em;padding:.86em 0 .43em}
+#chatPage .wxNav svg{width:2.52em;height:2.52em;stroke-width:1.35}
+.wxNav [aria-current]{color:var(--wxGreen)}
+.wxNav [aria-current] .wxFill{fill:currentColor}
+.wxNav [aria-current] .wxNeedle{fill:#1d1d1d;stroke:#1d1d1d}
+.wxAvatar{display:grid;place-items:center;flex:none;width:3em;aspect-ratio:1;border-radius:50%;color:#ffdfda;font-weight:500;
+ background:radial-gradient(ellipse at 24% 12%,#af2c34,#74131e 38%,#360710 72%,#120307 100%);
+ box-shadow:inset 0 0 0 1px #ff62622b,0 1px 4px #0003}
+.wxAvatar:before{display:none}
+.wxThread,.wxContact,.wxMenu,.wxSelf,.wxProfile,.wxAction{display:flex;align-items:center;width:100%;text-align:left}
+.wxThread,.wxContact{position:relative;gap:.72em;padding-left:.9em}
+.wxThread .wxAvatar{font-size:1.2em;width:2.5em}
+.wxSummary,.wxContact>span:last-child{flex:1;display:flex;flex-direction:column;justify-content:center;height:4.52em;gap:.27em;border-bottom:1px solid var(--wxLine)}
+.wxSummary small,.wxProfile small,.wxSelf small,.wxDetails small{display:block;color:var(--wxGray);font-size:.86em;font-weight:400}
+.wxCount{position:absolute;left:4em;top:.58em;font-size:.75em;width:1.5em;line-height:1.5em;background:#fa5151;color:white;border-radius:50%;text-align:center}
+.wxLetter,.wxTotal{color:var(--wxGray);font-size:.85em}
+.wxLetter{padding:1.05em 1em .42em}
+.wxContact .wxAvatar{width:2.5em}
+.wxContact>span:last-child{height:3.56em}
+.wxIndex{display:grid;position:absolute;right:0;top:48%;transform:translateY(-50%);font-size:.62em;color:#989898;font-weight:500}
+.wxIndex button{width:2.35em;height:2.1em}
+.wxTotal{text-align:center;padding:1.15em}
+.wxGroup{margin-top:.54em;background:var(--wxCard);box-shadow:0 0 0 1px #ffffff0c}
+.wxMenu{gap:.95em;padding-left:.95em}
+.wxChevron{display:flex;align-items:center;justify-content:space-between}
+.wxChevron:after{content:"";display:block;width:.4em;height:.4em;border:solid #5c5c5c;border-width:.12em .12em 0 0;transform:rotate(45deg);margin-right:1.06em}
+.wxMenu .wxChevron{flex:auto;min-height:2.97em}
+.wxMenu+.wxMenu .wxChevron,.wxAction+.wxAction{border-top:1px solid var(--wxLine)}
+.wxSelf,.wxProfile{background:var(--wxCard);align-items:flex-start;gap:1.2em;padding:1.3em .9em 1.7em}
+.wxSelf{padding:1.25em 0 1.7em 1.45em;gap:1.05em}
+.wxSelf .wxAvatar,.wxProfile .wxAvatar{width:2.42em;font-size:1.57em}
+.wxProfile .wxAvatar{font-size:1.45em}
+.wxSelf b,.wxProfile b{display:block;font-size:1.32em;font-weight:550;margin-bottom:.37em}
+.wxProfile small,.wxSelf small{font-size:.92em;line-height:1.5;overflow-wrap:anywhere}
+.wxMood{display:inline-block;font-size:.83em;color:#999;border:1px solid #393939;border-radius:1.5em;padding:.16em .62em;margin-top:.55em}
+.wxSelf>.wxChevron{margin-left:auto;flex-direction:column;gap:1.05em;padding-top:.45em;color:#8595ac}
+#chatPage .wxSelf svg{width:1.12em;height:1.12em;margin-right:1em}
+.wxDetails{width:100%;background:var(--wxCard);text-align:left;padding:0 0 .88em .9em}
+.wxDetails .wxChevron{height:2.9em;border-top:1px solid var(--wxLine);font-weight:500}
+.wxDetails small{padding-right:1.15em}
+.wxAction{height:3em;justify-content:center;gap:.5em;font-weight:550;color:#899eb6}
+#chatPage .wxAction svg{width:1.15em;height:1.15em}
+.wxComposer{align-items:center;padding:.46em .12em var(--wxSafe)}
+#chatPage .wxComposer svg{height:1.55em;width:1.55em}
+.wxComposer .wxInput{flex:1;font-size:.88em;color:#858585;background:#2c2c2c;border:1px solid #343434;border-radius:.56em;min-height:2.82em;margin:0 .25em}
+@media(orientation:landscape) and (max-height:500px){#chatPage{font-size:4.4cqw}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -231,7 +305,7 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
 </symbol>
 </defs>
 </svg>
-<main id="phone" aria-label="霭崂村 ARG · 陈诺的手机">
+<main id="phone" aria-label="兰亭村 ARG · 陈诺的手机">
 <div id="shell">
 <header id="status">
  <time>18:30</time>
@@ -274,7 +348,7 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
    <div class="notice-copy"><div class="notice-head"><strong>通讯录</strong><small>现在</small></div><p>您的联系人陈实手机号已注销。</p></div>
   </article>
   <article class="notice"><div class="icon shield"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
-   <div class="notice-copy"><div class="notice-head"><strong>中国反诈App</strong><small>现在</small></div><p>霭崂村多名游客失踪，手机号随后注销。</p></div>
+   <div class="notice-copy"><div class="notice-head"><strong>中国反诈App</strong><small>现在</small></div><p>兰亭村多名游客失踪，手机号随后注销。</p></div>
   </article>
  </div>
  <div class="lock-tools">
@@ -289,6 +363,7 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
   <h1 id="appTitle"></h1>
  </div>
  <div id="scroller" tabindex="0">
+  <div id="chatPage" hidden></div>
   <div id="settingsPage" hidden>
    <div class="group">
     <button id="flight" class="switchRow" role="switch" aria-checked="false">
@@ -342,11 +417,11 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
    </div>
    <div class="news">
     <div class="crumb">当前位置　首页　›　风险提示</div>
-    <h2>霭崂村游客失踪后，手机号接连注销</h2>
+    <h2>兰亭村游客失踪后，手机号接连注销</h2>
     <div class="byline">发布时间　1月5日　　来源　临雾县反诈中心</div>
-    <p>近日，临雾县反诈中心在核实几起针对寻人家属的诈骗线索时，发现一件蹊跷的事。三名先后在霭崂村后山失踪的外地游客，手机号码都在失踪后的第二天被注销。自此，三人杳无音信。</p>
+    <p>近日，临雾县反诈中心在核实几起针对寻人家属的诈骗线索时，发现一件蹊跷的事。三名先后在兰亭村后山失踪的外地游客，手机号码都在失踪后的第二天被注销。自此，三人杳无音信。</p>
     <h3>寄存在村口的行李</h3>
-    <p>去年十二月，游客许某独自来到霭崂村。村口杂货店的老板娘记得，他进山前在店里买了两节电池，还把一只深蓝色的旅行包寄存在柜台后面。</p>
+    <p>去年十二月，游客许某独自来到兰亭村。村口杂货店的老板娘记得，他进山前在店里买了两节电池，还把一只深蓝色的旅行包寄存在柜台后面。</p>
     <p>“他说上去拍几张照片，赶得上四点半那趟车。怕我记不住哪个包是他的，还把名字写在了小票背面。”</p>
     <p>下午四点二十分，许某给母亲打了个电话，问她要不要带一袋村里晒的笋干。母亲说家里还有，让他早点回来吃饭。通话持续了四十七秒。</p>
     <p>那天最后一班车开走时，旅行包还在柜台后面。</p>
@@ -356,7 +431,7 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
     <p>另外两名游客的家属也有相同的经历。三人进山的日期相隔数月，彼此并不认识。家属至今都没弄清楚，究竟是谁办理了号码注销手续。</p>
     <h3>三张相同的截图</h3>
     <p>寻人启事发布后，三户人家先后收到陌生账号发来的私信。对方自称是另一名失踪游客的家属，说自己花钱找人恢复了通话记录，可以帮忙查到最后一次通话的位置。</p>
-    <p>为取信家属，对方分别发来一张地图截图。三张图上的姓名和号码各不相同，标记的位置却分毫不差，都在霭崂村后山一座早已拆除的旧候车亭旁。</p>
+    <p>为取信家属，对方分别发来一张地图截图。三张图上的姓名和号码各不相同，标记的位置却分毫不差，都在兰亭村后山一座早已拆除的旧候车亭旁。</p>
     <p>当许某的姐姐要求对方出示原始记录时，消息旁边出现了一个红色的感叹号。此后，那个账号再也没有上线。</p>
     <p>临雾县反诈中心提醒，切勿向声称能有偿定位失踪人员的陌生账号转账。上述截图的来源尚未查明，图中的位置也未获证实。</p>
     <p>截至发稿，三名游客仍然下落不明。许某的母亲一直没有换过号码。她说，儿子从小就能背出这一串数字，哪怕借到一部电话，也能打回家。</p>
@@ -385,8 +460,8 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
  <div id="quickNetwork" aria-live="polite"></div>
 </dialog>
 <dialog id="file" aria-labelledby="file-title">
- <h2 id="file-title">霭崂村 · 陈诺的手机</h2>
- <p>弟弟陈实是名记者。他在花语论坛上读到霭崂村后山的失踪传闻，独自前去调查。发来几条奇怪的消息后，他就失去了联系。</p>
+ <h2 id="file-title">兰亭村 · 陈诺的手机</h2>
+ <p>弟弟陈实是名记者。他在花语论坛上读到兰亭村后山的失踪传闻，独自前去调查。发来几条奇怪的消息后，他就失去了联系。</p>
  <small>虚构解谜游戏 · 消息与通知均为剧情模拟</small>
  <form method="dialog"><button value="restart">重看开场</button><button value="close" autofocus>返回</button></form>
 </dialog>
@@ -440,7 +515,7 @@ for(const id of ['call','chat','shield','notes'])el('dock').append(makeApp(id,tr
 
 // The grid and the dock share app state, including navigation and settings.
 const panel=el('panel'),scroller=el('scroller'),result=el('callResult');
-const titles={settings:'设置',call:'通讯录与通话',photos:'最近项目',shield:'反诈中心'};
+const titles={chat:'微信',settings:'设置',call:'通讯录与通话',photos:'最近项目',shield:'反诈中心'};
 let activeApp=null,launcher=null;
 function openApp(id,button){
  if(!titles[id]){inform(apps[id]+'暂未开放');return}
@@ -453,10 +528,12 @@ function openApp(id,button){
  el('appTitle').textContent=titles[id];
  for(const name of Object.keys(titles))el(name+'Page').hidden=name!==id;
  panel.classList.toggle('reading',id==='shield');
+ phone.classList.toggle('wxOpen',id==='chat');
  panel.hidden=false;
  phone.classList.add('inside');
  scroller.scrollTop=0;
- el('returnHome').focus({preventScroll:true});
+ if(id==='chat')wx.start();
+ else el('returnHome').focus({preventScroll:true});
  home.inert=true;
  home.setAttribute('aria-hidden','true');
 }
@@ -464,7 +541,8 @@ function closeApp(){
  if(!activeApp)return;
  if(result.open)result.close();
  panel.hidden=true;
- phone.classList.remove('inside');
+ phone.classList.remove('inside','wxOpen');
+ toast.classList.remove('show');
  home.inert=false;
  home.setAttribute('aria-hidden','false');
  launcher.focus({preventScroll:true});
@@ -638,10 +716,162 @@ file.addEventListener('close',()=>{if(file.returnValue==='restart')showHome(fals
 el('camera').onclick=()=>inform('相机暂时不可用');
 document.addEventListener('keydown',e=>{
  if(quick.open||file.open||result.open||e.repeat)return;
- if(activeApp){if(e.key==='Escape')closeApp();return}
+ if(activeApp){
+  if(e.key==='Escape'){
+   if(activeApp==='chat')wx.back();
+   else closeApp();
+  }
+  return;
+ }
  if(!unlocked&&e.key==='ArrowUp'){e.preventDefault();showHome(true)}
  else if(unlocked&&e.key==='Escape')showHome(false);
 });
+
+// In-game WeChat. The two launchers use one contact list and one read state.
+const wx=(()=>{
+ const root=el('chatPage');
+ const people=[
+  {name:'陈实',letter:'C',id:'chenshi_press'},
+  {name:'房东六姐',letter:'F',id:'liujie_06'},
+  {name:'妈妈',letter:'M',id:'pingan_365'},
+  {name:'刘老板',letter:'L',id:'laoliu_88'},
+  {name:'贾经理',letter:'J',id:'jia_work'}
+ ];
+ const tabs=['微信','通讯录','发现','我'];
+ const face='M2.5 21v-1.2c0-2.4 6.8-3.2 7.1-5v-1.6c-1.1-1-1.9-2.1-1.9-5.8a4.3 4.3 0 0 1 8.6 0c0 3.7-.8 4.8-1.9 5.8v1.6c.3 1.8 7.1 2.6 7.1 5V21Z';
+ const ring='<circle cx="12" cy="12" r="10.3"/>';
+ const glyphs={
+  back:'<path d="m15.5 3.5-8.5 8.5 8.5 8.5"/>',
+  search:'<circle cx="10.2" cy="10.2" r="7.8"/><path d="m16 16 6 6"/>',
+  add:ring+'<path d="M6.6 12h10.8M12 6.6v10.8"/>',
+  more:'<path d="M4 12h.1m7.9 0h.1m7.9 0h.1" stroke-width="4"/>',
+  person:'<path class="wxFill" d="'+face+'"/>',
+  book:'<path transform="translate(-1) scale(.91 1)" class="wxFill" d="'+face+'"/><path d="M17 8h6m-5 3.3h5m-3 3.3h3"/>',
+  friend:'<path transform="translate(-1) scale(.86 1)" d="'+face+'"/><path d="M16 9h7m-3.5-3.5v7"/>',
+  edit:'<path d="M10 21H1v-1.5c0-2.5 7-3 7-5.2v-1C5.7 10.8 5.5 7 6.7 5a4 4 0 0 1 7 0c1 2 1 5.8-1.4 8.3v1M12 22l1-3 8-8 2 2-8 8Z"/>',
+  bubble:'<path class="wxFill" d="M5.5 18.2C-3 12.4 2.3 2.7 12 2.7c6 0 10.6 4 10.6 9S18 20.6 12 20.6c-1.5 0-2.6-.2-3.8-.6l-3.6 1.8Z"/>',
+  compass:'<circle class="wxFill" cx="12" cy="12" r="10.4"/><path class="wxNeedle" d="m17 7-3.3 6.7L7 17l3.3-6.7Z"/>',
+  smile:ring+'<path d="M8 9h.1m7.8 0h.1" stroke-width="3"/><path d="M6.5 13a5.6 5.6 0 0 0 11 0Z"/>',
+  voice:ring+'<path d="M8 11v2m3-4q2.6 3 0 6m3-9q5 6 0 12"/>',
+  call:'<path d="M3 2.5c-5 6 7 22 16 19.3 1-.4 2.1-2.1 2.1-3.5l-5-2.3-3 1.2a15 15 0 0 1-6.4-6.6L8 7 5.7 2Z"/><path d="M12 4h6v6h-6zm6 2 4-2v6l-4-2"/>',
+  qr:'<path d="M2 2h9v9H2zm14 0h6v6h-6zM2 16h6v6H2zm13-1h7v7h-7ZM6 6h1v1H6zM11 15v2m0 4v1m5-11h1m4 0h1"/>',
+  moments:Array.from(['#e45348','#815ed6','#138ff5','#05b868','#7bb63e','#e6b820','#e78b23','#e45348'],(c,i)=>'<path stroke="'+c+'" transform="rotate('+45*i+' 12 12)" d="M8 2.6Q12 1 16 2.6V12"/>').join(''),
+  video:'<path stroke-width="2" d="M12 12C5 1-1-1 4 16s11-17 17-13c3 2-2 26-7 12l-2-3Z"/>',
+  live:ring+'<circle cx="12" cy="12" r="6"/>',
+  scan:'<path d="M2 9V5a3 3 0 0 1 3-3h4m6 0h4a3 3 0 0 1 3 3v4m0 6v4a3 3 0 0 1-3 3h-4M9 22H5a3 3 0 0 1-3-3v-4M2 12h20"/>',
+  listen:'<path d="M12 17V2c1 4 11 3 7 10"/><ellipse cx="9" cy="18.5" rx="3.3" ry="2.8" fill="currentColor"/>',
+  look:'<path d="m12 1 4 4 6 2-2 5 2 5-6 2-4 4-4-4-6-2 2-5-2-5 6-2Zm-4 4 4 2 4-2v5l4 2-4 2v5l-4-2-4 2v-5l-4-2 4-2Z"/>',
+  find:'<path stroke-width="2" d="m12 2-1 6m4 3h7m-9 4 5 6m-9-6-2 6m0-10H2"/>',
+  near:'<circle cx="12" cy="9" r="2.6"/><path d="M7 2a10 10 0 0 0 0 17M17 2a10 10 0 0 1 0 17M9 14h6l-1 8h-4Z"/>',
+  game:'<circle cx="12" cy="12" r="4"/><path d="M12 8V1l11 11h-7" stroke="#199cff"/><path d="M16 12h7L12 23v-7" stroke="#04ba6d"/><path d="M12 16v7L1 12h7" stroke="#f04a49"/><path d="M8 12H1L12 1v7" stroke="#daa72c"/>',
+  mini:ring+'<path d="M17 10a2.5 2.5 0 1 0-5-1v6a2.5 2.5 0 1 1-5-1"/>',
+  save:'<path d="M12 1 2 7l10 6 10-6Z" stroke="#449aee"/><path d="M12 13v10L2 17V7m10 6 10-6v10l-10 6" stroke="#e15a55"/><path d="M12 13v10L2 17V7" stroke="#e2ac25"/>',
+  works:'<path d="M2 8h13v14H2zm3-3h13v14M8 2h13v14"/>',
+  photo:'<path d="M1.5 4h21v16h-21zm0 12 7-6 6 5m-1-1 4-3 5 4"/>',
+  gear:'<circle cx="12" cy="12" r="4"/><path d="M10 2h4l.6 3 2 .8 3-1.3 2 3-2 2.3.4 1.5 3 1-.7 3-3 .3-1.7 2 1 3-3 1.4-2.1-2h-3l-2 2-3-1.6 1-3-1.8-2-3-.3-.6-3 3-1 .4-1.6-2-2.3 2-3 3 1.3 2-.8Z"/>'
+ };
+ const svg=key=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+glyphs[key]+'</svg>';
+ glyphs.pay=glyphs.bubble+'<path d="m6.6 11 3 3 10-7" stroke-width="2"/>';
+ const avatar=name=>'<span class="wxAvatar" aria-hidden="true">'+name[0]+'</span>';
+ const iconButton=(key,label,action='off')=>'<button aria-label="'+label+'" data-wx="'+action+'">'+svg(key)+'</button>';
+ const discover=[
+  [['朋友圈','moments']],
+  [['视频号','video','#e58d30'],['直播','live','#ff603f']],
+  [['扫一扫','scan'],['听一听','listen','#ff5057']],
+  [['看一看','look','#e5b331'],['搜一搜','find','#ff5353']],
+  [['附近的人','near']],[['游戏','game']],[['小程序','mini','#837aff']]
+ ];
+ const mine=[
+  [['服务','pay','#53c580']],
+  [['收藏','save'],['朋友圈','photo'],['作品','works'],['表情','smile','#dbad32']],
+  [['设置','gear']]
+ ];
+ function menu(groups){
+  return groups.map(group=>'<div class="wxGroup">'+group.map(([label,key,color])=>
+   '<button class="wxMenu" data-wx="off"><span style="color:'+(color||'#379eff')+'">'+svg(key)+'</span><span class="wxChevron">'+label+'</span></button>'
+  ).join('')+'</div>').join('');
+ }
+ function myself(){
+  return '<button class="wxSelf" data-wx="off">'+avatar('陈诺')+
+   '<span><b>陈诺</b><small>微信号：chennuo_01</small><span class="wxMood">＋ 状态</span></span>'+
+   '<span class="wxChevron">'+svg('qr')+'</span></button>'+menu(mine);
+ }
+ let unread=true;
+ function chats(){
+  return people.map(({name},i)=>{
+   const notify=unread&&i===0;
+   return '<button class="wxThread" data-wx="chat" data-user="'+i+'">'+avatar(name)+
+    (notify?'<span class="wxCount">1</span>':'')+
+    '<span class="wxSummary"><span>'+name+'</span><small>'+(notify?'1 条未读消息':'暂无聊天记录')+'</small></span></button>';
+  }).join('');
+ }
+ function contacts(){
+  return people.map(({name,letter},i)=>
+   '<div class="wxLetter" id="wx-'+letter+'">'+letter+'</div><button class="wxContact" data-wx="card" data-user="'+i+'">'+avatar(name)+'<span>'+name+'</span></button>'
+  ).join('')+'<div class="wxTotal">5 位联系人</div><aside class="wxIndex">'+
+   people.map(p=>'<button data-wx="jump" data-letter="'+p.letter+'">'+p.letter+'</button>').join('')+'</aside>';
+ }
+ function card(i){
+  const p=people[i];
+  return '<div class="wxProfile">'+avatar(p.name)+'<div><b>'+p.name+'</b><small>微信号：'+p.id+'</small><small>地区：未设置</small></div></div>'+
+   '<button class="wxDetails" data-wx="off"><span class="wxChevron">朋友资料</span><small>添加朋友的备注名、电话、标签、备忘、照片等，并设置朋友权限。</small></button>'+
+   '<div class="wxGroup"><button class="wxAction" data-wx="chat" data-user="'+i+'">'+svg('bubble')+'发消息</button>'+
+   '<button class="wxAction" data-wx="off">'+svg('call')+'音视频通话</button></div>';
+ }
+ const composer='<div class="wxComposer">'+iconButton('voice','语音')+
+  '<button class="wxInput" data-wx="off">可按住 转文字</button>'+iconButton('smile','表情')+iconButton('add','更多功能')+'</div>';
+ function nav(index){
+  return '<nav class="wxNav" aria-label="微信底部导航">'+tabs.map((label,i)=>
+   '<button data-wx="tab" data-tab="'+i+'" '+(index===i?'aria-current="page"':'')+'>'+svg(['bubble','book','compass','person'][i])+label+'</button>'
+  ).join('')+'</nav>';
+ }
+ let stack=[];
+ function render(){
+  toast.classList.remove('show');
+  const {tab,view,i,y=0}=stack[stack.length-1];
+  const chat=view==='chat',profile=view==='card',top=!view;
+  const title=chat?people[i].name:profile||tab===3?'':tabs[tab];
+  let actions='';
+  if(profile)actions=iconButton('edit','编辑资料')+iconButton('more','更多');
+  else if(chat)actions=iconButton('more','更多');
+  else if(tab<2)actions=iconButton('search','搜索')+(tab===0?iconButton('add','添加'):iconButton('friend','添加朋友'));
+  const main=profile?card(i):chat?'':[chats,contacts,()=>menu(discover),myself][tab]();
+  root.dataset.view=view||['list','book','discover','me'][tab];
+  root.innerHTML='<header class="wxTop">'+iconButton('back',top?'返回主屏幕':'返回','back')+
+   '<h2>'+title+'</h2><div>'+actions+'</div></header><div class="wxScroll">'+main+'</div>'+
+   (top?nav(tab):chat?composer:'');
+  root.querySelector('.wxScroll').scrollTop=y;
+  root.querySelector('[data-wx="back"]').focus({preventScroll:true});
+ }
+ function start(){stack=[{tab:0}];render()}
+ function back(){
+  if(stack.length<=1){closeApp();return}
+  stack.pop();render();
+ }
+ root.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-wx]');
+  if(!button)return;
+  const {wx:view,user,tab,letter}=button.dataset;
+  if(view==='back')return back();
+  if(view==='off')return inform('暂未启用该功能');
+  if(view==='jump')return el('wx-'+letter).scrollIntoView({block:'start'});
+  if(view==='tab')stack=[{tab:Number(tab)}];
+  else{
+   const i=Number(user);
+   if(view==='chat'&&i===0&&unread){
+    unread=false;
+    document.querySelectorAll('.chat .badge').forEach(b=>{
+     b.hidden=true;b.closest('button').setAttribute('aria-label','微信');
+    });
+   }
+   stack[stack.length-1].y=root.querySelector('.wxScroll').scrollTop;
+   stack.push({view,i});
+  }
+  render();
+ });
+ return {start,back};
+})();
+
 </script>
 </body>
 </html>
