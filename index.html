@@ -426,6 +426,125 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
  #qdQuery{font-size:.9em}
 }
 
+.icon.forum{background:linear-gradient(155deg,#fff,#ffe7ec)}
+.icon.forum svg{width:87%;height:87%;filter:drop-shadow(0 2px 2px #ae175033)}
+#panel[data-app=forum]{background:#fff9f7;color:#302329}
+#panel[data-app=forum] .appnav{display:none}
+#panel[data-app=forum] #scroller{display:flex;overflow:hidden;padding:0}
+#forumPage{--rose:#d94064;--ink:#302329;--soft:#88757a;--fline:#f2e9e8;--safe:calc(var(--bottom) + 40 * var(--u));font-size:4.24cqw;min-width:0;flex:1;display:flex;flex-direction:column;background:white}
+#forumPage button:active{opacity:.67}
+#forumPage svg{height:1.38em;width:1.38em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.huHead{height:2.95em;display:grid;grid-template-columns:3em 1fr 3em;flex:none;align-items:center;background:#fff9f7;border-bottom:1px solid #f3e9e8}
+.huHead strong,.huHead button{display:flex;align-items:center;justify-content:center;height:100%}
+.huHead strong{font-size:1.08em;gap:.25em;letter-spacing:.035em}
+#forumPage svg.huFlower{stroke:none;width:1.52em;height:1.52em}
+.huBody{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:var(--safe)}
+.huTabs{display:flex;border-top:1px solid var(--fline);background:#fffcfc;padding-bottom:var(--safe)}
+.huTabs button{flex:1;display:grid;justify-items:center;gap:.28em;padding:.72em 0 .4em;color:#807379;font-size:.7em}
+#forumPage .huTabs svg{width:2em;height:2em}
+.huTabs [aria-current]{color:var(--rose);font-weight:650}
+.huTabs [aria-current] svg{fill:#ffe9ed}
+#forumPage[data-screen="发现"] .huBody{padding:0 1em 1em;background:linear-gradient(#fff9f7,white 42%)}
+.huRankTitle{display:flex;align-items:center;justify-content:space-between;padding:.96em 0 .85em}
+.huRankTitle h2{font-size:1.36em;margin:0;letter-spacing:.02em}
+.huRankTitle span{font-size:.72em;color:var(--rose);display:flex;align-items:center;gap:.28em}
+.huRank{position:relative;display:flex;width:100%;gap:.7em;text-align:left;align-items:baseline;padding:1em 0;border-bottom:1px solid var(--fline);isolation:isolate}
+.huNum{width:1.38em;flex:none;text-align:center;color:#a19698;font:italic 700 1.15em/1.35 Arial,sans-serif}
+.huRank[data-index="1"] .huNum{color:#f5753c}
+.huRank[data-index="2"] .huNum{color:#e6aa27}
+.huTopic{flex:1}
+.huTopic strong{font-size:.97em;line-height:1.46;font-weight:600}
+.huTopic small{display:flex;justify-content:space-between;align-items:baseline;font-size:.74em;color:var(--soft);margin-top:.55em}
+.huScenery{display:block;overflow:hidden;background-size:201% auto;background-position:100% 89%;background-repeat:no-repeat;background-color:#81918e}
+.huRank[data-index="0"]{border-radius:1em;overflow:hidden;align-items:flex-end;min-height:8.8em;padding:1em;color:#fff;margin-bottom:.18em;border:0}
+.huRank .huScenery,.huRank .huScenery:after{position:absolute;inset:0;z-index:-1}
+.huRank .huScenery:after{content:"";background:linear-gradient(transparent 20%,#0b151d38 43%,#0b151deb 100%);z-index:0}
+.huRank[data-index="0"] .huNum{position:absolute;left:.88em;top:.8em;background:#ed486b;color:#fff;border-radius:.34em;font-size:1.03em;line-height:1.6;width:1.6em}
+.huRank[data-index="0"] strong{font-size:1.17em;letter-spacing:.02em;text-shadow:0 1px 4px #0007}
+.huRank[data-index="0"] small{color:#ffffffe0}
+.huArticle{padding:1.16em 1.1em .45em}
+.huArticle h2{font-size:1.37em;line-height:1.43;margin:0 0 .7em}
+.huArticle p{font-size:.98em;line-height:1.8;margin:.9em 0}
+.huArticle .huScenery{width:100%;aspect-ratio:1.65;border-radius:.72em;background-position:100% 87%}
+.huByline,.huComment,.huRecent,.huThread,.huBubble{display:flex;gap:.7em;text-align:left}
+.huByline,.huRecent,.huThread{align-items:center}
+.huFace{display:grid;place-items:center;border-radius:50%;height:2.4em;width:2.4em;flex:none;color:#ae405c;background:#ffdfeb;font-weight:600}
+.huFace[data-name="陈实"]{background:linear-gradient(145deg,#ae2c35,#260009);color:#ffe4df}
+.huFace[data-name="神秘小驴友"]{color:#346356;background:#d8ede0}
+.huFace[data-name="小新"]{color:#6076b0;background:#e4ecff}
+.huByline b,.huComment b{font-size:.86em;font-weight:600}
+.huByline small,.huComment small,.huThread small,.huThread time{font-size:.74em;color:var(--soft);display:block;margin-top:.22em}
+.huComments{padding:1.15em;border-top:.5em solid #faf6f5}
+.huComments h3,.huMineTitle{margin:0;font-size:1em}
+.huComments h3 small{color:var(--soft)}
+.huComment{padding:1em 0;border-bottom:1px solid var(--fline)}
+.huComment p{margin:.34em 0 .48em;font-size:.94em;line-height:1.5}
+.huComment .huFace{font-size:.9em}
+.huBan{text-align:center;margin:0 1.4em 1.4em;border-radius:.7em;color:#b6445d;background:#fff1f3;padding:1em;font-size:.87em}
+.huSearch{display:flex;align-items:center;gap:.5em;border-radius:2em;background:#f8f4f4;padding:.35em .4em .35em .87em;margin:1em;color:var(--soft)}
+.huSearch input{min-width:0;flex:1;border:none;outline:0;background:transparent;color:var(--ink);font-size:max(16px,.92em);user-select:text;-webkit-user-select:text}
+.huSearch button{font-size:.86em;background:var(--rose);color:#fff;padding:.65em 1.15em;border-radius:2em}
+.huEmpty{margin-top:19cqh;display:grid;justify-items:center;gap:.89em;color:var(--soft);font-size:.92em}
+#forumPage .huEmpty svg{width:3.6em;height:3.6em;color:#d6c4c8;stroke-width:1.1}
+.huMine{display:grid;justify-items:center;padding:3.25em 0 2em;background:linear-gradient(#fff9f7,#fff)}
+#huBlank,.huMine .huFace{display:grid;place-items:center;font-size:1.95em;width:2.6em;height:2.6em;border-radius:50%;box-shadow:0 0 0 4px #fff,0 5px 17px #7b37401c}
+#huBlank{background:#f0e9e7;color:white}
+#forumPage #huBlank svg{width:1.8em;height:1.8em;fill:white;stroke:none}
+.huMine h2{margin:.95em 0 .4em;font-size:1.29em}
+.huMine p{font-size:.85em;color:var(--soft);margin:0}
+.huMineTitle{padding:1.1em;border-top:.5em solid #faf6f5}
+.huRecent{padding:0 1.05em;width:100%;font-size:.95em}
+.huRecent .huScenery{aspect-ratio:1;width:4em;border-radius:.5em;background-position:100% 100%;flex:none}
+.huRecent svg{margin-left:auto;color:var(--soft);flex:none}
+.huBoxTabs{display:flex;border-bottom:1px solid var(--fline)}
+.huBoxTabs button{position:relative;flex:1;padding:1em 0;font-size:.95em;color:var(--soft)}
+.huBoxTabs button[aria-pressed=true]{color:var(--rose);font-weight:600}
+.huBoxTabs button[aria-pressed=true]:after{position:absolute;content:"";width:2em;bottom:0;height:3px;border-radius:9px;background:var(--rose);left:calc(50% - 1em)}
+.huEnvelope{position:relative}
+.huEnvelope i,.huBoxTabs i{position:absolute;top:.77em;left:calc(50% + 1.12em);width:.48em;height:.48em;background:#f34158;border-radius:50%;box-shadow:0 0 0 1.5px white}
+.huEnvelope i{left:calc(50% + .42em)}
+.huThread{width:100%;padding:1.2em 1em;border-bottom:1px solid var(--fline)}
+.huThread time{margin-left:auto;align-self:flex-start}
+.huWhen{text-align:center;margin:2em auto;color:var(--soft);font-size:.76em}
+#forumPage[data-screen="私聊"] .huBody{background:#f8f4f3}
+.huBubble{align-items:flex-start;padding:.55em .85em}
+.huBubble>span:last-child{background:#fff;padding:.72em .9em;max-width:72%;border-radius:.12em .8em .8em;font-size:.96em;line-height:1.55}
+.huMe{flex-direction:row-reverse}
+.huMe>span:last-child{background:#ffdce3;border-radius:.8em .12em .8em .8em}
+#huLogin{background:white;color:#33242a;width:min(84vw,350px,58dvh);max-width:90vw;max-height:88dvh;text-align:center;font-size:min(15px,3.5dvh);padding:1.6em;border-radius:1.35em}
+#huLogin svg{width:3.25em;height:3.25em;margin:0 auto .6em}
+#huLogin h2{font-size:1.25em}
+#huLogin form{display:grid;text-align:left;gap:.78em;font-size:.92em}
+#huLogin input{display:block;margin-top:.45em;color:#382832;width:100%;border-radius:.65em;border:1px solid #e8dfe2;padding:.65em .8em;background:#fcf9fa;font-size:16px;user-select:text;-webkit-user-select:text}
+#huLogin input:focus{outline:1px solid #e85975}
+#huLogin button[type=submit]{background:#d94064;color:#fff;padding:.85em;font-weight:600;font-size:1.1em}
+#huDismiss{position:absolute;top:.2em;right:.3em;font-size:1.55em;color:#867678}
+#huError{color:#bb2445}
+#huError:empty{display:none}
+#huLogin small{display:block;margin-top:1em;color:#867679;font-size:.8em}
+.chenPic,.huScenery{background-image:url("chen-story.webp")}
+.wxThread .wxSummary{min-width:0;padding-right:1em}
+.wxThread .wxSummary small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wxThread time{position:absolute;top:.92em;right:1.25em;font-size:.74em;color:#858585}
+.wxStamp{text-align:center;color:#828282;font-size:.73em;margin:1.6em 0}
+#chatPage[data-view=chat] .wxScroll{padding:0 .75em .3em;background:#111;overflow-anchor:none}
+.wxLine{display:flex;align-items:flex-start;gap:.72em;margin:.95em 0}
+.wxOwn{flex-direction:row-reverse}
+.wxLine .wxAvatar{width:2.37em;flex:none}
+.wxText{position:relative;max-width:71%;padding:.55em .72em;border-radius:.34em;background:#2c2c2c;line-height:1.45;overflow-wrap:anywhere;font-size:.97em;color:#ececec}
+.wxOwn .wxText{background:#57b66b;color:#061a0a}
+.wxText:before{position:absolute;content:"";top:.88em;left:-.2em;transform:rotate(45deg);width:.55em;height:.55em;background:inherit;border-radius:.09em}
+.wxOwn .wxText:before{left:auto;right:-.2em}
+.wxLine .wxShot{width:8.6em;border-radius:.45em}
+.wxStrip{display:flex;gap:.22em;margin-right:auto}
+.wxPreview .wxStrip>*{width:2.65em;height:2.65em;object-fit:cover;object-position:top;margin:0;border-radius:.13em}
+.wxCapture{display:block;max-width:100%}
+.wxShot .wxCapture{width:100%;aspect-ratio:1;object-fit:cover;object-position:top}
+.wxPost .wxShot .wxCapture{aspect-ratio:3/4}
+.wxFull .wxCapture{max-height:calc(100cqh - var(--top) - var(--bottom) - 100 * var(--u));object-fit:contain}
+.wxFull{min-height:0;overflow:hidden}
+.wxCover .chenPic.tile1{transform:translateY(-5%);clip-path:inset(5% 0 21%)}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -450,6 +569,14 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
 <symbol id="i-mail" viewBox="0 0 64 64">
  <rect x="3" y="11" width="58" height="42" rx="6.4" fill="#fff"/>
  <path d="M3 15 28 35Q32 38 36 35L61 15M4 51 24 32M60 51 40 32" fill="none" stroke="#3aaff8" stroke-linejoin="round" stroke-width="2"/>
+</symbol>
+<symbol id="i-forum" viewBox="0 0 64 64">
+ <defs>
+  <linearGradient id="petal" x1=".6" y1="0" x2=".45" y2="1"><stop stop-color="#ff928c"/><stop offset=".55" stop-color="#fb5276"/><stop offset="1" stop-color="#bf1852"/></linearGradient>
+  <path id="onePetal" fill="url(#petal)" d="M32 34C22 28 17 10 25 5C29 2 31 5 32 7C34 4 36 2 40 5C49 11 42 28 32 34Z"/>
+ </defs>
+ <use href="#onePetal"/><use href="#onePetal" transform="rotate(72 32 32)"/><use href="#onePetal" transform="rotate(144 32 32)"/><use href="#onePetal" transform="rotate(216 32 32)"/><use href="#onePetal" transform="rotate(288 32 32)"/>
+ <circle cx="32" cy="32" r="7.5" fill="#fff1ce"/><circle cx="32" cy="32" r="4.7" fill="#ffb242"/>
 </symbol>
 <symbol id="i-shield" viewBox="0 0 60 60">
 <path d="M30 8 46 14V27Q46 44 30 52Q14 44 14 27V14Z" stroke="currentColor" stroke-width="4" fill="none" stroke-linejoin="round"/>
@@ -571,6 +698,7 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
     <p>暂无邮件</p>
    </div>
   </section>
+  <section id="forumPage" hidden aria-label="花语论坛"></section>
   <div id="chatPage" hidden></div>
   <div id="settingsPage" hidden>
    <div class="group">
@@ -705,6 +833,18 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
  </div>
  <div id="quickNetwork" aria-live="polite"></div>
 </dialog>
+<dialog id="huLogin" aria-labelledby="huTitle">
+ <button type="button" aria-label="关闭登录" id="huDismiss">×</button>
+ <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-forum"/></svg>
+ <h2 id="huTitle">登录花语论坛</h2>
+ <form id="huForm" autocomplete="off">
+  <label>用户名<input id="huName" autocomplete="off" placeholder="请输入用户名" required maxlength="24"></label>
+  <label>密码<input id="huPass" type="password" autocomplete="new-password" placeholder="请输入密码" required maxlength="32"></label>
+  <span id="huError" role="alert"></span>
+  <button type="submit">登录</button>
+ </form>
+ <small>游戏内模拟账号，请勿输入真实密码</small>
+</dialog>
 <dialog id="file" aria-labelledby="file-title">
  <h2 id="file-title">兰亭村 · 陈诺的手机</h2>
  <p>弟弟陈实是名记者。他在花语论坛上读到兰亭村后山的失踪传闻，独自前去调查。发来几条奇怪的消息后，他就失去了联系。</p>
@@ -717,7 +857,7 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
 'use strict';
 const el=id=>document.getElementById(id);
 const lockScreen=el('lock'),home=el('home'),file=el('file'),toast=el('toast');
-const apps={chat:'微信',shield:'反诈App',notes:'备忘录',photos:'照片',call:'电话',settings:'设置',control:'控制中心',browser:'浏览器',mail:'邮箱'};
+const apps={chat:'微信',shield:'反诈App',notes:'备忘录',photos:'照片',call:'电话',settings:'设置',control:'控制中心',browser:'浏览器',mail:'邮箱',forum:'花语论坛'};
 // Handle a deliberate tap independently of the browser's post-swipe click delay.
 let tapStart;
 const phone=el('phone');
@@ -761,7 +901,7 @@ for(const id of ['call','chat','shield','notes'])el('dock').append(makeApp(id,tr
 
 // The grid and the dock share app state, including navigation and settings.
 const panel=el('panel'),scroller=el('scroller'),result=el('callResult');
-const titles={chat:'微信',settings:'设置',call:'通讯录与通话',photos:'最近项目',shield:'反诈中心',browser:'新标签页',mail:'邮箱'};
+const titles={chat:'微信',settings:'设置',call:'通讯录与通话',photos:'最近项目',shield:'反诈中心',browser:'新标签页',mail:'邮箱',forum:'花语论坛'};
 let activeApp=null,launcher=null;
 function openApp(id,button){
  if(!titles[id]){inform(apps[id]+'暂未开放');return}
@@ -780,6 +920,7 @@ function openApp(id,button){
  phone.classList.add('inside');
  scroller.scrollTop=0;
  if(id==='chat')wx.start();
+ else if(id==='forum')huayu.start();
  else el('returnHome').focus({preventScroll:true});
  home.inert=true;
  home.setAttribute('aria-hidden','true');
@@ -1042,16 +1183,17 @@ for(const event of ['pointerup','pointercancel','lostpointercapture'])lockScreen
 el('unlock').onclick=()=>showHome(true);
 el('bar').onclick=()=>showHome(false);
 el('archive').onclick=()=>{file.returnValue='';file.showModal()};
-file.addEventListener('close',()=>{if(file.returnValue==='restart')showHome(false)});
+file.addEventListener('close',()=>{if(file.returnValue==='restart'){huayu.reset();showHome(false)}});
 el('camera').onclick=()=>inform('相机暂时不可用');
 document.addEventListener('keydown',e=>{
- if(quick.open||file.open||result.open||e.repeat)return;
+ if(quick.open||file.open||result.open||el('huLogin').open||e.repeat)return;
  if(activeApp){
   if(e.key==='Escape'){
    if(!outgoing.hidden){
     if(!keys.hidden)setKeypad(false);
     else endCall();
    }else if(activeApp==='chat')wx.back();
+   else if(activeApp==='forum')huayu.back();
    else closeApp();
   }
   return;
@@ -1061,6 +1203,147 @@ document.addEventListener('keydown',e=>{
 });
 
 // In-game WeChat. The two launchers use one contact list and one read state.
+// A fictional, local-only forum. Only the story's login flag survives a reload.
+const huayu=(()=>{
+ const root=el('forumPage');
+ const stories=[
+  ['雾散之前，去兰亭村看一眼','小桥听雨','12月23日','8.9万','过了新桥，沿着溪边的石板路往上走，十来分钟就能看见那座小亭子。村里人管它叫“兰亭”。','赶早去最漂亮。山雾浮在屋脊上，竹林里全是水声，坐在亭子里刚好能看见整条河。','村口有家农家乐，窗边那张木桌正对着山。想找个清静地方过周末的，可以来这儿坐坐。'],
+  ['白沙湾，退潮后出现的第十三阶','拾贝人','12月20日','7.6万','老码头明明只有十二级石阶，渔民却说，大潮退得最远那天，水面下会多出一级。','我拿着爷爷年轻时的照片去数过。照片上第十三级有一只很小的脚印，现在那个位置只剩沙了。'],
+  ['末班车为什么总给最后一排留个座？','靠窗坐','12月18日','6.2万','青石镇开往县城的末班车，最后一排靠窗总放着一把蓝伞。我坐过四次，次次都在。','司机说那把伞有主人。可下车时我特意等到最后，也没见谁来拿。'],
+  ['有人在旧钟楼听过凌晨的第零声吗','半杯热茶','12月17日','5.8万','旧钟楼的钟拆走好几年了。附近夜班的人都说，跨年的时候，在十二声倒数开始以前，还会有一声从地下传上来。','去年我录了一段，回家听，第一声响起的时候，街上所有的狗都停了。'],
+  ['北岭隧道里，收音机能收到明天的天气','山路慢行','12月15日','4.7万','同事说北岭隧道中段有一小截，车里的收音机会跳到一个只有天气预报的频道。','上回明明是晴天，它却说大雪封路。第二天一早，山口真封了。'],
+  ['每到冬至，河里会亮起一条街','水巷旧事','12月13日','3.6万','南埠的老人说，修水库以前，河底那条老街有十七家店。冬至那晚站在桥上，能看见十七盏灯从街头亮到街尾。','今年有人约着去数灯。我奶奶只叮嘱了一句，多出来的那盏别数。'],
+  ['石榴巷那家只在雨天开门的照相馆','黑白底片','12月11日','2.9万','石榴巷尽头有扇红门，下雨时门口会摆出一块“立等可取”的木牌。天一晴，那儿又变成一堵墙。','有人说洗出来的照片上，身后会多一个小时候的自己。'],
+  ['南山的回声，为什么总慢半句话','竹叶青','12月09日','2.4万','在南山观景台喊一句，山谷里先是安静，等你和同伴聊起别的，刚才那句话才会传回来。','最奇怪的是，上周我一个人去，回来的是两个声音。'],
+  ['一封寄回原处的无字明信片','纸船','12月08日','1.8万','旧邮局门外的绿邮筒早就停用了。听说只要投进去一张空白明信片，七天后它就会出现在自家门缝里。','邻居给我看过一张，邮戳是三十年前的。'],
+  ['榕树底下那盘没下完的棋','晚风吹过','12月06日','1.2万','老街口的石桌上刻着棋盘，每天早上都有一盘没下完的棋，棋子是黑白两色的鹅卵石。','守夜的大叔说，没人来的夜里，白子也会自己往前走一步。']
+ ];
+ const comments=[
+  ['晓青','看起来真的不错诶','12月24日 09:12'],
+  ['神秘小驴友','不是吧，之前出的那种事你还敢去','12月24日 10:08'],
+  ['小新','啥事儿呀？','12月24日 10:13'],
+  ['神秘小驴友','就是有很多人在那里失踪了呀','12月24日 10:25'],
+  ['小新','真的假的，那我不去了','12月24日 10:30'],
+  ['陈实','到底出啥事儿了？','12月28日 14:26'],
+  ['神秘小驴友','私聊','12月28日 14:32']
+ ];
+ const dm=[
+  '听说那边去过的游客大多都失踪了',
+  '还有这种事，那我可要好好调查调查',
+  '不是哥们我劝你最好还是不要去',
+  '谁让我是记者呢？',
+  '好吧，兄弟别怪我没警告过你'
+ ];
+ const paths={
+  find:'<circle cx="10.3" cy="10.3" r="7.4"/><path d="m16 16 5.6 5.6"/>',
+  compass:'<circle cx="12" cy="12" r="9.8"/><path d="m16.7 7.3-2.9 6.5-6.5 2.9 2.9-6.5Z"/>',
+  user:'<circle cx="12" cy="7.6" r="4.5"/><path d="M3.6 21c0-4 3.2-6.6 8.4-6.6s8.4 2.6 8.4 6.6Z"/>',
+  mail:'<rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/>',
+  back:'<path d="m15 4-8 8 8 8"/>',
+  hot:'<path d="M13 2c1 4 6.8 7 6.8 12a7.8 7.8 0 0 1-15.6 0c0-2 1-4 3-6 0 2 1 3 2 3 2-3 3-5 3.8-9Z" fill="currentColor"/><path d="M12 12c.6 2.5 3 3.3 3 5.8a3 3 0 1 1-6 0c0-2.5 2.3-3.9 3-5.8Z" fill="white" stroke="none"/>',
+  arrow:'<path d="m9 5 7 7-7 7"/>',
+  close:'<path d="M6 6l12 12M18 6 6 18"/>'
+ };
+ const icon=name=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[name]+'</svg>';
+ const blossom='<svg class="huFlower" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-forum"/></svg>';
+ const pages=['搜索','发现','我的'];
+ const key='lanting.forum.active';
+ let logged=false,screen='发现',post=0,box='回复',savedY=0,read=false;
+ try{logged=sessionStorage.getItem(key)==='1'}catch{}
+ function header(){
+  const main=pages.includes(screen);
+  const title=screen==='发现'?blossom+'花语论坛':screen==='帖子'?'帖子详情':screen==='私聊'?'神秘小驴友':screen;
+  return '<div class="huHead"><button data-hu="back" aria-label="'+(main?'返回主屏幕':'返回')+'">'+icon('back')+'</button><strong>'+title+'</strong>'+
+   (screen==='我的'?'<button class="huEnvelope" data-hu="inbox" aria-label="消息中心">'+icon('mail')+(logged&&!read?'<i></i>':'')+'</button>':'')+'</div>';
+ }
+ function nav(){
+  return '<nav class="huTabs" aria-label="论坛导航">'+pages.map((p,i)=>'<button data-hu="tab" data-index="'+i+'" '+(screen===p?'aria-current="page"':'')+'>'+icon(['find','compass','user'][i])+p+'</button>').join('')+'</nav>';
+ }
+ function list(){
+  return '<div class="huRankTitle"><h2>传闻热榜</h2><span>'+icon('hot')+'按热度排名</span></div>'+
+   stories.map(([title,author,date,heat],i)=>'<button class="huRank" data-hu="post" data-index="'+i+'">'+
+    (i===0?'<span class="huScenery"></span>':'')+
+    '<b class="huNum">'+(i+1)+'</b><span class="huTopic"><strong>'+title+'</strong><small>'+author+'<span>'+heat+' 热度</span></small></span></button>').join('');
+ }
+ function article(){
+  const [title,author,date,heat,...paras]=stories[post];
+  return '<article class="huArticle"><h2>'+title+'</h2><div class="huByline">'+face(author)+'<div><b>'+author+'</b><small>'+date+'　'+heat+' 阅读</small></div></div>'+
+   paras.map((p,i)=>'<p>'+p+'</p>'+(!post&&i===0?'<div class="huScenery" role="img" aria-label="竹林边的兰亭和山村"></div>':'')).join('')+'</article>'+
+   (post?'':'<section class="huComments"><h3>评论 <small>'+comments.length+'</small></h3>'+comments.map(([name,words,when])=>'<div class="huComment">'+face(name)+'<div><b>'+name+'</b><p>'+words+'</p><small>'+when+'</small></div></div>').join('')+'</section><div class="huBan">该帖子已被封禁</div>');
+ }
+ function face(name){
+  return '<span class="huFace" data-name="'+name+'">'+name[0]+'</span>';
+ }
+ function mine(){
+  const avatar=logged?face('陈实'):'<button id="huBlank" data-hu="login" aria-label="点击头像登录">'+icon('user')+'</button>';
+  return '<div class="huMine">'+avatar+'<h2>'+(logged?'陈实':'尚未登录')+'</h2><p>'+(logged?'花语论坛 · 个人主页':'点击头像登录')+'</p></div>'+
+   (logged?'<h3 class="huMineTitle">我参与的帖子</h3><button class="huRecent" data-hu="post" data-index="0"><span class="huScenery"></span><strong>'+stories[0][0]+'</strong>'+icon('arrow')+'</button>':'');
+ }
+ function inbox(){
+  return '<div class="huBoxTabs">'+['回复','评论','私信'].map(t=>'<button data-hu="box" data-type="'+t+'" aria-pressed="'+(t===box)+'">'+t+(t==='私信'&&!read?'<i></i>':'')+'</button>').join('')+'</div>'+
+   (box==='私信'?'<button class="huThread" data-hu="dm">'+face('神秘小驴友')+'<span><strong>神秘小驴友</strong><small>'+dm.at(-1)+'</small></span><time>12月28日</time></button>':
+   '<div class="huEmpty">'+icon('mail')+'暂无'+box+'</div>');
+ }
+ function dialogue(){
+  return '<div class="huWhen">12月28日 14:35</div>'+dm.map((line,i)=>'<div class="huBubble '+(i%2?'huMe':'')+'">'+face(i%2?'陈实':'神秘小驴友')+'<span>'+line+'</span></div>').join('');
+ }
+ function search(){
+  return '<form class="huSearch" id="huSearch">'+icon('find')+'<input type="text" enterkeyhint="search" placeholder="搜索传闻" maxlength="90" aria-label="搜索传闻" autocomplete="off"><button>搜索</button></form><div class="huEmpty" role="status">'+icon('find')+'<span>暂无搜索记录</span></div>';
+ }
+ const views={'发现':list,'帖子':article,'我的':mine,'搜索':search,'消息中心':inbox,'私聊':dialogue};
+ function show(view,y=0){
+  screen=view;
+  toast.classList.remove('show');
+  root.dataset.screen=view;
+  root.innerHTML=header()+'<div class="huBody">'+views[view]()+'</div>'+(pages.includes(view)?nav():'');
+  root.querySelector('.huBody').scrollTop=y;
+  root.querySelector('[data-hu=back]').focus({preventScroll:true});
+  if(view==='搜索')el('huSearch').onsubmit=e=>{
+   e.preventDefault();
+   const input=e.target.querySelector('input');
+   input.blur();
+   root.querySelector('.huEmpty span').textContent=input.value.trim()?'没有找到相关内容':'暂无搜索记录';
+  };
+ }
+ let origin='发现';
+ function back(){
+  if(screen==='帖子')show(origin,savedY);
+  else if(screen==='私聊')show('消息中心');
+  else if(screen==='消息中心')show('我的');
+  else closeApp();
+ }
+ const dialog=el('huLogin'),form=el('huForm');
+ dialog.addEventListener('close',()=>{form.reset();el('huError').textContent=''});
+ el('huDismiss').onclick=()=>dialog.close();
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if(el('huName').value.trim()!=='陈实'||el('huPass').value!=='20010317'){
+   el('huError').textContent='用户名或密码错误';return;
+  }
+  logged=true;
+  try{sessionStorage.setItem(key,'1')}catch{}
+  dialog.close();show('我的');
+ };
+ root.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-hu]');if(!btn)return;
+  const {hu,index,type}=btn.dataset;
+  switch(hu){
+   case 'tab':show(pages[index]);break;
+   case 'back':back();break;
+   case 'login':dialog.showModal();break;
+   case 'post':origin=screen;savedY=root.querySelector('.huBody').scrollTop;post=Number(index);show('帖子');break;
+   case 'inbox':if(!logged)return inform('尚未登录');box='回复';show('消息中心');break;
+   case 'box':box=type;show('消息中心');break;
+   case 'dm':read=true;show('私聊');break;
+  }
+ });
+ function reset(){
+  logged=false;read=false;
+  try{sessionStorage.removeItem(key)}catch{}
+ }
+ return {start:()=>show('发现'),back,reset};
+})();
+
 const wx=(()=>{
  const root=el('chatPage');
  const tabs=['微信','通讯录','发现','我'];
@@ -1123,12 +1406,56 @@ const wx=(()=>{
    '<span class="wxChevron">'+svg('qr')+'</span></button>'+menu(mine);
  }
  let unread=true;
+ const historyById={
+  chenshi_press:[
+   ['12月21日 18:25','那个可恶的主管又开始骂我了','>没事，领导都这样习惯就好'],
+   ['12月25日 20:42','对了哥，最近找到那个论坛，有很多有趣的东西','>什么东西？','论坛里有很多神秘的故事感觉对我的调查事业很有帮助','>原来是这样，那你自己看看吧'],
+   ['12月28日 19:12','我发现了一个叫做兰亭村的地方，听说那边有很多游客失踪了','>真的假的？','真的，我想调查调查','>那你注意安全啊','知道了哥'],
+   ['1月2日 12:24','村口那家饭菜挺好吃的，老板还送了碗面','[面]','>那挺好的'],
+   ['1月3日 09:35','哥，我想去禁区看看','>别呀，应该很危险吧，别去','我感觉有些秘密，反正我已经决定好了','>好吧，注意安全'],
+   ['1月4日 03:47','我看见了','>看见啥了？','我看见……','>喂','>还在吗？'],
+   ['1月4日 03:56','>你人呢？'],
+   ['1月4日 07:20','>电话怎么打不通？'],
+   ['1月5日 18:26','>怎么手机号码注销了？'],
+   ['1月5日 18:29','>你在哪儿啊？']
+  ],
+  liujie_06:[
+   ['1月2日 08:43','小陈，三楼的灯换好了，帮姐试一下亮不亮。','>亮了，刚出门就亮了。','那就好，师傅还在楼下，我让他回去了。'],
+   ['1月5日 14:21','你家门口那只橘猫是你养的呀？','>不是我的，我就喂过它一次。','怪不得，它这两天净往你这层跑。','>六姐，麻烦帮我把门口的快递往里挪一下，别让它挠了。','挪好了，放心。']
+  ],
+  pingan_365:[
+   ['12月30日 19:24','诺诺，我把家里的老照片都扫进电脑了，怎么排出来的顺序是乱的？','>妈，你把拍照日期写在文件名前面。年四位，月和日各两位。','那你弟出生那张，2001年3月17号，月份前面也得补个零？','>对，补个零就行。'],
+   ['1月2日 12:41','你弟报平安了没？','>到村里了，刚发了张吃面的照片。','他一出门就忘了给家里打电话。'],
+   ['1月5日 17:04','今天包了饺子，给你俩各留了一盒。','>妈，你今天跟小实联系过吗？','早上给他发了消息，没回。怎么啦？','>我再给他打个电话。']
+  ],
+  laoliu_88:[
+   ['1月4日 09:28','>刘老板，橘子帮我留一箱，晚上下班拿。','行，给你挑皮薄的。'],
+   ['1月4日 18:12','>刚才走得急，伞是不是落你店里了？','黑的那把？给你挂收银台后面了。','>对，谢谢老板！']
+  ],
+  jia_work:[
+   ['1月4日 17:55','陈诺，排期表里周三那场会帮我挪到下午两点，上午客户赶不回来。','>改好了，新的已经发群里了。','收到。'],
+   ['1月5日 11:10','>贾经理，我家里有点事，想请明天一天假。','可以，手上的事交接一下。','>好，我今天走之前把资料发过去。']
+  ]
+ };
+ function conversation(i){
+  const person=people[i];
+  return historyById[person.id].map(([time,...lines])=>
+   '<div class="wxStamp">'+time+'</div>'+lines.map(line=>{
+    const mine=line.startsWith('>');
+    const face=mine?avatar('陈诺'):'<button data-wx="card" data-user="'+i+'" aria-label="查看'+person.name+'的资料">'+avatar(person.name)+'</button>';
+    const body=line==='[面]'?shot(i,'noodles'):'<span class="wxText">'+(mine?line.slice(1):line)+'</span>';
+    return '<div class="wxLine'+(mine?' wxOwn':'')+'" aria-label="'+(mine?'陈诺':person.name)+'">'+face+body+'</div>';
+   }).join('')
+  ).join('');
+ }
  function chats(){
-  return people.map(({name},i)=>{
+  return people.map(({name,id},i)=>{
    const notify=unread&&i===0;
+   const last=historyById[id].at(-1);
+   const time=last[0].replace('1月5日 ','').replace(/日 .*/, '日');
    return '<button class="wxThread" data-wx="chat" data-user="'+i+'">'+avatar(name)+
     (notify?'<span class="wxCount">1</span>':'')+
-    '<span class="wxSummary"><span>'+name+'</span><small>'+(notify?'1 条未读消息':'暂无聊天记录')+'</small></span></button>';
+    '<span class="wxSummary"><span>'+name+'</span><small>'+last.at(-1).replace(/^>/,'')+'</small></span><time>'+time+'</time></button>';
   }).join('');
  }
  function contacts(){
@@ -1140,6 +1467,21 @@ const wx=(()=>{
  // The phone clock is fixed to the evening of January 5.
  // Each photo is one quadrant of the same WebP contact sheet.
  const albums={
+  chenshi_press:{
+   bio:'多问一句，再走一步。',cover:'coach',
+   posts:[
+    ['01-04 03:00','现在是凌晨3:00我准备偷偷前往，希望不会被抓回来'],
+    ['01-03 16:48','可恶，被村民抓回来了，他们警告我不允许在前进，可我偏不'],
+    ['01-03 09:20','村口的老大爷说我们村有一个叫兰亭的亭子，过了那边就是我们村的禁地不可以去，可是我作为调查记者那肯定要过去看看'],
+    ['01-02 12:18','我到兰亭村了，村口这个农家乐挺好吃，老板也是客气直接送我一碗红烧牛肉面🍜','noodles'],
+    ['01-01 08:06','准备出发了，祝我好运吧','coach'],
+    ['12-28 14:20','我找到了一个帖子，是关于兰亭村的，我觉得他很有趣，我想去兰亭村看看👀','post'],
+    ['12-25 20:30','我发现一个论坛叫花语论坛，里面有好多可以爆料的东西，我看见了升职的希望🤩','forum'],
+    ['12-21 18:12','最近都没有什么素材，再这样下去，我的工作就没了😔😩'],
+    ['12-11 20:16','初中毕业10周年和同班同学聚聚餐🥳','reunion']
+   ]
+  },
+
   liujie_06:{
    tile:0,alt:'橘猫睡在绿色铁门前的红垫子上',bio:'有事敲门，六姐在家。',
    posts:[
@@ -1179,18 +1521,30 @@ const wx=(()=>{
    i,body,pic,stamp:(stamp.startsWith('12')?'2026-':'2027-')+stamp
   }))
  ).sort((a,b)=>b.stamp.localeCompare(a.stamp));
- function photo(i){
-  const a=albumFor(i);
-  return '<span class="wxPhoto tile'+a.tile+'" role="img" aria-label="'+a.alt+'"></span>';
+ const archivePhotos={
+  reunion:{alt:'陈实和初中同学在饭店的合照',tile:0},
+  coach:{alt:'陈实的大巴车自拍',tile:1},
+  noodles:{alt:'陈实在农家乐吃红烧牛肉面',tile:2},
+  forum:{alt:'12月25日的花语论坛发现页',src:'huayu-list.webp'},
+  post:{alt:'12月28日的兰亭村帖子',src:'huayu-post.webp'}
+ };
+ function photo(i,key){
+  const a=archivePhotos[key]||albumFor(i);
+  if(a.src)return '<img class="wxCapture" src="'+a.src+'" alt="'+a.alt+'">';
+  return '<span class="wxPhoto tile'+a.tile+(archivePhotos[key]?' chenPic':'')+'" role="img" aria-label="'+a.alt+'"></span>';
+ }
+ function shot(i,key){
+  const a=archivePhotos[key]||albumFor(i);
+  return '<button class="wxShot" data-wx="picture" data-user="'+i+'" data-photo="'+key+'" aria-label="查看大图，'+a.alt+'">'+photo(i,key)+'</button>';
  }
  function preview(i){
-  if(!albumFor(i))return '';
-  return '<button class="wxPreview wxChevron" data-wx="album" data-user="'+i+'"><span>朋友圈</span>'+photo(i)+'</button>';
+  const pics=albumFor(i).posts.filter(p=>p[2]).slice(0,4).map(p=>photo(i,p[2])).join('');
+  return '<button class="wxPreview wxChevron" data-wx="album" data-user="'+i+'"><span>朋友圈</span><span class="wxStrip">'+pics+'</span></button>';
  }
  function momentPage(owner){
   const personal=owner!==undefined;
   const name=personal?people[owner].name:'陈诺';
-  const hero=personal?photo(owner):photo(4);
+  const hero=personal?photo(owner,albumFor(owner).cover):photo(4);
   const bio=personal?albumFor(owner).bio:'';
   let html='<div class="wxCover">'+hero+'<div class="wxIdentity"><b>'+name+'</b>'+avatar(name)+'</div></div>'+
    '<div class="wxBio">'+bio+'</div>';
@@ -1199,7 +1553,7 @@ const wx=(()=>{
    if(personal&&i!==owner)continue;
    const who=people[i].name;
    const [day,hour]=stamp.split(' '),[yr,mo,dt]=day.split('-');
-   const thumb=pic?'<button class="wxShot" data-wx="picture" data-user="'+i+'" aria-label="查看大图，'+albumFor(i).alt+'">'+photo(i)+'</button>':'';
+   const thumb=pic?shot(i,pic):'';
    if(personal){
     if(yr!==year){year=yr;html+='<h3 class="wxYear">'+yr+' 年</h3>'}
     html+='<article class="wxEntry"><time datetime="'+day+'T'+hour+'"><b>'+dt+'</b>'+Number(mo)+'月<small>'+hour+'</small></time>'+
@@ -1248,27 +1602,27 @@ const wx=(()=>{
  let stack=[];
  function render(){
   toast.classList.remove('show');
-  const {tab,view,i,y=0}=stack[stack.length-1];
+  const {tab,view,i,y,pic}=stack[stack.length-1];
   const chat=view==='chat',profile=view==='card',top=!view;
   const moments=view==='album'||view==='feed';
   root.dataset.view=view||['list','book','discover','me'][tab];
   if(view==='voice'||view==='picture'){
    root.innerHTML=view==='voice'?wxVoice(i):
-    '<button class="wxFull" data-wx="back" aria-label="关闭大图">'+photo(i)+'</button>';
+    '<button class="wxFull" data-wx="back" aria-label="关闭大图">'+photo(i,pic)+'</button>';
    (root.querySelector('.wxHang')||root.querySelector('.wxFull')).focus({preventScroll:true});
    return;
   }
   const title=moments?(view==='feed'?'朋友圈':people[i].name):chat?people[i].name:profile||tab===3?'':tabs[tab];
   let actions='';
   if(profile)actions=iconButton('edit','编辑资料')+iconButton('more','更多');
-  else if(chat)actions=iconButton('more','更多');
+  else if(chat)actions='<button data-wx="card" data-user="'+i+'" aria-label="朋友资料">'+svg('more')+'</button>';
   else if(tab<2)actions=iconButton('search','搜索')+(tab===0?iconButton('add','添加'):iconButton('friend','添加朋友'));
-  const main=moments?momentPage(i):profile?card(i):chat?'':[chats,contacts,()=>menu(discover),myself][tab]();
+  const main=moments?momentPage(i):profile?card(i):chat?conversation(i):[chats,contacts,()=>menu(discover),myself][tab]();
   root.innerHTML='<header class="wxTop">'+iconButton('back',top?'返回主屏幕':'返回','back')+
    '<h2>'+title+'</h2><div>'+actions+'</div></header><div class="wxScroll">'+main+'</div>'+
    (top?nav(tab):chat?(people[i].closed?closedComposer:composer):'');
   const scroll=root.querySelector('.wxScroll');
-  scroll.scrollTop=y;
+  scroll.scrollTop=y??(chat?scroll.scrollHeight:0);
   if(moments){
    const bar=root.querySelector('.wxTop');
    const refresh=()=>bar.classList.toggle('wxSolid',scroll.scrollTop>root.clientWidth*.5);
@@ -1306,7 +1660,7 @@ const wx=(()=>{
     });
    }
    stack[stack.length-1].y=root.querySelector('.wxScroll').scrollTop;
-   stack.push({view,i});
+   stack.push({view,i,pic:button.dataset.photo});
   }
   render();
  });
