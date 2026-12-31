@@ -27,10 +27,6 @@ button>*{pointer-events:none}
 @media(orientation:landscape){#shell{--top:0px;--bottom:0px}}
 .layer{position:absolute;inset:0;overflow:hidden}
 #status{position:absolute;z-index:3;top:var(--top);width:100%;height:calc(54 * var(--u));display:flex;align-items:center;justify-content:space-between;padding:0 3%;font-weight:600;font-size:calc(19 * var(--u));pointer-events:none}
-#archive{pointer-events:auto;display:flex;align-items:center;justify-content:center;position:absolute;left:50%;transform:translateX(-50%);border-radius:999px;gap:calc(11 * var(--u));width:calc(116 * var(--u));height:calc(37 * var(--u));background:#080b10e6;border:1px solid #ffffff12;line-height:1;font-size:calc(16 * var(--u));font-weight:500}
-#archive:before{content:"";position:absolute;inset:calc(-16 * var(--u)) 0}
-#archive svg{width:calc(21 * var(--u));height:auto;color:#adbecb}
-#archive i{height:calc(15 * var(--u));width:1px;background:#ffffff52}
 #signal{width:calc(102 * var(--u));height:auto}
 #lock{background:radial-gradient(ellipse 50% 90% at 50% 18%,#1a2333 0%,#101520 47%,#090c13 79%,#08090e 100%);touch-action:none;z-index:2;will-change:transform;cursor:grab}
 #lock.dragging{cursor:grabbing}
@@ -95,7 +91,6 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
 [hidden]{display:none!important}
 #shell,#shell dialog{transition:filter .32s}
 #phone.comfort #shell,#phone.comfort dialog{filter:brightness(.73) saturate(.48)}
-#archive{color:white}
 #phone.inside #status{color:#141418}
 #phone.offline #signal .wifiMark,#phone.flying #signal .bars,#phone:not(.flying) #signal .flightMark{display:none}
 #panel{
@@ -281,7 +276,6 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
 
 /* Simulated outgoing call */
 #phone.dialing #status{color:#fff;padding:0 6.5%;font-size:calc(26 * var(--u));height:calc(76 * var(--u))}
-.dialing #archive{display:none}
 .dialing #status time::after{content:"";display:inline-block;width:.29em;height:.29em;background:#f49d4d;border-radius:50%;position:absolute;top:14%;right:23%}
 .dialing #toast{bottom:47%;left:50%;right:auto;transform:translateX(-50%);width:max-content;font-size:calc(25 * var(--u))}
 #outgoing{
@@ -559,6 +553,25 @@ img.wxPhoto{background:none;object-fit:cover}
 .wxFull{min-height:0;overflow:hidden}
 .wxCover .chenPic.tile1{transform:translateY(-5%);clip-path:inset(5% 0 21%)}
 
+#browserPage.hasResults{padding:1.15em 0 0;background:#fff}
+.hasResults .qdLogo{font-size:1.6em}
+.hasResults #qdForm{margin:1em 5% .5em}
+#qdFeedback:empty{display:none}
+#qdResults button{display:block;width:100%;text-align:left;padding:1.1em 5%;border-bottom:.46em solid #f2f4f7}
+#qdResults button:active{background:#f7faff}
+#qdResults strong{display:block;color:#193d9a;font-size:1.1em;line-height:1.5;margin:.44em 0;font-weight:550}
+#qdResults em{vertical-align:middle;font-style:normal;font-size:.67em;display:inline-block;padding:.04em .42em;color:#fff;background:#3076f5;border-radius:.3em}
+.qdSource{display:flex;align-items:center;gap:.56em;font-size:.79em;color:#646b78}
+.qdSource i{display:grid;place-items:center;background:#23604e;color:white;font-style:normal;border-radius:.36em;width:1.62em;height:1.62em;font-family:serif}
+.qdSource .icon.shield{width:1.62em;height:1.62em}
+[data-destination=report] i{background:#af3122}
+.qdIntro{display:flow-root;font-size:.91em;line-height:1.62;color:#515969}
+.qdThumb{float:left;width:32%;margin:.12em .9em .2em 0;aspect-ratio:1.5;border-radius:.45em;background:url(lanting.webp) 0 0/201% 301.5%}
+[data-destination=report] .qdThumb{background-position:0 100%}
+#panel[data-app=browser].reading{background:#fff}
+#panel[data-app=browser].reading #scroller{overflow:hidden}
+#localSite{flex:1 1 0;min-height:0;width:100%;border:0;display:block}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -612,7 +625,6 @@ img.wxPhoto{background:none;object-fit:cover}
 <div id="shell">
 <header id="status">
  <time>18:30</time>
- <button id="archive" aria-label="打开游戏档案"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><g transform="rotate(-35 12 12)"><ellipse cx="12" cy="12" rx="7" ry="11" fill="none" stroke="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="5" stroke="currentColor" fill="none"/><circle cx="12" cy="12" r="3" fill="#788692"/></g></svg><i></i>档案</button>
  <button id="battery" aria-label="电量 84%，打开控制中心" aria-haspopup="dialog" aria-controls="quick"><svg id="signal" viewBox="0 0 103 28" aria-label="信号满格，Wi-Fi，电量84%">
  <use class="flightMark" href="#i-flight" transform="translate(29 0) scale(1.15) rotate(90 12 12)"/><g class="bars"><rect x="1" y="16" width="4" height="6" rx="1"/><rect x="7" y="13" width="4" height="9" rx="1"/><rect x="13" y="10" width="4" height="12" rx="1"/><rect x="19" y="6" width="4" height="16" rx="1"/>
  </g><text class="mobileMark" x="42" y="19" font-size="14" text-anchor="middle" font-family="Arial,sans-serif">5G</text><path class="wifiMark" d="M33 11Q42.5 3 52 11M36.5 15Q42.5 10 48.5 15M40 19Q42.5 17 45 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/>
@@ -662,7 +674,7 @@ img.wxPhoto{background:none;object-fit:cover}
 </section>
 <section class="layer" id="panel" hidden aria-labelledby="appTitle">
  <div class="appnav">
-  <button id="returnHome"><svg viewBox="0 0 10 18" aria-hidden="true"><path d="M8 2 2 9l6 7"/></svg>主屏幕</button>
+  <button id="returnHome"><svg viewBox="0 0 10 18" aria-hidden="true"><path d="M8 2 2 9l6 7"/></svg><span id="backLabel">主屏幕</span></button>
   <h1 id="appTitle"></h1>
  </div>
  <div id="scroller" tabindex="0">
@@ -683,6 +695,24 @@ img.wxPhoto{background:none;object-fit:cover}
     <button id="qdGo" type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
    </form>
    <div id="qdFeedback" role="status"></div>
+   <div id="qdResults" hidden>
+    <button data-destination="village">
+     <span class="qdSource"><i>兰</i>兰亭村乡村旅游服务站</span>
+     <strong>兰亭村官网 <em>文旅</em></strong>
+     <span class="qdIntro"><span class="qdThumb"></span>过新桥，沿溪边的石板路走进兰亭村。了解竹灯手艺、当地美食、溪畔住宿与村内游览地图。</span>
+    </button>
+    <button data-destination="shield">
+     <span class="qdSource"><i class="icon shield"></i>临雾县反诈中心</span>
+     <strong>失踪警告｜兰亭村多名游客失联</strong>
+     <span class="qdIntro">三户寻人家庭收到相同的定位截图。请警惕以查询失联亲人位置为由索要费用的陌生账号。</span>
+    </button>
+    <button data-destination="report">
+     <span class="qdSource"><i>报</i>临雾晚报　·　1 月 5 日</span>
+     <strong>兰亭村三名游客失踪，最后一张照片里的红布条系在哪儿？</strong>
+     <span class="qdIntro"><span class="qdThumb"></span>记者重走游客失踪前的路线。从兰亭步行到末班车站需要十四分钟，电话里那声“上车”又是从哪儿来的？</span>
+    </button>
+   </div>
+
   </section>
   <section id="mailPage" aria-label="邮箱" hidden>
    <div class="mailAccount">
@@ -856,18 +886,12 @@ img.wxPhoto{background:none;object-fit:cover}
  </form>
  <small>游戏内模拟账号，请勿输入真实密码</small>
 </dialog>
-<dialog id="file" aria-labelledby="file-title">
- <h2 id="file-title">兰亭村 · 陈诺的手机</h2>
- <p>弟弟陈实是名记者。他在花语论坛上读到兰亭村后山的失踪传闻，独自前去调查。发来几条奇怪的消息后，他就失去了联系。</p>
- <small>虚构解谜游戏 · 消息与通知均为剧情模拟</small>
- <form method="dialog"><button value="restart">重看开场</button><button value="close" autofocus>返回</button></form>
-</dialog>
 </div>
 </main>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
-const lockScreen=el('lock'),home=el('home'),file=el('file'),toast=el('toast');
+const lockScreen=el('lock'),home=el('home'),toast=el('toast');
 const apps={chat:'微信',shield:'反诈App',notes:'备忘录',photos:'照片',call:'电话',settings:'设置',control:'控制中心',browser:'浏览器',mail:'邮箱',forum:'花语论坛'};
 // Handle a deliberate tap independently of the browser's post-swipe click delay.
 let tapStart;
@@ -940,7 +964,7 @@ function closeApp(){
  if(!activeApp)return;
  if(result.open)result.close();
  if(!outgoing.hidden)endCall();
- if(activeApp==='browser')clearQuery();
+ if(activeApp==='browser'){returnToResults();clearQuery()}
  panel.hidden=true;
  delete panel.dataset.app;
  phone.classList.remove('inside','wxOpen');
@@ -951,7 +975,8 @@ function closeApp(){
  activeApp=null;
  launcher=null;
 }
-el('returnHome').onclick=el('appBar').onclick=closeApp;
+el('appBar').onclick=closeApp;
+el('returnHome').onclick=()=>resultButton?returnToResults():closeApp();
 let barStart;
 el('appBar').addEventListener('pointerdown',e=>{
  barStart=e.clientY;
@@ -961,11 +986,17 @@ el('appBar').addEventListener('pointerup',e=>{
  if(barStart-e.clientY>18)closeApp();
 });
 
-// Local search mockup. No requests, external links or stored queries.
+// The in-game browser has three local destinations.
 const queryInput=el('qdQuery'),clearButton=el('qdClear'),queryFeedback=el('qdFeedback');
+const searchPage=el('browserPage'),searchResults=el('qdResults');
+let resultButton=null,resultScroll=0;
 function reflectQuery(){
+ const found=/[兰亭村]/.test(queryInput.value);
  clearButton.hidden=!queryInput.value;
  queryFeedback.textContent='';
+ searchResults.hidden=!found;
+ searchPage.classList.toggle('hasResults',found);
+ if(activeApp==='browser'){el('appTitle').textContent=found?'千度搜索':titles.browser;scroller.scrollTop=0}
 }
 function clearQuery(){
  queryInput.value='';
@@ -977,9 +1008,50 @@ el('qdForm').onsubmit=event=>{
  event.preventDefault();
  if(!queryInput.value.trim()){clearQuery();queryInput.focus();return}
  queryInput.blur();
- queryFeedback.textContent='暂无搜索结果';
+ reflectQuery();
+ if(searchResults.hidden)queryFeedback.textContent='暂无搜索结果';
 };
-
+searchResults.onclick=e=>{
+ const button=e.target.closest('button[data-destination]');
+ if(!button||searchResults.hidden)return;
+ const destination=button.dataset.destination;
+ const title={village:'兰亭村官网',shield:'反诈中心',report:'临雾晚报'}[destination];
+ resultButton=button;
+ resultScroll=scroller.scrollTop;
+ queryInput.blur();
+ searchPage.hidden=true;
+ panel.classList.add('reading');
+ el('appTitle').textContent=title;
+ el('backLabel').textContent='搜索结果';
+ if(destination==='shield'){
+  panel.dataset.app='shield';
+  el('shieldPage').hidden=false;
+ }else{
+  const frame=document.createElement('iframe');
+  frame.id='localSite';
+  frame.title=title;
+  frame.src=destination==='village'?'village.html':'report.html';
+  frame.onload=()=>{
+   try{frame.contentDocument.addEventListener('keydown',e=>{if(e.key==='Escape')returnToResults()})}catch{}
+  };
+  scroller.append(frame);
+ }
+ scroller.scrollTop=0;
+ el('returnHome').focus({preventScroll:true});
+};
+function returnToResults(){
+ if(!resultButton)return;
+ el('localSite')?.remove();
+ el('shieldPage').hidden=true;
+ searchPage.hidden=false;
+ panel.dataset.app='browser';
+ panel.classList.remove('reading');
+ el('appTitle').textContent='千度搜索';
+ el('backLabel').textContent='主屏幕';
+ scroller.scrollTop=resultScroll;
+ resultButton.focus({preventScroll:true});
+ resultButton=null;
+}
 // All settings and phone calls operate only in the story.
 const prefs={flight:false,wifi:false,sound:true,eye:false};
 try{
@@ -1008,7 +1080,7 @@ function toggleLamp(){
  switchSound();
 }
 function openQuick(){
- if(quick.open||result.open||file.open)return;
+ if(quick.open||result.open)return;
  toast.classList.remove('show');
  quick.showModal();
 }
@@ -1193,11 +1265,9 @@ function release(e){
 for(const event of ['pointerup','pointercancel','lostpointercapture'])lockScreen.addEventListener(event,release);
 el('unlock').onclick=()=>showHome(true);
 el('bar').onclick=()=>showHome(false);
-el('archive').onclick=()=>{file.returnValue='';file.showModal()};
-file.addEventListener('close',()=>{if(file.returnValue==='restart'){huayu.reset();showHome(false)}});
 el('camera').onclick=()=>inform('相机暂时不可用');
 document.addEventListener('keydown',e=>{
- if(quick.open||file.open||result.open||el('huLogin').open||e.repeat)return;
+ if(quick.open||result.open||el('huLogin').open||e.repeat)return;
  if(activeApp){
   if(e.key==='Escape'){
    if(!outgoing.hidden){
@@ -1205,6 +1275,7 @@ document.addEventListener('keydown',e=>{
     else endCall();
    }else if(activeApp==='chat')wx.back();
    else if(activeApp==='forum')huayu.back();
+   else if(resultButton)returnToResults();
    else closeApp();
   }
   return;
@@ -1243,30 +1314,39 @@ const huayu=(()=>{
    ['一勺海盐','我小时候在这儿摸螺，最底下那级刻着一条鱼。你爷爷那张照片上有吗？','12月20日 16:18'],
    ['拾贝人','有！鱼尾巴缺了一块，脚印就在缺口旁边。','12月20日 17:02'],
    ['阿满修船','那是我爸刻的。他说刻在第十二级，蹲下去刚好能洗手。','12月21日 06:42'],
-   ['一勺海盐','等下，我从上面数到那条鱼是第十三级啊。','12月21日 08:17']
+   ['一勺海盐','等下，我从上面数到那条鱼是第十三级啊。','12月21日 08:17'],
+   ['阿满修船','你是不是把码头顶上那块平台也算进去了？','12月21日 11:26'],
+   ['一勺海盐','平台？我那会儿最上面是块木跳板。','12月21日 12:05']
   ],
   [
    ['青石阿姨','那伞是老周的，别动。他以前开这班车。','12月18日 21:03'],
    ['靠窗坐','现在开车的师傅胸牌上也姓周，是他吗？','12月18日 21:11'],
    ['青石阿姨','那是他儿子。','12月18日 21:19'],
-   ['熬夜等车','坐到终点的人应该都听过吧，小周熄火前会冲后视镜喊一声“爸，到家了”。','12月19日 00:06']
+   ['熬夜等车','坐到终点的人应该都听过吧，小周熄火前会冲后视镜喊一声“爸，到家了”。','12月19日 00:06'],
+   ['窗边的雨','老周以前看见谁没带伞就借给谁。伞柄上还缠着我爸补的那圈黑胶布。','12月20日 13:54']
   ],
   [
    ['早班面包','我家店在钟楼底下。去年那一声响的时候，烤盘都在抖。','12月17日 11:36'],
    ['修表的老胡','以前下面有个防空洞，洞口就在面包店后院。','12月17日 13:51'],
-   ['半杯热茶','元旦更新。昨晚特地把录音笔搁在井盖上了，录到了两声敲门声。','1月1日 08:04']
+   ['半杯热茶','元旦更新。昨晚特地把录音笔搁在井盖上了，录到了两声敲门声。','1月1日 08:04'],
+   ['早班面包','你穿黄衣服吗？监控里有个人蹲那儿系鞋带。','1月1日 08:16'],
+   ['半杯热茶','我穿的黑棉袄。几点拍到的？','1月1日 08:19'],
+   ['早班面包','十一点五十九，鞋带系了足足三分钟。','1月1日 08:27']
   ],
   [
    ['小北开货车','听过，女声，播完天气还会念一串数字。一直以为是串台。','12月15日 17:26'],
    ['山路慢行','我行车记录仪里最后那句是“零一、零二、零五、四十”。','12月15日 20:17'],
    ['晴转小雨','1 月 2 日 05:40？先在这里留个记号。','12月16日 09:13'],
-   ['小北开货车','刚翻到路况群的通知，今早五点四十北岭起雾封路了。','1月2日 07:29']
+   ['小北开货车','刚翻到路况群的通知，今早五点四十北岭起雾封路了。','1月2日 07:29'],
+   ['茶水自取','我家就在收费站旁边。那会儿窗户外头白得连路灯都看不见。','1月2日 08:22'],
+   ['晴转小雨','你们下次仔细听听开头，播报员报的是哪一天的日期？','1月2日 12:58']
   ],
   [
    ['南埠老许','十七家没错。第一家卖布，最后一家是我外公的理发铺。','12月13日 18:22'],
    ['橘灯','昨晚去过了。桥上数是十七盏，手机拍出来有十八盏。','12月23日 09:05'],
    ['水巷旧事','多的那盏在哪头？','12月23日 09:33'],
-   ['橘灯','哪头都不在。就在我站的地方，水面上。','12月23日 09:48']
+   ['橘灯','哪头都不在。就在我站的地方，水面上。','12月23日 09:48'],
+   ['南埠老许','我问过外公了。那儿原来有个摆渡的，天一黑就在船头挂灯。','12月24日 13:52']
   ],
   [
    ['杏仁酥','我妈带我去过！老板会拿一只铁皮青蛙逗小孩笑。','12月11日 14:38'],
@@ -1278,13 +1358,19 @@ const huayu=(()=>{
   [
    ['耳朵借我','山谷两边都有石壁，同一句话能反弹好几次。','12月9日 12:06'],
    ['竹叶青','可我喊的是“听得见吗”，后面那个声音答的是“听得见”。','12月9日 12:25'],
-   ['走走停停','观景台底下有条小路。我上次走那儿，头顶一直有人问路，喊回去也没人理。','12月10日 08:37']
+   ['走走停停','观景台底下有条小路。我上次走那儿，头顶一直有人问路，喊回去也没人理。','12月10日 08:37'],
+   ['竹叶青','你哪天去的？我周日下午三点左右在那边。','12月10日 09:10'],
+   ['走走停停','我翻了下相册，周日没错。不过我拍日出，七点半就下山了。','12月10日 10:17'],
+   ['耳朵借我','差了七个多小时？这声儿跑得够远的。','12月10日 11:01']
   ],
   [
    ['寄给春天','一张白纸，连地址都没写，怎么知道往哪儿送？','12月8日 20:17'],
    ['纸船','邻居搬过家，明信片是老房子的新房客捡到的。','12月8日 21:40'],
    ['旧票根','能看清邮戳上的局名吗？我以前在那儿分信。','12月9日 07:15'],
-   ['纸船','只有半个“亭”字，旁边还有一小瓣花。','12月9日 09:52']
+   ['纸船','只有半个“亭”字，旁边还有一小瓣花。','12月9日 09:52'],
+   ['旧票根','花瓣里是不是有个小缺口？兰亭村代办点那枚老戳摔过。','12月9日 10:18'],
+   ['纸船','我放大看了，真有。那地方现在还能寄信吗？','12月9日 10:43'],
+   ['旧票根','早撤了，原来的窗口现在卖竹灯。','12月9日 11:02']
   ],
   [
    ['黑子先行','白子往前走？这到底是围棋还是象棋啊？','12月6日 16:34'],
@@ -1517,19 +1603,29 @@ const wx=(()=>{
    ['1月5日 18:29','>你在哪儿啊？']
   ],
   liujie_06:[
+   ['9月16日 18:30','小陈，楼下信箱里的信收一下，塞得关不上了。','>我还以为现在没人寄信了呢。','你弟寄的。信封上画了个戴眼镜的小人，跟他一模一样。','>又是他跑新闻顺手寄的明信片吧，我回来拿。'],
+   ['12月26日 16:34','>六姐，阳台上那条蓝被套是我的……','就知道是你，夹子还夹在绳上呢。','>下回我把夹子也洗了。','少贫嘴，顺手把楼道的灯试一下，我看它又不灵了。'],
    ['1月2日 08:43','小陈，三楼的灯换好了，帮姐试一下亮不亮。','>亮了，刚出门就亮了。','那就好，师傅还在楼下，我让他回去了。'],
    ['1月5日 14:21','你家门口那只橘猫是你养的呀？','>不是我的，我就喂过它一次。','怪不得，它这两天净往你这层跑。','>六姐，麻烦帮我把门口的快递往里挪一下，别让它挠了。','挪好了，放心。']
   ],
   pingan_365:[
+   ['3月17日 18:52','诺诺，你弟今天生日，你给他打过电话没？','>刚打完，说在火锅店等位，前头还有十桌。','那得等到几点？','>他说只要今天能吃上，就还算生日饭。','这孩子，跟小时候一样馋。'],
+   ['11月8日 09:30','>妈，我上学时那台小相机还在吗？','在你书桌第二个抽屉。小实前两天拿去试过，拍出来都是绿的。','>那是他没把镜头前的绿膜撕掉。'],
    ['12月30日 19:24','诺诺，我把家里的老照片都扫进电脑了，怎么排出来的顺序是乱的？','>妈，你把拍照日期写在文件名前面。年四位，月和日各两位。','那你弟出生那张，2001年3月17号，月份前面也得补个零？','>对，补个零就行。'],
    ['1月2日 12:41','你弟报平安了没？','>到村里了，刚发了张吃面的照片。','他一出门就忘了给家里打电话。'],
    ['1月5日 17:04','今天包了饺子，给你俩各留了一盒。','>妈，你今天跟小实联系过吗？','早上给他发了消息，没回。怎么啦？','>我再给他打个电话。']
   ],
   laoliu_88:[
+   ['12月10日 19:11','小陈，店门口那箱橘子尝了没？','>尝了一个，酸得我把瞌睡都赶跑了。','哈哈，那是我自己留着泡酒的！明儿来我给你换。','>怪不得您在箱子上画了个大叉。'],
+   ['1月2日 17:43','>刘老板，我看你发的朋友圈了。今天有人在店里问兰亭村？','嗯，拿着张纸地图，问老候车亭怎么走。','>是个穿深绿外套、戴眼镜的小伙子吗？','不是，是个大姐。说她弟弟去那儿拍照，一直没回来。','>她后来去哪儿了？','我送她去新桥头了，班车就停在那儿。'],
+   ['1月3日 16:09','>从兰亭村回县城的末班车还是四点半吗？','对，冬天收得早，你让朋友提前十分钟去等。'],
    ['1月4日 09:28','>刘老板，橘子帮我留一箱，晚上下班拿。','行，给你挑皮薄的。'],
    ['1月4日 18:12','>刚才走得急，伞是不是落你店里了？','黑的那把？给你挂收银台后面了。','>对，谢谢老板！']
   ],
   jia_work:[
+   ['10月23日 17:51','>贾经理，咖啡到了。您那杯上头写了两个加号。','巧了，你那杯也是。你点了一次加浓，我又跟店员说了一次。','>那今天这表我肯定能排完。','悠着点，明早九点还得你讲。'],
+   ['12月31日 17:48','陈诺，合同最后一页盖章了没？','>盖好了，我把两份原件锁进柜子了。','辛苦。走的时候留一盏灯，保洁阿姨还没来。','>好，靠门那盏留着。'],
+   ['1月3日 20:15','>明天早会取消了，那客户的样册还送吗？','照送。你不用绕回公司，直接从家里过去吧。','>收到，我在群里说一下。'],
    ['1月4日 17:55','陈诺，排期表里周三那场会帮我挪到下午两点，上午客户赶不回来。','>改好了，新的已经发群里了。','收到。'],
    ['1月5日 11:10','>贾经理，我家里有点事，想请明天一天假。','可以，手上的事交接一下。','>好，我今天走之前把资料发过去。']
   ]
@@ -1583,7 +1679,7 @@ const wx=(()=>{
   liujie_06:{
    tile:0,alt:'橘猫睡在绿色铁门前的红垫子上',bio:'有事敲门，六姐在家。',
    posts:[
-    ['01-05 14:16','楼梯刚拖完，这位就来验收了。从一楼到三楼，一步一个梅花印。',true],
+    ['09-16 15:27','楼梯刚拖完，这位就来验收了。从一楼到三楼，一步一个梅花印。',true],
     ['01-02 08:40','三楼那盏声控灯修好了，晚上回来不用在楼道里跺脚啦。二楼的小宝宝谢谢大家！'],
     ['12-26 16:21','谁家晒的蓝被套吹到我阳台了？我收在门口的竹篮里了，自己来拿啊。']
    ]
@@ -1591,7 +1687,7 @@ const wx=(()=>{
   pingan_365:{
    tile:1,alt:'竹匾上刚包好的两种大小的饺子',bio:'吃好饭，睡好觉。',
    posts:[
-    ['01-05 16:52','小的那几排是我包的，大的是你爸包的。他说这样吃十个就饱了。',true],
+    ['11-08 16:52','小的那几排是我包的，大的是你爸包的。他说这样吃十个就饱了。',true],
     ['01-01 09:06','新年好！今年就一个心愿，一家人多坐在一起吃几顿饭。'],
     ['12-22 11:32','阳台上那盆小葱，剪了又长。今天下面条的时候没舍得全剪，留了两根。']
    ]
@@ -1599,7 +1695,7 @@ const wx=(()=>{
   laoliu_88:{
    tile:2,alt:'街边小店门口几箱带着绿叶的新鲜橘子',bio:'老刘小店，早七点开门。',
    posts:[
-    ['01-04 09:18','砂糖橘到了！试吃剥了一个，回过神来半斤没了。老规矩，来店里自己挑。',true],
+    ['12-10 09:18','砂糖橘到了！试吃剥了一个，回过神来半斤没了。老规矩，来店里自己挑。',true],
     ['01-02 17:35','又有人来问兰亭村的车在哪儿等。老候车亭早拆了，地图上怎么还标着？去新桥头等，别在山脚吹冷风。'],
     ['12-29 19:06','卷帘门修好了，明天照常开门。这两天从窗口递货，胳膊都练出来了。']
    ]
@@ -1607,7 +1703,7 @@ const wx=(()=>{
   jia_work:{
    tile:3,alt:'傍晚的办公室，窗前桌上放着两杯咖啡和一台电脑',bio:'下班以后，明天再说。',
    posts:[
-    ['01-04 17:48','我和同事一人点了一杯咖啡，送到才发现都选了双份浓缩。今晚这份排期表应该能做完。',true],
+    ['10-23 17:48','我和同事一人点了一杯咖啡，送到才发现都选了双份浓缩。今晚这份排期表应该能做完。',true],
     ['01-03 20:12','明早的例会取消。难得赶在大家定闹钟之前发出来，看到的帮忙互相说一声。'],
     ['12-31 18:10','最后一份合同盖好章，关灯，收工！今年辛苦大家了，明年见。']
    ]
