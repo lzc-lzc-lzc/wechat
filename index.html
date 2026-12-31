@@ -321,6 +321,68 @@ dialog button{flex:1;padding:10px;background:#ffffff12;border-radius:12px}
 .wxClosed .wxInput{display:grid;place-items:center;color:#aaa;line-height:1.6;font-size:.86em;min-height:2.95em;margin:0}
 #padLabel{font-weight:inherit}
 
+/* Moments: the photo sheet is shared by the previews, covers and viewer. */
+.wxPhoto{display:block;aspect-ratio:1;width:100%;background-image:url("moments.webp");background-size:201% 201%;background-repeat:no-repeat;background-position:0 0}
+.wxPhoto.tile1{background-position:100% 0}
+.wxPhoto.tile2{background-position:0 100%}
+.wxPhoto.tile3{background-position:100% 100%}
+.wxPreview{width:100%;background:var(--wxCard);margin-top:.54em;padding:.8em 0 .8em .9em;font-weight:500;gap:1.6em}
+.wxPreview .wxPhoto{width:3em;margin-right:auto}
+#chatPage:is([data-view=feed],[data-view=album]){background:var(--wxCard);position:relative}
+#chatPage:is([data-view=feed],[data-view=album]) .wxTop{position:absolute;inset:0 0 auto;z-index:1;color:white;border:0;background:linear-gradient(#0005,transparent)}
+#chatPage:is([data-view=feed],[data-view=album]) .wxTop:not(.wxSolid) h2{opacity:0}
+#chatPage:is([data-view=feed],[data-view=album]) .wxTop.wxSolid{background:#181818fa;box-shadow:0 .5px #ffffff14}
+.wxCover{position:relative;height:74cqw;background:#212121}
+.wxCover .wxPhoto{position:absolute;top:0;width:100%;transform:translateY(-13%);clip-path:inset(13% 0)}
+.wxCover .tile0{transform:translateY(-25%);clip-path:inset(25% 0 1%)}
+.wxCover:after{content:"";position:absolute;inset:0;background:linear-gradient(#0003,transparent 32%,transparent 58%,#0009)}
+.wxIdentity{position:absolute;right:1em;bottom:-.9em;display:flex;align-items:center;color:white;gap:.72em;z-index:1}
+.wxIdentity b{font-size:1.21em;transform:translateY(-.23em);text-shadow:0 1px 4px #000b;font-weight:600}
+.wxIdentity .wxAvatar{font-size:1.48em;width:2.55em;box-shadow:0 2px 8px #0005,inset 0 0 0 1px #ffbcbc44}
+.wxBio{text-align:right;font-size:.84em;color:#919191;padding:2em 1.2em 1.9em}
+.wxBio:empty{padding-bottom:.7em}
+.wxEntry{display:flex;padding:.65em .9em 1.3em;align-items:flex-start;gap:.5em}
+.wxEntry time{display:block;flex:0 0 5.65em;font-size:.66em}
+.wxEntry time b{font-size:1.78em;font-weight:550;line-height:1.15;margin-right:.12em}
+.wxEntry time small{display:block;color:#8d8d8d;font-size:1em;margin-top:.35em}
+.wxShot{display:block;flex:none;width:4.9em;border-radius:.13em;overflow:hidden}
+.wxEntry p,.wxPost p{margin:0;font-size:.91em;line-height:1.52;overflow-wrap:anywhere}
+.wxEntry time+p{padding:.65em .8em;background:#252525;flex:1;border-radius:.14em}
+.wxYear{margin:.45em .8em .84em;font-size:1.16em;font-weight:550}
+.wxPost{display:flex;align-items:flex-start;gap:.65em;padding:1.05em .95em;border-bottom:1px solid #2c2c2c}
+.wxPost .wxAvatar{width:2.38em}
+.wxAuthor{font-size:.95em;font-weight:550;color:#8097bb}
+.wxPost p{margin:.24em 0 .5em;font-size:.96em}
+.wxPost time{display:block;font-size:.75em;color:#888;margin-top:.7em}
+.wxPost .wxShot{width:10.75em;max-width:100%}
+.wxEnd{display:flex;align-items:center;justify-content:center;gap:.5em;color:#5b5b5b;padding:1em}
+.wxEnd:before,.wxEnd:after{content:"";background:#343434;height:1px;width:2em}
+#chatPage .wxFull{flex:1;background:black;width:100%;display:grid;place-items:center}
+.wxFull .wxPhoto{width:min(100cqw,82cqh)}
+/* In-game audio invitation */
+.wxVoice{position:relative;flex:1;display:flex;flex-direction:column;color:#fff;background:radial-gradient(ellipse 78% 42% at 55% 33%,#47343660,#20191b40 60%,transparent),linear-gradient(156deg,#121212,#1c1c1c 60%,#151515)}
+.wxVoiceTop{display:flex;justify-content:space-between;padding:.3em .92em}
+.wxVoiceTop button{width:2.45em;height:2.45em;display:grid;place-items:center}
+.wxCalling{position:absolute;top:25.5%;width:100%;display:grid;justify-items:center;gap:.72em}
+.wxCalling .wxAvatar{font-size:2em;width:2.55em;box-shadow:0 10px 34px #0005,inset 0 0 0 1px #ff62622b}
+.wxCalling h2{font-size:1.3em;font-weight:500;margin:.08em 0 0}
+.wxCalling p{font-size:.78em;color:#d3cbcd;border-radius:2em;background:#0003;padding:.25em .85em;margin:0}
+.wxPulse{display:flex;gap:.36em;margin-top:.13em}
+.wxPulse i{width:.48em;height:.48em;border-radius:50%;background:#aaa;animation:wxWait 1.4s infinite ease-in-out}
+.wxPulse i:nth-child(2){animation-delay:.23s}
+.wxPulse i:nth-child(3){animation-delay:.46s}
+@keyframes wxWait{0%,65%,100%{opacity:.35}30%{opacity:1}}
+.wxCallKeys{display:flex;justify-content:center;position:absolute;width:100%;bottom:max(calc(var(--wxSafe) + 2.4cqh),8.6cqh)}
+.wxCallKeys button{display:grid;justify-items:center;gap:.42em;width:31.4%}
+.wxCallKeys span{display:grid;place-items:center;width:3.85em;aspect-ratio:1;border-radius:50%;background:#0c0c0ce0;position:relative}
+.wxCallKeys [aria-pressed=true] span{background:white;color:black}
+.wxCallKeys [aria-pressed=false] span:after{content:"";position:absolute;width:48%;height:.13em;background:white;box-shadow:0 .08em #101010,0 -.08em #101010;transform:rotate(45deg)}
+.wxCallKeys .wxHang span{background:#fa5151}
+#chatPage .wxCallKeys svg{width:1.85em;height:1.85em}
+#chatPage .wxCallKeys .wxHang svg{width:2.23em;height:2.23em}
+.wxCallKeys small{font-size:.86em}
+.wxCallKeys button:active span{transform:scale(.95)}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -925,7 +987,7 @@ const wx=(()=>{
  ];
  function menu(groups){
   return groups.map(group=>'<div class="wxGroup">'+group.map(([label,key,color])=>
-   '<button class="wxMenu" data-wx="off"><span style="color:'+(color||'#379eff')+'">'+svg(key)+'</span><span class="wxChevron">'+label+'</span></button>'
+   '<button class="wxMenu" data-wx="'+(label==='朋友圈'?'feed':'off')+'"><span style="color:'+(color||'#379eff')+'">'+svg(key)+'</span><span class="wxChevron">'+label+'</span></button>'
   ).join('')+'</div>').join('');
  }
  function myself(){
@@ -948,12 +1010,105 @@ const wx=(()=>{
   ).join('')+'<div class="wxTotal">5 位联系人</div><aside class="wxIndex">'+
    people.map(p=>'<button data-wx="jump" data-letter="'+p.letter+'">'+p.letter+'</button>').join('')+'</aside>';
  }
+ // The phone clock is fixed to the evening of January 5.
+ // Each photo is one quadrant of the same WebP contact sheet.
+ const albums={
+  liujie_06:{
+   tile:0,alt:'橘猫睡在绿色铁门前的红垫子上',bio:'有事敲门，六姐在家。',
+   posts:[
+    ['01-05 14:16','楼梯刚拖完，这位就来验收了。从一楼到三楼，一步一个梅花印。',true],
+    ['01-02 08:40','三楼那盏声控灯修好了，晚上回来不用在楼道里跺脚啦。二楼的小宝宝谢谢大家！'],
+    ['12-26 16:21','谁家晒的蓝被套吹到我阳台了？我收在门口的竹篮里了，自己来拿啊。']
+   ]
+  },
+  pingan_365:{
+   tile:1,alt:'竹匾上刚包好的两种大小的饺子',bio:'吃好饭，睡好觉。',
+   posts:[
+    ['01-05 16:52','小的那几排是我包的，大的是你爸包的。他说这样吃十个就饱了。',true],
+    ['01-01 09:06','新年好！今年就一个心愿，一家人多坐在一起吃几顿饭。'],
+    ['12-22 11:32','阳台上那盆小葱，剪了又长。今天下面条的时候没舍得全剪，留了两根。']
+   ]
+  },
+  laoliu_88:{
+   tile:2,alt:'街边小店门口几箱带着绿叶的新鲜橘子',bio:'老刘小店，早七点开门。',
+   posts:[
+    ['01-04 09:18','砂糖橘到了！试吃剥了一个，回过神来半斤没了。老规矩，来店里自己挑。',true],
+    ['01-02 17:35','又有人来问兰亭村的车在哪儿等。老候车亭早拆了，地图上怎么还标着？去新桥头等，别在山脚吹冷风。'],
+    ['12-29 19:06','卷帘门修好了，明天照常开门。这两天从窗口递货，胳膊都练出来了。']
+   ]
+  },
+  jia_work:{
+   tile:3,alt:'傍晚的办公室，窗前桌上放着两杯咖啡和一台电脑',bio:'下班以后，明天再说。',
+   posts:[
+    ['01-04 17:48','我和同事一人点了一杯咖啡，送到才发现都选了双份浓缩。今晚这份排期表应该能做完。',true],
+    ['01-03 20:12','明早的例会取消。难得赶在大家定闹钟之前发出来，看到的帮忙互相说一声。'],
+    ['12-31 18:10','最后一份合同盖好章，关灯，收工！今年辛苦大家了，明年见。']
+   ]
+  }
+ };
+ const albumFor=i=>albums[people[i]?.id];
+ const journal=people.flatMap((person,i)=>
+  (albums[person.id]?.posts||[]).map(([stamp,body,pic])=>({
+   i,body,pic,stamp:(stamp.startsWith('12')?'2026-':'2027-')+stamp
+  }))
+ ).sort((a,b)=>b.stamp.localeCompare(a.stamp));
+ function photo(i){
+  const a=albumFor(i);
+  return '<span class="wxPhoto tile'+a.tile+'" role="img" aria-label="'+a.alt+'"></span>';
+ }
+ function preview(i){
+  if(!albumFor(i))return '';
+  return '<button class="wxPreview wxChevron" data-wx="album" data-user="'+i+'"><span>朋友圈</span>'+photo(i)+'</button>';
+ }
+ function momentPage(owner){
+  const personal=owner!==undefined;
+  const name=personal?people[owner].name:'陈诺';
+  const hero=personal?photo(owner):photo(4);
+  const bio=personal?albumFor(owner).bio:'';
+  let html='<div class="wxCover">'+hero+'<div class="wxIdentity"><b>'+name+'</b>'+avatar(name)+'</div></div>'+
+   '<div class="wxBio">'+bio+'</div>';
+  let year='2027';
+  for(const {i,stamp,body,pic} of journal){
+   if(personal&&i!==owner)continue;
+   const who=people[i].name;
+   const [day,hour]=stamp.split(' '),[yr,mo,dt]=day.split('-');
+   const thumb=pic?'<button class="wxShot" data-wx="picture" data-user="'+i+'" aria-label="查看大图，'+albumFor(i).alt+'">'+photo(i)+'</button>':'';
+   if(personal){
+    if(yr!==year){year=yr;html+='<h3 class="wxYear">'+yr+' 年</h3>'}
+    html+='<article class="wxEntry"><time datetime="'+day+'T'+hour+'"><b>'+dt+'</b>'+Number(mo)+'月<small>'+hour+'</small></time>'+
+     thumb+'<p>'+body+'</p></article>';
+   }else{
+    html+='<article class="wxPost"><button data-wx="album" data-user="'+i+'" aria-label="'+who+'的朋友圈">'+avatar(who)+'</button>'+
+     '<div><button class="wxAuthor" data-wx="album" data-user="'+i+'">'+who+'</button><p>'+body+'</p>'+thumb+
+     '<time datetime="'+day+'T'+hour+'">'+(yr==='2027'?'':yr+'年')+Number(mo)+'月'+Number(dt)+'日　'+hour+'</time></div></article>';
+   }
+  }
+  return html+'<div class="wxEnd" aria-hidden="true">·</div>';
+ }
+ glyphs.mic='<rect x="7.5" y="1.5" width="9" height="14" rx="4.5" stroke="none" fill="currentColor"/><path d="M4.5 10v1a7.5 7.5 0 0 0 15 0v-1M12 19v3" stroke-width="2.1"/>';
+ glyphs.loud='<path fill="currentColor" stroke="none" d="M2 8h5l6-5q1-1 1 1v16q0 2-1 1l-6-5H2q-1 0-1-1V9q0-1 1-1"/><path d="M17 8q4 4 0 8m3-11q6 7 0 14" stroke-width="1.9"/>';
+ glyphs.hang='<path fill="currentColor" stroke="none" d="M1 14C1 5 23 5 23 14q0 2-1.5 2l-4-1.4-1-3q-4.5-1.2-9 0l-1 3-4 1.4Q1 16 1 14"/>';
+ glyphs.minimize='<path d="M17 7V4H3v14h4"/><rect x="12" y="12" width="9" height="9" rx="1"/>';
+ glyphs.invite='<path d="M3 12h18M12 3v18"/>';
+ function wxVoice(i){
+  const name=people[i].name;
+  function toggle(key,on,label){
+   return '<button data-wx="sound" data-label="'+label+'" aria-pressed="'+on+'"><span>'+svg(key)+'</span><small>'+label+(on?'已开':'已关')+'</small></button>';
+  }
+  return '<div class="wxVoice" aria-label="模拟微信通话">'+
+   '<div class="wxVoiceTop">'+iconButton('minimize','返回','back')+iconButton('invite','邀请朋友')+'</div>'+
+   '<div class="wxCalling">'+avatar(name)+'<h2>'+name+'</h2><p>正在等待对方接受邀请</p><div class="wxPulse"><i></i><i></i><i></i></div></div>'+
+   '<div class="wxCallKeys">'+toggle('mic',true,'麦克风')+
+   '<button data-wx="back" class="wxHang"><span>'+svg('hang')+'</span><small>取消</small></button>'+
+   toggle('loud',false,'扬声器')+'</div></div>';
+ }
+
  function card(i){
   const p=people[i];
   return '<div class="wxProfile">'+avatar(p.name)+'<div><b>'+p.name+'</b><small>微信号：'+p.id+'</small><small>地区：未设置</small></div></div>'+
    '<button class="wxDetails" data-wx="off"><span class="wxChevron">朋友资料</span><small>添加朋友的备注名、电话、标签、备忘、照片等，并设置朋友权限。</small></button>'+
-   '<div class="wxGroup"><button class="wxAction" data-wx="chat" data-user="'+i+'">'+svg('bubble')+'发消息</button>'+
-   '<button class="wxAction" data-wx="off">'+svg('call')+'音视频通话</button></div>';
+   preview(i)+'<div class="wxGroup"><button class="wxAction" data-wx="chat" data-user="'+i+'">'+svg('bubble')+'发消息</button>'+
+   '<button class="wxAction" data-wx="'+(p.closed?'off':'voice')+'" data-user="'+i+'">'+svg('call')+'音视频通话</button></div>';
  }
  const closedComposer='<div class="wxComposer wxClosed"><span class="wxInput" role="status">该帐号已注销，无法发送消息</span></div>';
  const composer='<div class="wxComposer">'+iconButton('voice','语音')+
@@ -968,17 +1123,31 @@ const wx=(()=>{
   toast.classList.remove('show');
   const {tab,view,i,y=0}=stack[stack.length-1];
   const chat=view==='chat',profile=view==='card',top=!view;
-  const title=chat?people[i].name:profile||tab===3?'':tabs[tab];
+  const moments=view==='album'||view==='feed';
+  root.dataset.view=view||['list','book','discover','me'][tab];
+  if(view==='voice'||view==='picture'){
+   root.innerHTML=view==='voice'?wxVoice(i):
+    '<button class="wxFull" data-wx="back" aria-label="关闭大图">'+photo(i)+'</button>';
+   (root.querySelector('.wxHang')||root.querySelector('.wxFull')).focus({preventScroll:true});
+   return;
+  }
+  const title=moments?(view==='feed'?'朋友圈':people[i].name):chat?people[i].name:profile||tab===3?'':tabs[tab];
   let actions='';
   if(profile)actions=iconButton('edit','编辑资料')+iconButton('more','更多');
   else if(chat)actions=iconButton('more','更多');
   else if(tab<2)actions=iconButton('search','搜索')+(tab===0?iconButton('add','添加'):iconButton('friend','添加朋友'));
-  const main=profile?card(i):chat?'':[chats,contacts,()=>menu(discover),myself][tab]();
-  root.dataset.view=view||['list','book','discover','me'][tab];
+  const main=moments?momentPage(i):profile?card(i):chat?'':[chats,contacts,()=>menu(discover),myself][tab]();
   root.innerHTML='<header class="wxTop">'+iconButton('back',top?'返回主屏幕':'返回','back')+
    '<h2>'+title+'</h2><div>'+actions+'</div></header><div class="wxScroll">'+main+'</div>'+
    (top?nav(tab):chat?(people[i].closed?closedComposer:composer):'');
-  root.querySelector('.wxScroll').scrollTop=y;
+  const scroll=root.querySelector('.wxScroll');
+  scroll.scrollTop=y;
+  if(moments){
+   const bar=root.querySelector('.wxTop');
+   const refresh=()=>bar.classList.toggle('wxSolid',scroll.scrollTop>root.clientWidth*.5);
+   scroll.addEventListener('scroll',refresh,{passive:true});
+   refresh();
+  }
   root.querySelector('[data-wx="back"]').focus({preventScroll:true});
  }
  function start(){stack=[{tab:0}];render()}
@@ -991,11 +1160,18 @@ const wx=(()=>{
   if(!button)return;
   const {wx:view,user,tab,letter}=button.dataset;
   if(view==='back')return back();
+  if(view==='sound'){
+   const on=button.getAttribute('aria-pressed')!=='true';
+   button.setAttribute('aria-pressed',String(on));
+   button.querySelector('small').textContent=button.dataset.label+(on?'已开':'已关');
+   return;
+  }
   if(view==='off')return inform('暂未启用该功能');
   if(view==='jump')return el('wx-'+letter).scrollIntoView({block:'start'});
   if(view==='tab')stack=[{tab:Number(tab)}];
   else{
-   const i=Number(user);
+   const i=user===undefined?undefined:Number(user);
+   if((view==='voice'||view==='album'||view==='picture')&&!albumFor(i))return;
    if(view==='chat'&&i===0&&unread){
     unread=false;
     document.querySelectorAll('.chat .badge').forEach(b=>{
