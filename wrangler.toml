@@ -1,0 +1,18 @@
+name = "lanting-dialogue"
+main = "proxy/worker.mjs"
+compatibility_date = "2026-06-01"
+workers_dev = true
+
+[vars]
+GAME_ORIGIN = "https://lzc-lzc-lzc.github.io"
+BEATAPI_MODEL = "deepseek-v4.1-flash"
+
+[[ratelimits]]
+name = "PLAYER_LIMIT"
+namespace_id = "762501"
+simple = { limit = 8, period = 60 }
+
+[[ratelimits]]
+name = "GAME_LIMIT"
+namespace_id = "762502"
+simple = { limit = 35, period = 60 }

@@ -573,6 +573,26 @@ img.wxPhoto{background:none;object-fit:cover}
 #localSite{flex:1 1 0;min-height:0;width:100%;border:0;display:block}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.talkBox{flex:none;background:#fffcfa;padding:.4em .76em var(--safe);border-top:1px solid #e6dfe0}
+.talkBox>div{display:flex;gap:.54em;align-items:center}
+.talkBox small{display:block;color:#827276;font-size:.69em;text-align:center;margin-bottom:.52em;line-height:1.4}
+.talkBox input{min-width:0;flex:1;padding:.55em .74em;font:inherit;font-size:max(16px,.93em);background:#f3eeed;color:#302329;border:0;border-radius:.68em;user-select:text;-webkit-user-select:text}
+.talkBox button{padding:.58em 1em;color:white;background:#d94064;border-radius:.58em;font-size:.93em}
+.talkBox button:disabled{opacity:.48}
+#chatPage .talkBox{background:#1c1c1c;border-color:#303030;padding-bottom:var(--wxSafe)}
+#chatPage .talkBox input{background:#303030;color:#fff}
+#chatPage .talkBox small{color:#a9a9a9}
+#chatPage .talkBox button{background:#099d52}
+#forumPage[data-screen="私聊"] .huBody{padding-bottom:.85em}
+#forumPage button.huFace{font-size:inherit}
+#forumPage .huComment button.huFace{font-size:.9em}
+.huThread>span:nth-child(2){min-width:0}
+.huThread time{flex:none}
+.huThread small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.liveLines .huBubble>span:last-child{overflow-wrap:anywhere}
+.liveLines a{display:block;color:#36659a;user-select:text;-webkit-user-select:text}
+.talkError{font-size:.77em;color:#c96757;text-align:right;margin-right:3em}
+.talkError button{padding:.65em;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -888,6 +908,8 @@ img.wxPhoto{background:none;object-fit:cover}
 </dialog>
 </div>
 </main>
+<script src="chat-config.js"></script>
+<script src="dialogue.js"></script>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
@@ -1403,9 +1425,10 @@ const huayu=(()=>{
  const key='lanting.forum.active';
  let logged=false,screen='发现',post=0,box='回复',savedY=0,read=false;
  try{logged=sessionStorage.getItem(key)==='1'}catch{}
+ let recipient='神秘小驴友',dmOrigin='消息中心',dmScroll=0;
  function header(){
   const main=pages.includes(screen);
-  const title=screen==='发现'?blossom+'花语论坛':screen==='帖子'?'帖子详情':screen==='私聊'?'神秘小驴友':screen;
+  const title=screen==='发现'?blossom+'花语论坛':screen==='帖子'?'帖子详情':screen==='私聊'?recipient:screen;
   return '<div class="huHead"><button data-hu="back" aria-label="'+(main?'返回主屏幕':'返回')+'">'+icon('back')+'</button><strong>'+title+'</strong>'+
    (screen==='我的'?'<button class="huEnvelope" data-hu="inbox" aria-label="消息中心">'+icon('mail')+(logged&&!read?'<i></i>':'')+'</button>':'')+'</div>';
  }
@@ -1424,13 +1447,22 @@ const huayu=(()=>{
  function article(){
   const [title,author,date,heat,...paras]=stories[post];
   const comments=replies[post];
-  return '<article class="huArticle"><h2>'+title+'</h2><div class="huByline">'+face(author)+'<div><b>'+author+'</b><small>'+date+'　'+heat+' 阅读</small></div></div>'+
+  return '<article class="huArticle"><h2>'+title+'</h2><div class="huByline">'+dmAvatar(author)+'<div><b>'+author+'</b><small>'+date+'　'+heat+' 阅读</small></div></div>'+
    paras.map((p,i)=>'<p>'+p+'</p>'+(!post&&i===0?'<div class="huScenery" role="img" aria-label="竹林边的兰亭和山村"></div>':'')).join('')+'</article>'+
-   '<section class="huComments"><h3>评论 <small>'+comments.length+'</small></h3>'+comments.map(([name,words,when])=>'<div class="huComment">'+face(name)+'<div><b>'+name+(name===author?' <em>楼主</em>':'')+'</b><p>'+words+'</p><small>'+when+'</small></div></div>').join('')+'</section>'+
+   '<section class="huComments"><h3>评论 <small>'+comments.length+'</small></h3>'+comments.map(([name,words,when])=>'<div class="huComment">'+dmAvatar(name)+'<div><b>'+name+(name===author?' <em>楼主</em>':'')+'</b><p>'+words+'</p><small>'+when+'</small></div></div>').join('')+'</section>'+
    (post===0?'<div class="huBan">该帖子已被封禁</div>':'');
  }
  function face(name){
   return '<span class="huFace" data-name="'+name+'">'+name[0]+'</span>';
+ }
+ function dmAvatar(name){
+  if(name==='陈实')return face(name);
+  return '<button type="button" class="huFace" data-name="'+name+'" data-hu="dm" aria-label="私信'+name+'">'+name[0]+'</button>';
+ }
+ function thread(name){
+  const id='hu:'+name;
+  const last=talk.safe(talk.preview(id,dm.at(-1)));
+  return '<button class="huThread" data-hu="dm" data-name="'+name+'">'+face(name)+'<span><strong>'+name+'</strong><small>'+last+'</small></span><time>'+(talk.has(id)?'刚刚':'12月28日')+'</time></button>';
  }
  function mine(){
   const avatar=logged?face('陈实'):'<button id="huBlank" data-hu="login" aria-label="点击头像登录">'+icon('user')+'</button>';
@@ -1439,10 +1471,11 @@ const huayu=(()=>{
  }
  function inbox(){
   return '<div class="huBoxTabs">'+['回复','评论','私信'].map(t=>'<button data-hu="box" data-type="'+t+'" aria-pressed="'+(t===box)+'">'+t+(t==='私信'&&!read?'<i></i>':'')+'</button>').join('')+'</div>'+
-   (box==='私信'?'<button class="huThread" data-hu="dm">'+face('神秘小驴友')+'<span><strong>神秘小驴友</strong><small>'+dm.at(-1)+'</small></span><time>12月28日</time></button>':
+   (box==='私信'?talk.contacts().map(thread).join(''):
    '<div class="huEmpty">'+icon('mail')+'暂无'+box+'</div>');
  }
  function dialogue(){
+  if(recipient!=='神秘小驴友')return '<div class="huWhen">你正在和'+recipient+'私信</div>';
   return '<div class="huWhen">12月28日 14:35</div>'+dm.map((line,i)=>'<div class="huBubble '+(i%2?'huMe':'')+'">'+face(i%2?'陈实':'神秘小驴友')+'<span>'+line+'</span></div>').join('');
  }
  let query='';
@@ -1482,15 +1515,16 @@ const huayu=(()=>{
   toast.classList.remove('show');
   root.dataset.screen=view;
   const locked=!logged&&view!=='我的';
-  root.innerHTML=header()+'<div class="huBody">'+(locked?gate():views[view]())+'</div>'+(pages.includes(view)?nav():'');
+  root.innerHTML=header()+'<div class="huBody">'+(locked?gate():views[view]())+'</div>'+(pages.includes(view)?nav():view==='私聊'?talk.form:'');
   if(!locked&&view==='搜索')bindSearch();
   root.querySelector('.huBody').scrollTop=y;
+  if(view==='私聊')talk.bind(root,'hu:'+recipient,root.querySelector('.huBody'),face);
   root.querySelector('[data-hu=back]').focus({preventScroll:true});
  }
  let origin='发现';
  function back(){
   if(screen==='帖子')show(origin,savedY);
-  else if(screen==='私聊')show('消息中心');
+  else if(screen==='私聊')show(dmOrigin,dmScroll);
   else if(screen==='消息中心')show('我的');
   else closeApp();
  }
@@ -1516,8 +1550,16 @@ const huayu=(()=>{
    case 'post':origin=screen;savedY=root.querySelector('.huBody').scrollTop;post=Number(index);show('帖子');break;
    case 'inbox':if(!logged)return inform('尚未登录');box='回复';show('消息中心');break;
    case 'box':box=type;show('消息中心');break;
-   case 'dm':read=true;show('私聊');break;
+   case 'dm':
+    if(!logged)return;
+    dmOrigin=screen;dmScroll=root.querySelector('.huBody').scrollTop;
+    recipient=btn.dataset.name;
+    if(recipient==='神秘小驴友')read=true;
+    show('私聊');break;
   }
+ });
+ root.addEventListener('chatupdate',()=>{
+  if(screen==='消息中心'&&box==='私信')show(screen,root.querySelector('.huBody').scrollTop);
  });
  function reset(){
   logged=false;read=false;query='';
@@ -1648,7 +1690,7 @@ const wx=(()=>{
    const time=last[0].replace('1月5日 ','').replace(/日 .*/, '日');
    return '<button class="wxThread" data-wx="chat" data-user="'+i+'">'+avatar(name)+
     (notify?'<span class="wxCount">1</span>':'')+
-    '<span class="wxSummary"><span>'+name+'</span><small>'+last.at(-1).replace(/^>/,'')+'</small></span><time>'+time+'</time></button>';
+    '<span class="wxSummary"><span>'+name+'</span><small>'+talk.safe(talk.preview('wx:'+name,last.at(-1).replace(/^>/,'')))+'</small></span><time>'+(talk.has('wx:'+name)?'刚刚':time)+'</time></button>';
   }).join('');
  }
  function contacts(){
@@ -1787,8 +1829,6 @@ const wx=(()=>{
    '<button class="wxAction" data-wx="'+(p.closed?'off':'voice')+'" data-user="'+i+'">'+svg('call')+'音视频通话</button></div>';
  }
  const closedComposer='<div class="wxComposer wxClosed"><span class="wxInput" role="status">该帐号已注销，无法发送消息</span></div>';
- const composer='<div class="wxComposer">'+iconButton('voice','语音')+
-  '<button class="wxInput" data-wx="off">可按住 转文字</button>'+iconButton('smile','表情')+iconButton('add','更多功能')+'</div>';
  function nav(index){
   return '<nav class="wxNav" aria-label="微信底部导航">'+tabs.map((label,i)=>
    '<button data-wx="tab" data-tab="'+i+'" '+(index===i?'aria-current="page"':'')+'>'+svg(['bubble','book','compass','person'][i])+label+'</button>'
@@ -1815,8 +1855,9 @@ const wx=(()=>{
   const main=moments?momentPage(i):profile?card(i):chat?conversation(i):[chats,contacts,()=>menu(discover),myself][tab]();
   root.innerHTML='<header class="wxTop">'+iconButton('back',top?'返回主屏幕':'返回','back')+
    '<h2>'+title+'</h2><div>'+actions+'</div></header><div class="wxScroll">'+main+'</div>'+
-   (top?nav(tab):chat?(people[i].closed?closedComposer:composer):'');
+   (top?nav(tab):chat?(people[i].closed?closedComposer:talk.form):'');
   const scroll=root.querySelector('.wxScroll');
+  if(chat&&!people[i].closed)talk.bind(root,'wx:'+people[i].name,scroll,avatar);
   scroll.scrollTop=y??(chat?scroll.scrollHeight:0);
   if(moments){
    const bar=root.querySelector('.wxTop');
@@ -1826,6 +1867,9 @@ const wx=(()=>{
   }
   root.querySelector('[data-wx="back"]').focus({preventScroll:true});
  }
+ root.addEventListener('chatupdate',()=>{
+  if(root.dataset.view==='list')root.querySelector('.wxScroll').innerHTML=chats();
+ });
  function start(){stack=[{tab:0}];render()}
  function back(){
   if(stack.length<=1){closeApp();return}
