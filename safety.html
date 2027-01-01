@@ -7,6 +7,15 @@
 <title>兰亭村安全网 · 临雾县兰亭村安全服务站</title>
 <link rel="stylesheet" href="safety.css?v=night1">
 <link rel="stylesheet" href="night-mail.css?v=terminus">
+<style>
+.filing{margin:22px 0 12px;border-top:1px dashed #abbbb4;padding-top:4px}
+.filing caption{font:700 17px/1.6 var(--serif);padding:0 0 9px;color:var(--teal);letter-spacing:.08em}
+.filing table{table-layout:fixed}
+.filing th:first-child:not(:only-child){width:34%}
+.filing input,.filing select{box-sizing:border-box;width:100%;min-width:0;border:0;border-bottom:1px solid #94afa6;border-radius:0;background:#fff;color:#12464a;text-align:center;font-family:inherit;font-size:16px;height:40px}
+.filing .primary{flex:1}
+.filing #lights{margin:4px auto}
+</style>
 </head>
 <body>
 <div class="paper">
@@ -61,14 +70,14 @@
 </section>
 <section class="archive">
 <div class="heading"><h2>旧站资料室</h2><span id="progress"></span></div>
-<button class="ticket" data-open="archive"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12h15l4 5h17v24H6Z" fill="#8cbbb1" stroke="#26676b" stroke-width="2"/><path d="M11 6h23v23H11Z" stroke="#26676b" stroke-width="2" fill="#fdfaf0"/><path d="M16 12h13m-13 5h10" stroke="#26676b" stroke-width="2"/><path d="M3 22H40L43 41H6Z" stroke="#26676b" stroke-width="2" fill="#d0e5dd"/><path d="M16 31H30" stroke="#26676b" stroke-width="3"/></svg><span><b id="recordTitle">复核旧站报站记录</b><small id="recordDesc">编号 LT-0104 · 附件 3 份</small></span><i>›</i></button>
+<button class="ticket" data-open="archive"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12h15l4 5h17v24H6Z" fill="#8cbbb1" stroke="#26676b" stroke-width="2"/><path d="M11 6h23v23H11Z" stroke="#26676b" stroke-width="2" fill="#fdfaf0"/><path d="M16 12h13m-13 5h10" stroke="#26676b" stroke-width="2"/><path d="M3 22H40L43 41H6Z" stroke="#26676b" stroke-width="2" fill="#d0e5dd"/><path d="M16 31H30" stroke="#26676b" stroke-width="3"/></svg><span><b id="recordTitle">旧站存根清册</b><small id="recordDesc">编号 LT-0104 · 客运存档</small></span><i>›</i></button>
 <button class="line" data-open="guide">纸质存根查验办法<span>›</span></button>
 </section>
 </main>
 <section class="dispatch">
  <div class="heading"><h2>兰溪夜邮</h2><span id="nightState"></span></div>
  <div class="postal">
-  <button data-open="night" class="bluebag"><span class="seal">郵</span><span><b>退件复核</b><small>兰溪东岸拾获　·　收件人 陈诺</small></span><i>›</i></button>
+  <button data-open="night" class="bluebag"><span class="seal">郵</span><span><b>退件清册</b><small>兰溪东岸拾获　·　收件人 陈诺</small></span><i>›</i></button>
   <div class="folders"><button data-open="missing">联络站征集启事　›</button><button data-open="shelf">我的资料夹　<span id="shelfCount"></span>　›</button></div>
  </div>
 </section>
@@ -78,7 +87,7 @@
 <script src="night-mail.js?v=terminus"></script>
 <script src="finale.js?v=terminus"></script>
 <script src="night-index.js"></script>
-<script src="night.js?v=terminus"></script>
-<script src="safety.js?v=terminus"></script>
+<script src="night.js?v=ledger7"></script>
+<script src="safety.js?v=ledger7"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@ const docs={
  notice:['旧站报站器异常启动，征集存根','01-04',[
  '1月4日凌晨，值班室收到一段自动上传的报站录音。来电设备编号与北坳旧候车亭相符。该站拆除时，报站器已交回库房。',
  '录音按旧班次归档。值班员在检修簿夹页中找到一张当班照片，照片里，兰亭北柱上系着红布。',
- '需要核听的村民，请查阅旧时刻表和红布候车约定，按当班实际发车时刻调出存根。'
+ '照片背面盖着“末班”二字。班车簿上原定时刻被划去，只留下司机按手印的地方。'
  ],'archive'],
  ribbon:['兰亭北柱上的红布是做什么的？','01-03',[
  '“那布是给司机看的。”竹灯铺的方师傅说，当年山路窄，乘客跑到兰亭就能望见山坳里的车顶，司机却看不见石阶上的人。',
@@ -33,12 +33,13 @@ const docs={
  ],'closure'],
  light:['竹灯铺门外的灯亮了两次','01-04',[
  '03:06　巡查员经过原邮政代办点，门窗都关着，投信口上方的灯却连亮两次。门里传出一声“收件”。',
- '方师傅白天来开门，在木窗底下找到一截纸票。纸票一角缺了一块，背面写着“翻过来，对着灯”。'
+ '方师傅白天来开门，在木窗底下找到一截纸票。纸票一角缺了一块，背面写着“翻过来，对着灯”。东岸送来的打孔副联刚好能覆在上面。'
  ],'guide',2],
  bag:['兰溪东岸拾获物品登记','01-04',[
  '05:46　东岸第三块路碑下发现一个透明防水袋。袋中有旧式打孔票的副联和一只空的记者证套。袋口用红布扎紧。',
  '证套内夹着一张画了眼镜小人的小纸片。纸片上只有一行铅笔字。',
- '“哥，要是你先听到了，千万别替我应声。”'
+ '“哥，要是你先听到了，千万别替我应声。”',
+ '移交备注　副联已送至竹灯铺，与窗口下的底票一并查验。'
  ],'archive'],
  guide:['纸质存根查验办法','12-18',[
  '一、先核实旧站当班的实际发车时刻。红布候车的班次另有约定，值班摘录和时刻表要一起看。',
@@ -47,16 +48,16 @@ const docs={
  ],'archive']
 };
 const shots=[['兰亭北侧柱上的红布条','ribbon','100% 100%'],['新桥头 · 村内班车停靠点','schedule','0 0'],['竹灯铺 · 原邮政代办点','post','100% 0']];
-const steps=['班次','线路','票根'];
-let step=0,route=[],flipped=false,lit=false,stack=[],page='',query='',draft='';
+let step=0,flipped=false,lit=false,stack=[],page='',query='';
 const saveKey='lanting.oldStop.progress.1';
 try{const saved=Number(localStorage.getItem(saveKey));if([1,2,3].includes(saved))step=saved}catch{}
+syncSheets();
 function progress(){
  document.querySelector('.odd time').textContent=step===3?'03:12':'03:—';
  document.querySelector('.odd small').textContent=step===3?'已复核　›':'待复核　›';
  $('progress').textContent=step===3?'查验完成':step+' / 3 已复核';
- $('recordTitle').textContent=['复核旧站报站记录','复核旧站接驳线路','查验打孔票根','查看旧站录音转写稿'][step];
- $('recordDesc').textContent=step===3?'编号 LT-0104 · 转写稿已恢复':'编号 LT-0104 · 附件 3 份';
+ $('recordTitle').textContent=step===3?'查看旧站录音转写稿':'旧站存根清册';
+ $('recordDesc').textContent=step===3?'编号 LT-0104 · 转写稿已恢复':'编号 LT-0104 · 客运存档';
 }
 progress();
 const link=(key,label)=>'<button class="line" data-open="'+key+'">'+label+'<span>›</span></button>';
@@ -104,70 +105,18 @@ modal.onclick=e=>{
  const r=modal.getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
 };
-function tips(first,second){
- return '<details class="hint"><summary>查看值班员的提示</summary><div>'+first+'</div><details><summary>再看一条</summary><div>'+second+'</div></details></details>';
-}
-function form(label){
- return '<form id="verify" class="form"><input aria-label="'+label+'" placeholder="'+label+'" autocomplete="off" inputmode="numeric" enterkeyhint="done" maxlength="7"><button class="primary">查验</button></form><div id="error" class="err" role="status"></div>';
-}
-function advance(){
- step++;draft='';stack=stack.filter(([k])=>k!=='archive');route=[];flipped=lit=false;
- try{localStorage.setItem(saveKey,String(step))}catch{}
- progress();show('archive',true);
-}
 function archive(){
- const bar='<div class="steps">'+steps.map((s,i)=>'<span class="'+(i<=step?'on':'')+'">'+(i<step?'✓ ':'0'+(i+1)+' ')+s+'</span>').join('')+'</div>';
- popup.innerHTML=bar+[
-  '<h3>那天，末班车几点离站？</h3><p>档案袋里只剩半页班次表。边上有一行红字，“北坳末班，北柱有布，按老规矩等了人。”</p><p class="mini">请填写旧站实际发车时刻，使用 24 小时制。</p>'+form('四位时分，例如 0830')+link('schedule','附件一　班次对照表')+link('ribbon','附件二　关于北柱的口述')+tips('找到北坳停用前的末班时间。新桥头是现在的车站。','见到红布，司机要在原定发车时间上加五分钟。'),
-  '<h3>复原旧站接驳路线</h3><p>16:20 的存根背面写着，“从桥上发车，带上邮袋，去看柱上的信号，最后到山坳里掉头。”</p><p class="mini">按顺序点选下图中的四个地点。旧地名请查下方附件。</p><div class="route" id="route"></div><div class="selection"><span id="selection" aria-live="polite"></span><button class="choice" id="undo">撤回</button></div><button class="primary wide" id="submitRoute">核对路线</button><div class="err" id="error" role="status"></div>'+link('post','附件三　原邮政代办点旧址')+link('ribbon','重读北柱的口述')+tips('起点在溪上，终点是拆掉的旧候车亭。','代办点的木窗还在竹灯铺，红布系在兰亭北柱。'),
-  '<h3>核对夜班票根</h3><p>北坳的票箱里多了一张 1 月 4 日的车票。副联被反贴在票根上，四个孔能对出报站的时间。</p><p class="mini">底票缺角在左上。翻转副联对齐缺角，再对光查看，从上往下读孔里的数字。</p><div id="stub"></div><div class="tools"><button class="choice" id="flip">左右翻面</button><button class="choice" id="lamp">对光查看</button></div>'+form('输入报站时分')+tips('只翻动上层的打孔副联，底票数字保持不动。','缺角在左上时，第一行看第二格。凌晨的小时数别漏掉开头的 0。'),
-  '<div class="stamp">存根查验通过</div><h3>北坳旧站 · 报站录音转写</h3><div class="meta">1 月 4 日　03:12　／　设备 LT-04</div><div class="transcript"><p><time>03:12:04　自动报站</time>北坳到了。请带好随身物品。</p><p><time>03:12:11　男声，近处</time>哥，我是陈实。你听见没有？刚才那三个人，司机每叫一个名字，就有一个人答“到”。</p><p><time>03:12:23　男声，近处</time>我一直盯着前门。一个人都没下来。可那三张座位，全空了。</p><p><time>03:12:31　扩音器</time>下一位，陈诺。</p><p><time>03:12:34　男声，近处</time>哥，别答应。哪怕是我的声音。</p></div><p class="mini">录音末尾有两声敲击。一个男人说，“小陈，这么晚了，怎么还没睡啊？”<br>交班备注　仓库里那台报站器轻得出奇，侧面的固定螺丝也不见了。</p>'+link('night','兰溪夜邮　·　复核退件')+link('bag','查看同日拾获物品')+'<button id="again" class="secondary wide">重新查验</button>'
- ][step];
- if(step===3){
+ popup.innerHTML=step<3?'<h3>北坳旧站 · 存根清册</h3>'+desk(oldIds):
+  '<div class="stamp">存根查验通过</div><h3>北坳旧站 · 报站录音转写</h3><div class="meta">1 月 4 日　03:12　／　设备 LT-04</div><div class="transcript"><p><time>03:12:04　自动报站</time>北坳到了。请带好随身物品。</p><p><time>03:12:11　男声，近处</time>哥，我是陈实。你听见没有？刚才那三个人，司机每叫一个名字，就有一个人答“到”。</p><p><time>03:12:23　男声，近处</time>我一直盯着前门。一个人都没下来。可那三张座位，全空了。</p><p><time>03:12:31　扩音器</time>下一位，陈诺。</p><p><time>03:12:34　男声，近处</time>哥，别答应。哪怕是我的声音。</p></div><p class="mini">录音末尾有两声敲击。一个男人说，“小陈，这么晚了，怎么还没睡啊？”<br>交班备注　仓库里那台报站器轻得出奇，侧面的固定螺丝也不见了。</p>'+link('night','兰溪夜邮　·　复核退件')+link('bag','查看同日拾获物品')+'<button id="again" class="secondary wide">重新查验</button>';
+ if(step===3)$('again').onclick=()=>{
+  $('again').textContent='确定清除这三份存根？再点一次确认';
   $('again').onclick=()=>{
-   $('again').textContent='确定清除这三步进度？再点一次确认';
-   $('again').onclick=()=>{step=-1;advance()};
-  };return;
- }
- if(step===1){drawRoute();return}
- if(step===2){
-  drawStub();
-  $('flip').onclick=()=>{flipped=!flipped;drawStub();$('error').textContent=''};
-  $('lamp').onclick=()=>{lit=!lit;drawStub();$('error').textContent=''};
- }
- const input=$('verify').querySelector('input');
- input.value=draft;input.oninput=()=>{draft=input.value;$('error').textContent=''};
- $('verify').onsubmit=e=>{
-  e.preventDefault();
-  const val=input.value.normalize('NFKC').replace(/[:\s]/g,'');
-  if(!/^\d{4}$/.test(val))return $('error').textContent='请填四位时分，不足两位的小时要补 0。';
-  if(step===2&&(!lit||!flipped))return $('error').textContent='请先将缺角对到左上，再对光查看。';
-  if(val!==(step===0?'1620':'0312')){
-   $('error').textContent=step===2?'录音时间不符，请逐行读出圈中的数字。':val==='1615'?'这是原定时刻。那天司机看到了什么？':val==='1630'?'这是新桥头的班次，请查北坳旧站。':'没有这一班的存根，请核对时刻和候车信号。';return;
-  }
-  input.blur();advance();
- };
-}
-const stops=['溪畔小院','兰亭','新桥','北坳','村口','竹灯铺'];
-const points=[[80,50],[48,35],[50,82],[78,15],[17,72],[20,38]];
-const path=[2,5,1,3];
-function drawRoute(){
- $('route').innerHTML='<svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 140Q50 110 100 150T197 159T310 182" stroke="#99c9cc" stroke-width="18" fill="none"/><path d="M52 144L150 164 60 76 144 70 234 30M150 164L240 100 144 70M60 76L52 144" stroke="#9b9678" stroke-width="3" fill="none" stroke-dasharray="4 3"/><polyline stroke="#b4512d" fill="none" stroke-width="4" points="'+route.map(n=>[points[n][0]*3,points[n][1]*2].join(',')).join(' ')+'"/></svg>'+
- stops.map((s,i)=>'<button aria-pressed="'+route.includes(i)+'" style="left:'+points[i][0]+'%;top:'+points[i][1]+'%" data-stop="'+i+'">'+s+'</button>').join('');
- $('selection').textContent=route.length?route.map(n=>stops[n]).join(' → '):'尚未选择站点';
- $('undo').disabled=!route.length;
- $('undo').onclick=()=>{route.pop();$('error').textContent='';drawRoute()};
- $('route').onclick=e=>{
-  const b=e.target.closest('[data-stop]');if(!b)return;
-  const n=Number(b.dataset.stop),i=route.indexOf(n);
-  if(i>=0)route.splice(i,1);else if(route.length<4)route.push(n);else return $('error').textContent='已选满四站，点站名可移除。';
-  $('error').textContent='';drawRoute();
- };
- $('submitRoute').onclick=()=>{
-  if(route.length!==4)return $('error').textContent='需要按顺序选出四个站点。';
-  const wrong=route.findIndex((n,i)=>n!==path[i]);
-  if(wrong>=0)return $('error').textContent='第 '+(wrong+1)+' 站和存根上的描述不符。';
-  advance();
+   night.filed=night.filed.filter(id=>!oldIds.includes(id));
+   oldIds.forEach(id=>delete drafts[id]);flipped=lit=false;
+   syncSheets();progress();persist();
+   try{localStorage.setItem(saveKey,'0')}catch{}
+   show('archive',true);
+  };
  };
 }
 function drawStub(){

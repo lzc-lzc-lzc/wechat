@@ -20,7 +20,7 @@ const gazette = [
  ['clock','2026-12-17','机务室','关于停用设备统一校时的补充说明',[
  '本月整理的三只石英钟已拨回标准时间。北坳报站器 LT-04 缺电池，不能拨针，转写稿沿用机内时间。报站时间只取小时和分钟，秒数舍去。',
  '停用前最后一次对钟由方芹经手。她没有在设备上贴误差条，怕浆糊弄坏漆面，把当时的两个读数一道抄在了个人交班册里。',
- '个人交班册按抄表人的全名建索引。查找某趟班次时，请先把机内时间换回值班室挂钟时间。'],'portrait'],
+ '个人交班册按抄表人的全名建索引。1 月 4 日的第二声铃和北坳录音里的第一句报站同时响起。芦湾收袋只记头一声铃，沿用水尺试验单的间隔。'],'portrait'],
  ['lantern','2026-12-08','竹作社','冬至照水灯试点亮灯及借用登记',[
  '今年的照水灯仍用九格竹框。每户可领一只，散场后交回竹灯铺。请勿把灯架推进溪里，画样的师傅站在原岸，正对灯架。',
  '孩子们跟着方师傅编灯，剪纸的样张留在二楼。灯会结束后，馆员另存了水面那一张，以灯的全名作检索词。',
@@ -81,7 +81,7 @@ function persist(){
  updateNight();
 }
 function updateNight(){
- $('nightState').textContent=night.stage===4?'信件已投递':'复核 '+night.stage+' / 4';
+ $('nightState').textContent=nightLetter.read()?'信件已投递':night.stage===4?'待并档':'复核 '+night.stage+' / 4';
  $('shelfCount').textContent=night.found.length+' 份留存';
 }
 function installGazette(){
@@ -99,12 +99,12 @@ function installGazette(){
   if(e.key===nightKey&&e.newValue){
    const v=JSON.parse(e.newValue);
    if(v&&Array.isArray(v.found)&&Array.isArray(v.read)){
-    night=v;markRead();
+    night=v;syncSheets();progress();markRead();
     if(['shelf','night'].includes(page))show(page,true);
     updateNight();
    }
   }
-  if(e.key===saveKey){step=Number(e.newValue)||0;progress()}
+  if(e.key===saveKey&&!night.filed){step=Number(e.newValue)||0;progress()}
   if(e.key==='lanting.night.reply.v1'&&$('insideMail'))nightLetter.mount($('insideMail'));
  });
  const clue=location.hash.slice(6);
@@ -149,6 +149,13 @@ function reader(id){
  (['closure','bag'].includes(id)?link('missing','联络站　采访人员行踪征集'):'')+
  (['notice','closure','schedule','guide','bag','light','fence','post','ribbon'].includes(id)?link('archive','进入旧站资料室'):'')+
  '<div class="pair">'+link('find','站内搜索')+link('night','夜邮复核')+'</div>';
+ if(id==='light'){
+  popup.querySelector('.line').insertAdjacentHTML('beforebegin','<div id="stub"></div><div class="tools"><button class="choice" id="flip">左右翻面</button><button class="choice" id="lamp">对光查看</button></div>');
+  drawStub();
+  $('flip').onclick=()=>{flipped=!flipped;drawStub()};
+  $('lamp').onclick=()=>{lit=!lit;drawStub()};
+ }
+ mountSheet(id,popup);
 }
 function stationSearch(back){
  popup.innerHTML='<form class="form" id="search"><input aria-label="站内关键词" maxlength="40" placeholder="查标题、正文、人物或物件" type="search"><button class="primary">查找</button></form><div class="mini">输入完整名称可查到未编入公告的馆藏。打开后自动存入资料夹。</div><div id="matches" aria-live="polite"></div>';
@@ -170,11 +177,11 @@ function table(rows){
  return '<table class="ledger">'+rows.map((r,i)=>'<tr>'+r.split('|').map(td=>i?'<td>'+td+'</td>':'<th>'+td+'</th>').join('')+'</tr>').join('')+'</table>';
 }
 function exhibit(id){
- if(id==='reply'&&(night.stage<3||!night.found.includes('room'))){
-  popup.innerHTML='<h3>信件还在分拣中</h3><p>请先通过灯架检验，并在资料夹收好桥下抄表室的旧水簿。</p>'+link('night','继续复核');return;
+ if(id==='reply'&&!nightLetter.read()&&!complete()){
+  popup.innerHTML='<h3>信件还在分拣中</h3><p>客运与乡邮的留存资料尚未收齐。</p>'+link('night','继续复核');return;
  }
  if(!night.found.includes(id))night.found.push(id);
- if(id==='reply'){night.stage=4;nightLetter.deliver()}
+
  persist();
  const items={
   pouch:'<div class="parcel"><div class="wax">退</div>兰溪邮路<br><b>青缄　肆</b><hr>退件人　陈　实<br>收件人　陈　诺</div><button class="primary wide" id="turn">翻看袋背</button><div id="reverse" hidden><p>背面钉着铜戳抽屉的标签，旁边有一行小字，“按退件方向报四枚戳号”。</p>'+table(['抽屉|旧戳面|背号','甲|白柱|2','乙|跳石|4','丙|风口|8','丁|纸窗|6'])+'</div>',
@@ -182,12 +189,13 @@ function exhibit(id){
   river:'<p>传铃试验单　／　停运前一日</p>'+table(['次序|挂钟读数|地点','头一声|23:54|水尺','第二声|次日 00:07|旧站'])+'<p>值班室记录，两声间隔固定不变。芦湾先收袋，旧站随后报站。所有钟都核过，唯独拆下的报站器不在此列。</p>',
   lamps:'<p>图纸说明　站在灯架正前方往下看，画面从远岸画到脚边。只描水里的光斑，亮的地方涂金。</p><div class="pool" role="img" aria-label="水里倒影，第一行左灯亮，第二行中右亮，第三行左右亮"><small>远岸　﹏﹏﹏</small><div class="reflection">'+[1,0,0,0,1,1,1,0,1].map(i=>'<i class="'+(i?'gold':'')+'"></i>').join('')+'</div>﹏﹏﹏　脚边</div><p>旧竹灯的九格接线方法，见第二页春季检修公告。</p>',
   room:'<p>最底下一层抽屉里有四张湿透的水位卡。门后钉了一张铅字表，表上没写列名。</p>'+table(['记录|水纹|尺数','03:05|方窗|一','02:44|菱花|二','02:52|圆月|三','02:33|三角帆|四'])+
-   '<div class="typecase">'+Array.from('沉舟我回江等岸下等旧灯前过桥雨听',x=>'<i>'+x+'</i>').join('')+'</div><p>邮差在格子下面留了一行字，“勘误后的四个字，连在一起送回站内搜索框。”</p>'+link('waterbook','查看水簿勘误'),
+   '<div class="typecase">'+Array.from('沉舟我回江等岸下等旧灯前过桥雨听',x=>'<i>'+x+'</i>').join('')+'</div><p>邮差在格子下面留了一行字，“四个字抄在水簿末页，连同退件一起交给陈诺。”</p>',
   film:'<div class="negative"><div class="print" id="print"><svg viewBox="0 0 300 200" aria-hidden="true"><defs><g id="grip"><path d="M0 0v51" stroke-width="6"/><path d="M0 50l-18 30h36Z" fill="none" stroke-width="5" stroke-linejoin="round"/></g></defs><g stroke="#33312c"><path d="M0 14h300" stroke-width="9"/><use href="#grip" x="52" y="14"/><use href="#grip" x="161" y="14"/><use href="#grip" x="268" y="14"/></g><text x="-278" y="177" transform="scale(-1 1)" fill="#efbc82" font-size="16">已 上 车</text></svg></div><div id="filmTime">35　／　16:17</div></div><div class="pair"><button class="choice" id="compare">换一帧</button><button class="choice" id="turnFilm">翻看背面</button></div><p>冲印师补记，两次曝光只隔了三分钟。同一处亭角，同一截红布。许先生的姐姐想知道，第二张里吊着的东西，是谁放上去的？</p>',
   paper:'<div class="fold" aria-hidden="true"><svg viewBox="0 0 260 110"><path fill="#fff9dc" d="M13 53 126 9 240 53 200 98H55Z"/><path fill="#b3c6ba" d="M126 9 153 72 78 72Z"/><path fill="#faf1cf" d="M13 53 200 98H55Z"/><path fill="#e3dab9" d="M240 53 55 98H200Z"/></svg></div><p>车票正面，陈诺。背面，陈实。原来第二个名字没有被擦掉，折进去的那一面还有两个小圆点。</p><p>陈实小时候写的字挤成一团，“谁先过桥，谁就在船底敲两下。别喊名字，桥洞学得太像了。”</p>',
   reply:'<p class="delivery">已投递至陈诺的游戏邮箱。信末附有北坳客运档案。</p><div id="insideMail"></div>'
  };
  popup.innerHTML='<div class="accession">兰溪乡土室　/　补录件</div><h3>'+folios[id][1]+'</h3>'+items[id]+link('shelf','查看资料夹')+link('night','夜邮复核');
+ mountSheet(id,id==='pouch'?$('reverse'):popup);
  if(id==='film'){
   $('compare').onclick=()=>{
    const second=$('print').classList.toggle('second');
@@ -207,12 +215,9 @@ function exhibit(id){
 function shelf(){
  popup.innerHTML='<h3>我的资料夹</h3><p class="mini">只在当前浏览器保存。已读公告 '+night.read.length+' / 20，补录馆藏 '+night.found.length+' / 8。</p>'+
   night.found.map(k=>link(k,folios[k][0]+'　·　'+folios[k][1])).join('')+
-  (night.found.length?'':'<p>从采访人员行踪启事中找到蓝布上的绣字，试着搜索它。</p>')+
+  (night.found.length?'':'<p>补录馆藏按原名收存。</p>')+
   link('find','查找其他馆藏')+link('night','继续复核')+
   '<details class="hint"><summary>最近读过的公告</summary>'+night.read.slice().reverse().map(id=>link(id,docs[id][0])).join('')+'</details>';
-}
-function advanceNight(){
- night.stage++;persist();stack=[];show('night',true);
 }
 function drawLights(){
  const board=$('lights');
@@ -226,46 +231,80 @@ function drawLights(){
   $('error').textContent='';persist();drawLights();board.children[n].focus({preventScroll:true});
  };
  $('clearLights').onclick=()=>{night.board=0;persist();drawLights();$('error').textContent=''};
- $('testLights').onclick=()=>{
-  if(!night.found.includes('lamps')){$('error').textContent='还缺灯会留底，请按灯的全名检索描图。';return}
-  if(night.board!==1+4+16+32+64){$('error').textContent='水里的光斑没有重合。检查上下方向和相邻灯格。';return}
-  advanceNight();
- };
+}
+// Documents own the editable sheets. The two desks show only filed records.
+const sheets={
+ notice:['北坳末班车发车簿','客运联络点','实际发车','1620'],
+ schedule:['旧线接驳站序表','班次档案','站名','新桥|竹灯铺|兰亭|北坳'],
+ bag:['打孔副联移交单','东岸拾物登记','报站时分','0312'],
+ pouch:['退件盖戳存根','蓝布邮袋','铜戳背号','8264'],
+ clock:['芦湾收袋登记','机务室','第一声铃','0252'],
+ wire:['岸侧灯位图','竹作社','灯位',117],
+ room:['水簿抄送联','桥下抄表室','电文','桥下等我']
+};
+const oldIds=['notice','schedule','bag'],mailIds=['pouch','clock','wire','room'];
+const drafts={};
+function syncSheets(){
+ // Old saves recorded consecutive steps. New ones retain the individual document IDs.
+ if(!Array.isArray(night.filed))night.filed=oldIds.slice(0,step).concat(mailIds.slice(0,night.stage));
+ step=oldIds.filter(id=>night.filed.includes(id)).length;
+ night.stage=mailIds.filter(id=>night.filed.includes(id)).length;
+ if(step===3&&night.stage===4){
+  if(!night.found.includes('reply'))night.found.push('reply');
+  nightLetter.deliver();
+ }
+}
+function complete(){return step===3&&night.stage===4}
+function desk(ids){
+ return table(['留存资料|经办处|状态',...ids.map(id=>sheets[id][0]+'|'+sheets[id][1]+'|'+(night.filed.includes(id)?'已收':'待补'))])+
+  '<p class="mini">各处原件随记录留存，补录后自动归档。</p>'+
+  (complete()?link('reply','陈诺收　·　拆开夜邮信件'):'');
 }
 function nightDesk(){
- const s=night.stage;
- const pages=[
-  ['退件戳记','防水袋里发现一件未投递的夜邮。按退回方向填写四枚铜戳背号。库存清单上的顺序并非行车顺序。','从联络站启事找到绣字，进站内搜索，翻到袋背。再读第二页的地名更正与捐赠记事。','还原旧邮车的去程，倒过来，逐一换成旧地名。起点是风口，终点是跳石。'],
-  ['找出第一声铃','1 月 4 日，旧站报站时第二声铃刚响。用报站录音的首行时间，推算芦湾收袋时值班室挂钟的时分。','先在旧站资料室完成三项查验。机务室的校时说明和水务组的公告各指向一份补录件。','按人名查交班册，按设施全称查试验单。机内读数偏快，先减去快的分钟数，再往前推两声铃之间的时间。'],
-  ['水面的另一边','请复原岸上的九格竹灯，让水中倒影与冬至留底一致。每按一格，连同上下左右的灯一起切换。','搜索灯的全名，读第二页的检修办法。原岸看倒影，上下交换，左右照旧。','从全灭开始试第一行的按法。之后每一行只按上一行仍不对的灯的正下方。如果最后一行不符，换第一行。'],
-  ['抄回一封信','灯座里的瓷片慢慢显字了。上面写着“听雨间”。旁边有四种水纹。','进站内搜索，输入瓷片上的地名。找到旧水簿和当年的勘误。','按时间先后排列四张卡片，每一笔用尺数选行、花纹选列。把四个字连起来放进站内搜索框，再打开回执。'],
-  ['夜邮信件已送达','陈诺的游戏邮箱收到了一封迟到的信。拆信后，打开信末的客运档案，查清陈实的下落。']
- ];
- const [title,intro,h1,h2]=pages[s];
- let controls='';
- if(s<2)controls=form(s?'收袋时分，四位数字':'四枚戳号，按顺序填写');
- if(s===2)controls='<div class="rig"><small>兰溪竹作　·　岸侧</small><div id="lights"></div></div><div class="tools"><button id="clearLights" class="choice">全部熄灭</button><button class="primary" id="testLights">核对倒影</button></div><div id="error" class="err" role="status"></div>';
- if(s===3)controls='<button class="primary wide" data-open="find">进入站内搜索</button>';
- if(s===4)controls=link('reply','拆开信件');
- const evidence=[['pouch'],['keeper','river'],['lamps'],['room'],[]][s];
- popup.innerHTML='<div class="steps">'+['戳记','校时','灯阵','水簿'].map((t,i)=>'<span class="'+(i<=s?'on':'')+'">'+(i<s?'✓ ':'')+t+'</span>').join('')+'</div><h3>'+title+'</h3><p>'+intro+'</p>'+controls+
-  evidence.filter(k=>night.found.includes(k)).map(k=>link(k,'复阅　'+folios[k][1])).join('')+
-  (s===1?link('archive','旧站资料室　·　'+(step===3?'查看录音':'查验班次')):'')+
-  (s===0?link('missing','联络站　·　征集启事'):'')+
-  '<div class="pair">'+link('find','站内搜索')+link('shelf','资料夹')+'</div>'+
-  (s<4?tips(h1,h2):'')+
-  '<a class="line" href="#notices-2" id="oldIssue">查看第 2 页旧公告<span>›</span></a>';
- $('oldIssue').onclick=()=>modal.close();
- if(s===2)drawLights();
- if(s>=2)return;
- $('verify').onsubmit=e=>{
+ popup.innerHTML='<h3>兰溪夜邮 · 退件清册</h3>'+desk(mailIds)+
+  (night.filed.includes('wire')?'<p>灯座瓷片拓字　「听雨间」</p>':'')+
+  (complete()?'':link('shelf','我的资料夹'));
+}
+function receipt(id){
+ const [title,,label,answer]=sheets[id];
+ const value=id==='wire'?'灯位相符　·　瓷片拓字「听雨间」':id==='schedule'?answer.split('|').join(' → '):['notice','bag','clock'].includes(id)?answer.slice(0,2)+':'+answer.slice(2):answer;
+ return table([title+'|已归档',label+'|'+value])+
+  (complete()?link('reply','来信已投递　·　拆信'):link(oldIds.includes(id)?'archive':'night',oldIds.includes(id)&&step===3?'查阅旧站录音':'查看归档清册'));
+}
+function mountSheet(id,host){
+ if(!sheets[id])return;
+ const box=document.createElement('div');
+ box.className='filing';
+ const footer=host.querySelector(':scope > .line, :scope > .pair');
+ host.insertBefore(box,footer);
+ if(night.filed.includes(id)){box.innerHTML=receipt(id);return}
+ const [title,,label,answer]=sheets[id];
+ const route=id==='schedule',lamps=id==='wire',message=id==='room',stamps=id==='pouch';
+ const places=['溪畔小院','兰亭','新桥','北坳','村口','竹灯铺'];
+ const row=(i)=>{
+  const name=route?['始发','经停一','经停二','终点'][i]:label;
+  const field=route?'<select aria-label="'+name+'"><option value="">请选择</option>'+places.map(s=>'<option>'+s+'</option>').join('')+'</select>':
+   '<input aria-label="'+name+'" autocomplete="off" maxlength="8" '+(message?'':'inputmode="numeric"')+' placeholder="'+(message?'四字原文':stamps?'四位背号':'时分 · 24 小时制')+'">';
+  return '<tr><td>'+name+'</td><td>'+field+'</td></tr>';
+ };
+ box.innerHTML='<form id="filing"><table class="ledger"><caption>'+title+'</caption>'+
+  (lamps?'<tr><th>兰溪竹作　／　面向河岸</th></tr><tr><td><div id="lights"></div></td></tr>':
+   '<tr><th>'+(route?'站序':'登记项')+'</th><th>'+(route?'现用站名':id==='clock'?'值班室挂钟':'补录栏')+'</th></tr>'+Array.from({length:route?4:1},(_,i)=>row(i)).join(''))+
+  '</table><div class="tools">'+(lamps?'<button type="button" class="choice" id="clearLights">全部熄灭</button>':'')+
+  '<button class="primary" type="submit">存档</button></div><div id="error" class="err" role="status"></div></form>';
+ if(lamps)drawLights();
+ const fields=[...box.querySelectorAll('input,select')];
+ fields.forEach((f,i)=>f.value=drafts[id]?.[i]||'');
+ const values=()=>fields.map(f=>f.value);
+ box.oninput=()=>{drafts[id]=values();$('error').textContent=''};
+ $('filing').onsubmit=e=>{
   e.preventDefault();
-  const error=$('error'),v=norm($('verify').querySelector('input').value);
-  if(evidence.some(k=>!night.found.includes(k))){error.textContent=s?'还缺交班册或水尺试验单，请在站内搜索补齐。':'请先搜索布签上的绣字，取出退件袋。';return}
-  if(s===1&&step!==3){error.textContent='旧站报站录音尚未恢复，请先查验旧站资料。';return}
-  if(v!==['8264','0252'][s]){
-   error.textContent=s===0?(v==='4628'?'这是去程。请查退件。':'戳号与退件单不符。请检查四个旧地名。'):(v==='0305'?'钟已对准，但这时响的是第二声铃。':'请用四位数字记录第一声铃，以挂钟为准。');return
-  }
-  advanceNight();
+  const value=lamps?night.board:route?values().join('|'):values()[0].normalize('NFKC').replace(/[:\s]/g,'');
+  if(value!==answer){$('error').textContent='与存根不符，未归档。';return}
+  night.filed.push(id);
+  syncSheets();progress();persist();
+  try{localStorage.setItem(saveKey,String(step))}catch{}
+  box.innerHTML=receipt(id);
+  box.scrollIntoView({block:'nearest'});
  };
 }
