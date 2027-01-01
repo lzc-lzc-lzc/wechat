@@ -597,8 +597,9 @@ img.wxPhoto{background:none;object-fit:cover}
 .talkError{font-size:.77em;color:#c96757;text-align:right;margin-right:3em}
 .talkError button{padding:.65em;text-decoration:underline}
 </style>
-<link rel="stylesheet" href="night-mail.css">
-<script src="night-mail.js"></script>
+<link rel="stylesheet" href="night-mail.css?v=terminus">
+<script src="night-mail.js?v=terminus"></script>
+<script src="finale.js?v=terminus"></script>
 <script src="night-index.js"></script>
 </head>
 <body>
@@ -978,6 +979,16 @@ function nightInbox(){
  if(arrived)nightLetter.mount(el('nightInbox'));
 }
 window.addEventListener('storage',e=>{if(e.key==='lanting.night.reply.v1'&&activeApp==='mail')nightInbox()});
+function updateStoryBadge(){
+ const icon=document.querySelector('#apps .icon.mail');
+ const unread=nightLetter.read()&&!localStorageSeen();
+ function localStorageSeen(){try{return localStorage.getItem('lanting.letter.seen')==='1'}catch{return false}}
+ if(unread&&!icon.querySelector('.badge'))icon.insertAdjacentHTML('beforeend','<span class="badge">1</span>');
+ if(!unread)icon.querySelector('.badge')?.remove();
+}
+updateStoryBadge();
+window.addEventListener('storage',updateStoryBadge);
+window.addEventListener('focus',updateStoryBadge);
 function openApp(id,button){
  if(!titles[id]){inform(apps[id]+'暂未开放');return}
  if(!unlocked||activeApp)return;
@@ -994,7 +1005,7 @@ function openApp(id,button){
  panel.hidden=false;
  phone.classList.add('inside');
  scroller.scrollTop=0;
- if(id==='mail')nightInbox();
+ if(id==='mail'){nightInbox();if(nightLetter.read()){try{localStorage.setItem('lanting.letter.seen','1')}catch{}updateStoryBadge()}}
  if(id==='chat')wx.start();
  else if(id==='forum')huayu.start();
  else el('returnHome').focus({preventScroll:true});
@@ -1005,7 +1016,7 @@ function closeApp(){
  if(!activeApp)return;
  if(result.open)result.close();
  if(!outgoing.hidden)endCall();
- if(activeApp==='browser'){returnToResults();clearQuery()}
+ if(activeApp==='browser'){returnToResults();clearQuery();updateStoryBadge()}
  panel.hidden=true;
  delete panel.dataset.app;
  phone.classList.remove('inside','wxOpen');
@@ -1083,7 +1094,7 @@ searchResults.onclick=e=>{
   frame.id='localSite';
   frame.title=title;
   const key=nightIndex.match(queryInput.value);
-  frame.src={village:'village.html?v=landslide',report:'report.html',safety:'safety.html?v=night1'+(key?'#find-'+key:'')}[destination];
+  frame.src={village:'village.html?v=terminus',report:'report.html?v=terminus',safety:'safety.html?v=terminus'+(key?'#find-'+key:'')}[destination];
   frame.onload=()=>{
    try{
     const page=frame.contentWindow.location.pathname.split('/').pop().split('.')[0];
@@ -1326,7 +1337,7 @@ el('unlock').onclick=()=>showHome(true);
 el('bar').onclick=()=>showHome(false);
 el('camera').onclick=()=>inform('相机暂时不可用');
 document.addEventListener('keydown',e=>{
- if(quick.open||result.open||el('huLogin').open||e.repeat)return;
+ if(document.getElementById('ltChapter')||quick.open||result.open||el('huLogin').open||e.repeat)return;
  if(activeApp){
   if(e.key==='Escape'){
    if(!outgoing.hidden){
@@ -1675,8 +1686,8 @@ const wx=(()=>{
    ['12月28日 19:12','我发现了一个叫做兰亭村的地方，听说那边有很多游客失踪了','>真的假的？','真的，我想调查调查','>那你注意安全啊','知道了哥'],
    ['1月2日 12:24','村口那家饭菜挺好吃的，老板还送了碗面','[面]','>那挺好的'],
    ['1月3日 09:35','哥，我想去禁区看看','>别呀，应该很危险吧，别去','我感觉有些秘密，反正我已经决定好了','>好吧，注意安全'],
-   ['1月4日 03:47','我看见了','>看见啥了？','我看见……','>喂','>还在吗？'],
-   ['1月4日 03:56','>你人呢？'],
+   ['1月4日 03:12','我看见了','>看见啥了？','我看见……','>喂','>还在吗？'],
+   ['1月4日 03:16','>你人呢？'],
    ['1月4日 07:20','>电话怎么打不通？'],
    ['1月5日 18:26','>怎么手机号码注销了？'],
    ['1月5日 18:29','>你在哪儿啊？']

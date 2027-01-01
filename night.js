@@ -185,7 +185,7 @@ function exhibit(id){
    '<div class="typecase">'+Array.from('沉舟我回江等岸下等旧灯前过桥雨听',x=>'<i>'+x+'</i>').join('')+'</div><p>邮差在格子下面留了一行字，“勘误后的四个字，连在一起送回站内搜索框。”</p>'+link('waterbook','查看水簿勘误'),
   film:'<div class="negative"><div class="print" id="print"><svg viewBox="0 0 300 200" aria-hidden="true"><defs><g id="grip"><path d="M0 0v51" stroke-width="6"/><path d="M0 50l-18 30h36Z" fill="none" stroke-width="5" stroke-linejoin="round"/></g></defs><g stroke="#33312c"><path d="M0 14h300" stroke-width="9"/><use href="#grip" x="52" y="14"/><use href="#grip" x="161" y="14"/><use href="#grip" x="268" y="14"/></g><text x="-278" y="177" transform="scale(-1 1)" fill="#efbc82" font-size="16">已 上 车</text></svg></div><div id="filmTime">35　／　16:17</div></div><div class="pair"><button class="choice" id="compare">换一帧</button><button class="choice" id="turnFilm">翻看背面</button></div><p>冲印师补记，两次曝光只隔了三分钟。同一处亭角，同一截红布。许先生的姐姐想知道，第二张里吊着的东西，是谁放上去的？</p>',
   paper:'<div class="fold" aria-hidden="true"><svg viewBox="0 0 260 110"><path fill="#fff9dc" d="M13 53 126 9 240 53 200 98H55Z"/><path fill="#b3c6ba" d="M126 9 153 72 78 72Z"/><path fill="#faf1cf" d="M13 53 200 98H55Z"/><path fill="#e3dab9" d="M240 53 55 98H200Z"/></svg></div><p>车票正面，陈诺。背面，陈实。原来第二个名字没有被擦掉，折进去的那一面还有两个小圆点。</p><p>陈实小时候写的字挤成一团，“谁先过桥，谁就在船底敲两下。别喊名字，桥洞学得太像了。”</p>',
-  reply:'<p class="delivery">已投递至陈诺的游戏邮箱。下方可直接拆信。</p><div id="insideMail"></div>'
+  reply:'<p class="delivery">已投递至陈诺的游戏邮箱。信末附有北坳客运档案。</p><div id="insideMail"></div>'
  };
  popup.innerHTML='<div class="accession">兰溪乡土室　/　补录件</div><h3>'+folios[id][1]+'</h3>'+items[id]+link('shelf','查看资料夹')+link('night','夜邮复核');
  if(id==='film'){
@@ -239,7 +239,7 @@ function nightDesk(){
   ['找出第一声铃','1 月 4 日，旧站报站时第二声铃刚响。用报站录音的首行时间，推算芦湾收袋时值班室挂钟的时分。','先在旧站资料室完成三项查验。机务室的校时说明和水务组的公告各指向一份补录件。','按人名查交班册，按设施全称查试验单。机内读数偏快，先减去快的分钟数，再往前推两声铃之间的时间。'],
   ['水面的另一边','请复原岸上的九格竹灯，让水中倒影与冬至留底一致。每按一格，连同上下左右的灯一起切换。','搜索灯的全名，读第二页的检修办法。原岸看倒影，上下交换，左右照旧。','从全灭开始试第一行的按法。之后每一行只按上一行仍不对的灯的正下方。如果最后一行不符，换第一行。'],
   ['抄回一封信','灯座里的瓷片慢慢显字了。上面写着“听雨间”。旁边有四种水纹。','进站内搜索，输入瓷片上的地名。找到旧水簿和当年的勘误。','按时间先后排列四张卡片，每一笔用尺数选行、花纹选列。把四个字连起来放进站内搜索框，再打开回执。'],
-  ['夜邮信件已送达','蓝布袋轻了。陈诺的游戏邮箱收到了一封迟到的信。']
+  ['夜邮信件已送达','陈诺的游戏邮箱收到了一封迟到的信。拆信后，打开信末的客运档案，查清陈实的下落。']
  ];
  const [title,intro,h1,h2]=pages[s];
  let controls='';
