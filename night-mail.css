@@ -1,0 +1,8 @@
+.nightLetter{text-align:left;line-height:1.85;padding:18px 0 35px;font-size:16px;color:#243c47;overflow-wrap:anywhere}
+.nightLetter h3{font-size:1.18em;text-align:left;margin:.45em 0}
+.nightLetter small{color:#5a7279;font-size:.82em}
+.nightLetter p{margin:.68em 0}
+.nightLetter hr{border:0;border-bottom:1px solid #d8e0e0}
+.lastChoice{background:#f2f6f6;padding:14px;margin-top:18px}
+.lastChoice button{display:block;width:100%;background:white;color:#114e56;border:1px solid #b9d2d2;border-radius:4px;text-align:center;padding:11px 6px;font-size:15px;margin:9px 0;line-height:1.6}
+.lastChoice button:active{background:#d3e9e4}

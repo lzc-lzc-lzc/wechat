@@ -597,6 +597,9 @@ img.wxPhoto{background:none;object-fit:cover}
 .talkError{font-size:.77em;color:#c96757;text-align:right;margin-right:3em}
 .talkError button{padding:.65em;text-decoration:underline}
 </style>
+<link rel="stylesheet" href="night-mail.css">
+<script src="night-mail.js"></script>
+<script src="night-index.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -727,7 +730,7 @@ img.wxPhoto{background:none;object-fit:cover}
     <button data-destination="safety">
      <span class="qdSource"><i>安</i>临雾县兰亭村安全服务站</span>
      <strong>兰亭村安全网 <em>安全公告</em></strong>
-     <span class="qdIntro">后山发生山体滑坡，兰亭以北路段封闭。查看封山通告、巡查记录及旧站资料。</span>
+     <span class="qdIntro">后山发生山体滑坡，兰亭以北路段封闭。查阅通知公告、旧站资料与兰溪夜邮退件记录。</span>
     </button>
     <button data-destination="shield">
      <span class="qdSource"><i class="icon shield"></i>临雾县反诈中心</span>
@@ -765,7 +768,7 @@ img.wxPhoto{background:none;object-fit:cover}
      <g fill="#c7dfff"><circle cx="151" cy="61" r="2.6"/><circle cx="20" cy="77" r="2.2"/><path d="M77 4q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6"/></g>
     </svg>
     <p>暂无邮件</p>
-   </div>
+   </div><div id="nightInbox"></div>
   </section>
   <section id="forumPage" hidden aria-label="花语论坛"></section>
   <div id="chatPage" hidden></div>
@@ -968,6 +971,13 @@ for(const id of ['call','chat','shield','notes'])el('dock').append(makeApp(id,tr
 const panel=el('panel'),scroller=el('scroller'),result=el('callResult');
 const titles={chat:'微信',settings:'设置',call:'通讯录与通话',photos:'最近项目',shield:'反诈中心',browser:'新标签页',mail:'邮箱',forum:'花语论坛'};
 let activeApp=null,launcher=null;
+function nightInbox(){
+ const arrived=nightLetter.read();
+ document.querySelector('.mailTitle span').textContent=arrived?'1 封':'0 封';
+ document.querySelector('.mailEmpty').hidden=!!arrived;
+ if(arrived)nightLetter.mount(el('nightInbox'));
+}
+window.addEventListener('storage',e=>{if(e.key==='lanting.night.reply.v1'&&activeApp==='mail')nightInbox()});
 function openApp(id,button){
  if(!titles[id]){inform(apps[id]+'暂未开放');return}
  if(!unlocked||activeApp)return;
@@ -984,6 +994,7 @@ function openApp(id,button){
  panel.hidden=false;
  phone.classList.add('inside');
  scroller.scrollTop=0;
+ if(id==='mail')nightInbox();
  if(id==='chat')wx.start();
  else if(id==='forum')huayu.start();
  else el('returnHome').focus({preventScroll:true});
@@ -1022,11 +1033,15 @@ const searchPage=el('browserPage'),searchResults=el('qdResults');
 let resultButton=null,resultScroll=0;
 function reflectQuery(){
  const villageMatch=/[兰亭村]/.test(queryInput.value);
- const found=/[兰亭村安全网]/.test(queryInput.value);
+ const key=nightIndex.match(queryInput.value);
+ const found=!!key||/[兰亭村安全网]/.test(queryInput.value);
  for(const item of searchResults.children)item.hidden=item.dataset.destination==='safety'?!found:!villageMatch;
  const safetyResult=searchResults.querySelector('[data-destination=safety]');
  const villageResult=searchResults.querySelector('[data-destination=village]');
- if(/[安全网]/.test(queryInput.value))searchResults.prepend(safetyResult);
+ const intro=safetyResult.querySelector('.qdIntro');
+ if(!intro.dataset.normal)intro.dataset.normal=intro.textContent;
+ intro.textContent=key?'兰溪乡土室 · 匹配到补录馆藏，点击进入安全网查阅。':intro.dataset.normal;
+ if(key||/[安全网]/.test(queryInput.value))searchResults.prepend(safetyResult);
  else villageResult.after(safetyResult);
  clearButton.hidden=!queryInput.value;
  queryFeedback.textContent='';
@@ -1067,7 +1082,8 @@ searchResults.onclick=e=>{
   const frame=document.createElement('iframe');
   frame.id='localSite';
   frame.title=title;
-  frame.src={village:'village.html?v=landslide',report:'report.html',safety:'safety.html'}[destination];
+  const key=nightIndex.match(queryInput.value);
+  frame.src={village:'village.html?v=landslide',report:'report.html',safety:'safety.html?v=night1'+(key?'#find-'+key:'')}[destination];
   frame.onload=()=>{
    try{
     const page=frame.contentWindow.location.pathname.split('/').pop().split('.')[0];

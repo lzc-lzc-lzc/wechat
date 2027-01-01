@@ -61,7 +61,9 @@ function progress(){
 progress();
 const link=(key,label)=>'<button class="line" data-open="'+key+'">'+label+'<span>›</span></button>';
 const row=key=>'<button class="entry" data-open="'+key+'"><span>'+docs[key][0]+'</span><time>'+docs[key][1]+'</time></button>';
-$('articles').innerHTML=['closure','notice','ribbon','schedule','post'].map(row).join('');
+installGazette();
+$('articles').innerHTML=editions.slice(0,5).map(row).join('');
+markRead();
 document.querySelectorAll('.dots button').forEach((b,i)=>b.onclick=()=>{
  document.querySelectorAll('.dots button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
  const [label,id,pos]=shots[i];
@@ -71,32 +73,21 @@ document.querySelectorAll('.dots button').forEach((b,i)=>b.onclick=()=>{
 });
 function show(key,back=false){
  if(!back&&modal.open&&page!==key){
-  if(key==='archive')stack=[];else stack.push([page,modal.scrollTop]);
+  if(stack.at(-1)?.[0]===key)stack.pop();else stack.push([page,modal.scrollTop]);
  }
  page=key;
  if(!modal.open)modal.showModal();
  $('close').focus({preventScroll:true});
  $('back').style.visibility=stack.length?'visible':'hidden';
- $('title').textContent=key==='find'?'站内搜索':key==='archive'?'旧站资料室':'安全服务站';
+ const labels={find:'站内搜索',archive:'旧站资料室',night:'夜邮复核',shelf:'我的资料夹'};
+ $('title').textContent=labels[key]||(folios[key]?'补录馆藏':issue(key)?'通知公告':'安全服务站');
  modal.scrollTop=0;
- if(key==='find'){
-  popup.innerHTML='<form class="form" id="search"><input aria-label="站内关键词" maxlength="40" placeholder="搜公告、地名、巡查记录" type="search"><button class="primary">查找</button></form><div id="matches" aria-live="polite"></div>';
-  const input=$('search').querySelector('input');
-  input.value=query;
-  function search(){
-   query=input.value;
-   const term=query.trim().replace(/\s/g,'');
-   const hits=Object.keys(docs).filter(id=>docs[id].slice(0,3).flat().join('').replace(/\s/g,'').includes(term));
-   $('matches').innerHTML=hits.length?hits.map(row).join(''):'<p>查无记录。可以试试“红布”或“旧站”。</p>';
-  }
-  input.oninput=search;$('search').onsubmit=e=>{e.preventDefault();input.blur();search()};search();input.focus();return;
- }
- if(key==='archive'){archive();return}
- const [title,date,paragraphs,next,photo]=docs[key];
- popup.innerHTML='<h3>'+title+'</h3><div class="meta">兰亭村安全服务站　·　'+date.replace('-','月')+'日</div>'+
- (photo===undefined?'':'<figure role="img" aria-label="'+shots[photo][0]+'" style="background-position:'+shots[photo][2]+'"></figure>')+
- paragraphs.map(p=>'<p>'+p+'</p>').join('')+
- (next!=='archive'?link(next,docs[next][0]):'')+link('archive','进入旧站资料室');
+ if(key==='find')stationSearch(back);
+ else if(key==='archive')archive();
+ else if(key==='night')nightDesk();
+ else if(key==='shelf')shelf();
+ else if(folios[key])exhibit(key);
+ else reader(key);
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-open]');
@@ -120,7 +111,7 @@ function form(label){
  return '<form id="verify" class="form"><input aria-label="'+label+'" placeholder="'+label+'" autocomplete="off" inputmode="numeric" enterkeyhint="done" maxlength="7"><button class="primary">查验</button></form><div id="error" class="err" role="status"></div>';
 }
 function advance(){
- step++;draft='';stack=[];route=[];flipped=lit=false;
+ step++;draft='';stack=stack.filter(([k])=>k!=='archive');route=[];flipped=lit=false;
  try{localStorage.setItem(saveKey,String(step))}catch{}
  progress();show('archive',true);
 }
@@ -130,7 +121,7 @@ function archive(){
   '<h3>那天，末班车几点离站？</h3><p>档案袋里只剩半页班次表。边上有一行红字，“北坳末班，北柱有布，按老规矩等了人。”</p><p class="mini">请填写旧站实际发车时刻，使用 24 小时制。</p>'+form('四位时分，例如 0830')+link('schedule','附件一　班次对照表')+link('ribbon','附件二　关于北柱的口述')+tips('找到北坳停用前的末班时间。新桥头是现在的车站。','见到红布，司机要在原定发车时间上加五分钟。'),
   '<h3>复原旧站接驳路线</h3><p>16:20 的存根背面写着，“从桥上发车，带上邮袋，去看柱上的信号，最后到山坳里掉头。”</p><p class="mini">按顺序点选下图中的四个地点。旧地名请查下方附件。</p><div class="route" id="route"></div><div class="selection"><span id="selection" aria-live="polite"></span><button class="choice" id="undo">撤回</button></div><button class="primary wide" id="submitRoute">核对路线</button><div class="err" id="error" role="status"></div>'+link('post','附件三　原邮政代办点旧址')+link('ribbon','重读北柱的口述')+tips('起点在溪上，终点是拆掉的旧候车亭。','代办点的木窗还在竹灯铺，红布系在兰亭北柱。'),
   '<h3>核对夜班票根</h3><p>北坳的票箱里多了一张 1 月 4 日的车票。副联被反贴在票根上，四个孔能对出报站的时间。</p><p class="mini">底票缺角在左上。翻转副联对齐缺角，再对光查看，从上往下读孔里的数字。</p><div id="stub"></div><div class="tools"><button class="choice" id="flip">左右翻面</button><button class="choice" id="lamp">对光查看</button></div>'+form('输入报站时分')+tips('只翻动上层的打孔副联，底票数字保持不动。','缺角在左上时，第一行看第二格。凌晨的小时数别漏掉开头的 0。'),
-  '<div class="stamp">存根查验通过</div><h3>北坳旧站 · 报站录音转写</h3><div class="meta">1 月 4 日　03:12　／　设备 LT-04</div><div class="transcript"><p><time>03:12:04　自动报站</time>北坳到了。请带好随身物品。</p><p><time>03:12:11　男声，近处</time>哥，我是陈实。你听见没有？刚才那三个人，司机每叫一个名字，就有一个人答“到”。</p><p><time>03:12:23　男声，近处</time>我一直盯着车门。一个人都没下来。可那三张座位，全空了。</p><p><time>03:12:31　扩音器</time>下一位，陈诺。</p><p><time>03:12:34　男声，近处</time>哥，别答应。哪怕是我的声音。</p></div><p class="mini">交班备注　录音末尾有两声敲击。拆站时带回来的那台报站器，电池仓里一直是空的。</p>'+link('bag','查看同日拾获物品')+'<button id="again" class="secondary wide">重新查验</button>'
+  '<div class="stamp">存根查验通过</div><h3>北坳旧站 · 报站录音转写</h3><div class="meta">1 月 4 日　03:12　／　设备 LT-04</div><div class="transcript"><p><time>03:12:04　自动报站</time>北坳到了。请带好随身物品。</p><p><time>03:12:11　男声，近处</time>哥，我是陈实。你听见没有？刚才那三个人，司机每叫一个名字，就有一个人答“到”。</p><p><time>03:12:23　男声，近处</time>我一直盯着车门。一个人都没下来。可那三张座位，全空了。</p><p><time>03:12:31　扩音器</time>下一位，陈诺。</p><p><time>03:12:34　男声，近处</time>哥，别答应。哪怕是我的声音。</p></div><p class="mini">交班备注　录音末尾有两声敲击。拆站时带回来的那台报站器，电池仓里一直是空的。</p>'+link('night','兰溪夜邮　·　复核退件')+link('bag','查看同日拾获物品')+'<button id="again" class="secondary wide">重新查验</button>'
  ][step];
  if(step===3){
   $('again').onclick=()=>{

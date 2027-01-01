@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>兰亭村安全网 · 临雾县兰亭村安全服务站</title>
-<link rel="stylesheet" href="safety.css">
+<link rel="stylesheet" href="safety.css?v=night1">
+<link rel="stylesheet" href="night-mail.css">
 </head>
 <body>
 <div class="paper">
@@ -33,16 +34,21 @@
 <svg viewBox="0 0 64 70" aria-hidden="true"><path d="M32 3 60 14V34Q58 54 32 67 6 54 4 34V14Z" fill="#13565c"/><path d="M32 8 55 17V34Q54 51 32 61 10 51 9 34V17Z" stroke="#c2dfd3" stroke-width="1.5" fill="none"/><path d="M12 38 27 18 35 29 40 23 53 39 40 31 35 38 27 27Z" fill="white"/><path d="M17 42Q24 38 32 42T48 42M22 48Q25 46 32 49T42 49" fill="none" stroke="#f1ce8f" stroke-width="3"/></svg>
 <div><h1>兰亭村安全网</h1><div>山 地 安 全 信 息 服 务 平 台</div></div></div>
 </header>
-<nav aria-label="网站导航"><a href="#top">首页</a><a href="#news">公告栏</a><a href="#watch">巡查记录</a><button data-open="archive">旧站查询</button><a href="village.html?v=landslide">村官网</a></nav>
+<nav aria-label="网站导航"><a href="#top">首页</a><a href="#notices">通知公告</a><a href="#watch">巡查记录</a><button data-open="archive">旧站查询</button><a href="village.html?v=landslide">村官网</a></nav>
 <div class="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3Q12 1 13 3L23 21H1Z" fill="currentColor"/><path d="M12 8v6m0 2v2" stroke="white" stroke-width="2"/></svg><button data-open="closure"><b>封山通告</b>　后山发生山体滑坡，兰亭以北禁止通行。</button><span>›</span></div>
-<main>
+<div class="lookup">
+ <form id="searchLaunch"><input maxlength="40" autocomplete="off" id="quickQuery" type="search" aria-label="搜索兰亭村安全网" placeholder="搜索公告、人物、物件"><button>站内搜索</button></form>
+ <button data-open="shelf" class="folder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6V4h7l3 3h10v13H2V6M2 10h20"/></svg>资料夹</button>
+</div>
+<section id="directory" hidden aria-label="通知公告"></section>
+<main id="front">
 <section class="feature" aria-label="现场图集">
 <button class="shot" data-open="ribbon"><span class="photo"></span><span id="caption">兰亭北侧柱上的红布条</span></button>
 <div class="dots" aria-label="切换图片"><button aria-label="第 1 张" aria-pressed="true"></button><button aria-label="第 2 张"></button><button aria-label="第 3 张"></button></div>
 </section>
 <section id="news">
 <div class="heading"><h2>站内公告</h2><button class="find" data-open="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>站内搜索</button></div>
-<div id="articles"></div>
+<div id="articles"></div><a class="allPosts" href="#notices">全部公告　20 篇　›</a>
 </section>
 <section id="watch">
 <div class="heading"><h2>巡查记录</h2><span>1 月 4 日 · 夜班</span></div>
@@ -59,9 +65,19 @@
 <button class="line" data-open="guide">纸质存根查验办法<span>›</span></button>
 </section>
 </main>
+<section class="dispatch">
+ <div class="heading"><h2>兰溪夜邮</h2><span id="nightState"></span></div>
+ <div class="postal">
+  <button data-open="night" class="bluebag"><span class="seal">郵</span><span><b>退件复核</b><small>兰溪东岸拾获　·　收件人 陈诺</small></span><i>›</i></button>
+  <div class="folders"><button data-open="missing">联络站征集启事　›</button><button data-open="shelf">我的资料夹　<span id="shelfCount"></span>　›</button></div>
+ </div>
+</section>
 <footer>兰亭村安全服务站　·　值班信息公示<br><span>《兰亭村》解谜游戏　本站地点、事件和资料均属虚构</span></footer>
 </div>
 <dialog aria-labelledby="title"><div class="bar"><button id="back" aria-label="返回上一页">‹ 返回</button><strong id="title"></strong><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
-<script src="safety.js"></script>
+<script src="night-mail.js"></script>
+<script src="night-index.js"></script>
+<script src="night.js"></script>
+<script src="safety.js?v=night1"></script>
 </body>
 </html>
