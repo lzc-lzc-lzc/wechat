@@ -564,6 +564,7 @@ img.wxPhoto{background:none;object-fit:cover}
 .qdSource{display:flex;align-items:center;gap:.56em;font-size:.79em;color:#646b78}
 .qdSource i{display:grid;place-items:center;background:#23604e;color:white;font-style:normal;border-radius:.36em;width:1.62em;height:1.62em;font-family:serif}
 .qdSource .icon.shield{width:1.62em;height:1.62em}
+#qdResults [data-destination=safety] i,#qdResults [data-destination=safety] em{background:#12636a}
 [data-destination=report] i{background:#af3122}
 .qdIntro{display:flow-root;font-size:.91em;line-height:1.62;color:#515969}
 .qdThumb{float:left;width:32%;margin:.12em .9em .2em 0;aspect-ratio:1.5;border-radius:.45em;background:url(lanting.webp) 0 0/201% 301.5%}
@@ -722,6 +723,11 @@ img.wxPhoto{background:none;object-fit:cover}
      <span class="qdSource"><i>兰</i>兰亭村乡村旅游服务站</span>
      <strong>兰亭村官网 <em>文旅</em></strong>
      <span class="qdIntro"><span class="qdThumb"></span>过新桥，沿溪边的石板路走进兰亭村。了解竹灯手艺、当地美食、溪畔住宿与村内游览地图。</span>
+    </button>
+    <button data-destination="safety">
+     <span class="qdSource"><i>安</i>临雾县兰亭村安全服务站</span>
+     <strong>兰亭村安全网 <em>安全公告</em></strong>
+     <span class="qdIntro">后山发生山体滑坡，兰亭以北路段封闭。查看封山通告、巡查记录及旧站资料。</span>
     </button>
     <button data-destination="shield">
      <span class="qdSource"><i class="icon shield"></i>临雾县反诈中心</span>
@@ -1010,12 +1016,18 @@ el('appBar').addEventListener('pointerup',e=>{
  if(barStart-e.clientY>18)closeApp();
 });
 
-// The in-game browser has three local destinations.
+// The in-game browser has four local destinations.
 const queryInput=el('qdQuery'),clearButton=el('qdClear'),queryFeedback=el('qdFeedback');
 const searchPage=el('browserPage'),searchResults=el('qdResults');
 let resultButton=null,resultScroll=0;
 function reflectQuery(){
- const found=/[兰亭村]/.test(queryInput.value);
+ const villageMatch=/[兰亭村]/.test(queryInput.value);
+ const found=/[兰亭村安全网]/.test(queryInput.value);
+ for(const item of searchResults.children)item.hidden=item.dataset.destination==='safety'?!found:!villageMatch;
+ const safetyResult=searchResults.querySelector('[data-destination=safety]');
+ const villageResult=searchResults.querySelector('[data-destination=village]');
+ if(/[安全网]/.test(queryInput.value))searchResults.prepend(safetyResult);
+ else villageResult.after(safetyResult);
  clearButton.hidden=!queryInput.value;
  queryFeedback.textContent='';
  searchResults.hidden=!found;
@@ -1039,7 +1051,8 @@ searchResults.onclick=e=>{
  const button=e.target.closest('button[data-destination]');
  if(!button||searchResults.hidden)return;
  const destination=button.dataset.destination;
- const title={village:'兰亭村官网',shield:'反诈中心',report:'临雾晚报'}[destination];
+ const siteTitles={village:'兰亭村官网',shield:'反诈中心',report:'临雾晚报',safety:'兰亭村安全网'};
+ const title=siteTitles[destination];
  resultButton=button;
  resultScroll=scroller.scrollTop;
  queryInput.blur();
@@ -1054,9 +1067,15 @@ searchResults.onclick=e=>{
   const frame=document.createElement('iframe');
   frame.id='localSite';
   frame.title=title;
-  frame.src=destination==='village'?'village.html':'report.html';
+  frame.src={village:'village.html?v=landslide',report:'report.html',safety:'safety.html'}[destination];
   frame.onload=()=>{
-   try{frame.contentDocument.addEventListener('keydown',e=>{if(e.key==='Escape')returnToResults()})}catch{}
+   try{
+    const page=frame.contentWindow.location.pathname.split('/').pop().split('.')[0];
+    frame.title=el('appTitle').textContent=siteTitles[page]||title;
+    frame.contentDocument.addEventListener('keydown',e=>{
+     if(e.key==='Escape'&&!e.defaultPrevented&&!frame.contentDocument.querySelector('dialog[open]'))returnToResults();
+    });
+   }catch{}
   };
   scroller.append(frame);
  }

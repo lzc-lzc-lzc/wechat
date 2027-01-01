@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>兰亭村安全网 · 临雾县兰亭村安全服务站</title>
+<link rel="stylesheet" href="safety.css">
+</head>
+<body>
+<div class="paper">
+<div class="utility"><span>临雾县 · 兰亭村安全服务站</span><span>1月5日　星期二</span></div>
+<header id="top">
+<svg class="hills" viewBox="0 0 640 160" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+ <defs>
+  <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#75a5a2"/><stop offset="1" stop-color="#eaf3e9"/></linearGradient>
+  <g id="pine"><path d="M0 0v-9l-6 1 4-5-3 .5 4-6-2 .8L0-25l3 7.3-2-.8 4 6-3-.5 4 5-5-1v9Z"/></g>
+  <g id="copse"><use href="#pine"/><use href="#pine" transform="translate(8 2) scale(.8)"/><use href="#pine" transform="translate(17 -3) scale(1.4)"/><use href="#pine" transform="translate(25 1) scale(.9)"/></g>
+ </defs>
+ <circle cx="505" cy="52" r="26" fill="#e7a36f"/>
+ <path fill="#b8d4cf" d="M0 122L98 78 140 87 211 47 237 56 261 47 288 55 323 35 350 42 371 34 394 49 409 46 475 80 538 60 562 39 584 36 610 14 640 20V160H0Z"/>
+ <path fill="url(#mist)" d="M0 135L151 102 207 78 255 94 288 75 320 79 343 64 379 79 421 87 471 70 498 76 549 53 580 63 640 30V160H0Z"/>
+ <path fill="#55918d" opacity=".7" d="M55 160L138 115 177 112 234 87 272 98 344 117 379 122 408 112 433 114 502 93 526 100 563 89 602 69 621 74 640 60V160Z"/>
+ <g stroke="#345f5b" stroke-linecap="round" fill="none" stroke-width="1.6"><path d="M398 39q6-2 9 2 1-6 8-8m10-11q4 0 6 3 1-4 6-6m-71 33q5-2 7 1 1-5 7-6"/></g>
+ <g fill="#245b59">
+  <path d="M162 160Q255 126 302 138T409 137L461 120 502 122 538 113 569 111 614 85 640 91V160Z"/>
+  <use href="#copse" transform="translate(437 139) scale(.9)"/><use href="#copse" transform="translate(572 118) scale(1.4)"/><use href="#copse" transform="translate(605 104) scale(1.6)"/>
+  <g transform="translate(528 70)"><path d="M0-10Q3 4 31 7L37 4 33 10 24 14H-24L-33 10-37 4-31 7Q-3 4 0-10M-29 15H29V18H-29ZM-28 43H28V47H-28ZM-33 47H33V51H-33Z"/><path stroke="#245b59" stroke-width="4" d="M-22 17V45M-8 17V45M8 17V45M22 17V45"/><path stroke="#245b59" stroke-width="2" d="M-24 35H24M-25 38H25"/><path d="M20 20l5 2 5 12-6-2-2-7-4-1Z" fill="#bd4b30"/></g>
+ </g>
+ <g fill="#193f42"><path d="M329 160L413 144 447 148 477 142 528 144 640 111V160Z"/><use href="#copse" transform="translate(601 140) scale(1.4)"/><use href="#copse" transform="translate(560 152) scale(.9)"/></g>
+</svg>
+<div class="brand">
+<svg viewBox="0 0 64 70" aria-hidden="true"><path d="M32 3 60 14V34Q58 54 32 67 6 54 4 34V14Z" fill="#13565c"/><path d="M32 8 55 17V34Q54 51 32 61 10 51 9 34V17Z" stroke="#c2dfd3" stroke-width="1.5" fill="none"/><path d="M12 38 27 18 35 29 40 23 53 39 40 31 35 38 27 27Z" fill="white"/><path d="M17 42Q24 38 32 42T48 42M22 48Q25 46 32 49T42 49" fill="none" stroke="#f1ce8f" stroke-width="3"/></svg>
+<div><h1>兰亭村安全网</h1><div>山 地 安 全 信 息 服 务 平 台</div></div></div>
+</header>
+<nav aria-label="网站导航"><a href="#top">首页</a><a href="#news">公告栏</a><a href="#watch">巡查记录</a><button data-open="archive">旧站查询</button><a href="village.html?v=landslide">村官网</a></nav>
+<div class="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3Q12 1 13 3L23 21H1Z" fill="currentColor"/><path d="M12 8v6m0 2v2" stroke="white" stroke-width="2"/></svg><button data-open="closure"><b>封山通告</b>　后山发生山体滑坡，兰亭以北禁止通行。</button><span>›</span></div>
+<main>
+<section class="feature" aria-label="现场图集">
+<button class="shot" data-open="ribbon"><span class="photo"></span><span id="caption">兰亭北侧柱上的红布条</span></button>
+<div class="dots" aria-label="切换图片"><button aria-label="第 1 张" aria-pressed="true"></button><button aria-label="第 2 张"></button><button aria-label="第 3 张"></button></div>
+</section>
+<section id="news">
+<div class="heading"><h2>站内公告</h2><button class="find" data-open="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>站内搜索</button></div>
+<div id="articles"></div>
+</section>
+<section id="watch">
+<div class="heading"><h2>巡查记录</h2><span>1 月 4 日 · 夜班</span></div>
+<div class="timeline">
+<button data-open="fence"><time>02:40</time><span>北坡木栅</span><small>封条完好</small></button>
+<button data-open="light"><time>03:06</time><span>竹灯铺外</span><small>灯光异常</small></button>
+<button data-open="archive" class="odd"><time>03:—</time><span>旧候车亭</span><small>待复核　›</small></button>
+<button data-open="bag"><time>05:46</time><span>兰溪东岸</span><small>拾获物品</small></button>
+</div>
+</section>
+<section class="archive">
+<div class="heading"><h2>旧站资料室</h2><span id="progress"></span></div>
+<button class="ticket" data-open="archive"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12h15l4 5h17v24H6Z" fill="#8cbbb1" stroke="#26676b" stroke-width="2"/><path d="M11 6h23v23H11Z" stroke="#26676b" stroke-width="2" fill="#fdfaf0"/><path d="M16 12h13m-13 5h10" stroke="#26676b" stroke-width="2"/><path d="M3 22H40L43 41H6Z" stroke="#26676b" stroke-width="2" fill="#d0e5dd"/><path d="M16 31H30" stroke="#26676b" stroke-width="3"/></svg><span><b id="recordTitle">复核旧站报站记录</b><small id="recordDesc">编号 LT-0104 · 附件 3 份</small></span><i>›</i></button>
+<button class="line" data-open="guide">纸质存根查验办法<span>›</span></button>
+</section>
+</main>
+<footer>兰亭村安全服务站　·　值班信息公示<br><span>《兰亭村》解谜游戏　本站地点、事件和资料均属虚构</span></footer>
+</div>
+<dialog aria-labelledby="title"><div class="bar"><button id="back" aria-label="返回上一页">‹ 返回</button><strong id="title"></strong><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
+<script src="safety.js"></script>
+</body>
+</html>

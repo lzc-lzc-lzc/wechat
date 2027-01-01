@@ -49,6 +49,9 @@ section:not(#map) .photo{grid-area:1/1}#food .photo{grid-area:1/2}
 #map{text-align:center}#map p{max-width:620px;margin:1em auto}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+.closure{display:flex;align-items:flex-start;gap:12px;background:#f6ebda;color:#6d432e;padding:16px 5%;font-size:14px;line-height:1.8;border-block:1px solid #e4d6bd}
+.closure svg{flex:none;width:22px;margin-top:2px;color:var(--rust)}.closure b{color:#903d23;display:block;font-size:16px}
+.closure a,footer a{color:#9b4023;text-decoration:underline;text-underline-offset:4px;font-weight:600}
 </style>
 </head>
 <body>
@@ -56,6 +59,7 @@ section:not(#map) .photo{grid-area:1/1}#food .photo{grid-area:1/2}
 <main>
 <div class="hero photo" role="banner"><div><h1>兰亭村</h1><p>一溪穿村过，竹影满石桥</p></div></div>
 <nav aria-label="游览指南"><a href="#culture">特色文化</a><a href="#food">特色美食</a><a href="#stay">村里住宿</a><a href="#map">游览地图</a></nav>
+<aside class="closure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9" aria-hidden="true"><path d="M10 4Q12 1 14 4L23 20H1Z" stroke-linejoin="round"/><path d="M12 9v5m0 3v.3"/></svg><div><b>后山禁地 · 暂停通行</b>因山体滑坡，兰亭以北的后山禁地不可进入。详情请查看<a href="safety.html">兰亭村安全网</a>。</div></aside>
 <p class="intro">沿着临雾县北边的山路，拐过最后一道弯，就能看见兰溪上的石拱桥。这里是兰亭村。早起的人把竹篾泡进溪水，第一班车到站时，桥头的牛肉汤也开锅了。</p>
 <section id="culture"><div class="photo" role="img" aria-label="匠人在竹灯铺里用竹篾编灯笼"></div>
 <div><span class="eyebrow">特色文化</span><h2>一盏竹灯，照过新桥</h2>
@@ -107,7 +111,7 @@ section:not(#map) .photo{grid-area:1/1}#food .photo{grid-area:1/2}
 <p>在村口下车，过新桥后左转，沿溪边的石板路步行约十五分钟就到兰亭。游步道在亭前结束，请原路返回。回县城的末班车下午四点半从新桥头发车。</p>
 </section>
 </main>
-<footer>临雾县兰亭村 · 乡村旅游服务站<br>《兰亭村》游戏内虚构地点<small>禁区不可进入</small></footer>
+<footer>临雾县兰亭村 · 乡村旅游服务站<br>《兰亭村》游戏内虚构地点<small>禁区不可进入</small><a href="safety.html">查看后山封闭通告 · 兰亭村安全网</a></footer>
 <script>
 const links=[...document.querySelectorAll('nav a')];
 function track(){
