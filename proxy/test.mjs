@@ -15,6 +15,7 @@ try{
   called++;
   const body=JSON.parse(opts.body);
   assert.equal(url,'https://direct.beatapi.io/v1/chat/completions');
+  assert.equal(opts.redirect,'manual');
   assert.equal(opts.headers.Authorization,'Bearer mock');
   assert.equal(body.model,'test');
   assert.equal(body.messages[0].role,'system');
@@ -42,9 +43,15 @@ try{
  }
  assert.equal(called,37);
  globalThis.fetch=async()=>{throw new Error('sensitive upstream details')};
- assert.deepEqual(await (await call(q)).json(),{error:'unavailable'});
+ assert.deepEqual(await (await call(q)).json(),{error:'provider_connection'});
+ assert.deepEqual(await (await call(q,{BEATAPI_API_KEY:'测试'})).json(),{error:'invalid_secret_format'});
+ assert.deepEqual(await (await call(q,{PLAYER_LIMIT:{limit:async()=>{throw Error('test')}}})).json(),{error:'limit_service'});
  globalThis.fetch=async()=>Response.json({error:'secret'},{status:401});
- assert.deepEqual(await (await call(q)).json(),{error:'provider_access'});
+ assert.deepEqual(await (await call(q)).json(),{error:'provider_http_401'});
+ for(const [code,message,error] of [['invalid_api_key','secret','invalid_key'],['invalid_api_key','key quota','key_quota'],['forbidden','IP restricted','ip_restricted'],['forbidden','model is restricted','model_restricted']]){
+  globalThis.fetch=async()=>Response.json({error:{code,message}},{status:code==='forbidden'?403:401});
+  assert.deepEqual(await (await call(q)).json(),{error});
+ }
  globalThis.fetch=async()=>Response.json({error:'secret'},{status:429});
  assert.equal((await call(q)).status,429);
  console.log('All roles, clue, validation, CORS, rate limit and upstream error checks passed.');

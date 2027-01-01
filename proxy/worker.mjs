@@ -46,6 +46,8 @@ export default {
     if (!env.BEATAPI_API_KEY?.trim()) return send(503,{error:'missing_secret'});
     if (!env.BEATAPI_MODEL?.trim()) return send(503,{error:'missing_model'});
     if (!env.PLAYER_LIMIT || !env.GAME_LIMIT) return send(503,{error:'missing_limits'});
+    const token = env.BEATAPI_API_KEY.trim().replace(/^Bearer\s+/i,'').trim();
+    if (!/^[\x21-\x7e]+$/.test(token)) return send(503,{error:'invalid_secret_format'});
     const person = id.slice(3);
     const player = id.startsWith('wx:') ? '微信里找你的陈诺' : '用陈实账号发私信的网友';
     const prompt = [
@@ -58,21 +60,43 @@ export default {
     const messages=[{role:'system',content:prompt}];
     for (const [q,a] of history) messages.push({role:'user',content:q},{role:'assistant',content:a});
     messages.push({role:'user',content:text});
+    let stage='limit_service';
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),22000);
     try {
       const ip=request.headers.get('CF-Connecting-IP')||'unknown';
       if (!(await env.PLAYER_LIMIT.limit({key:ip})).success || !(await env.GAME_LIMIT.limit({key:'all'})).success) return fail(429);
+      stage='provider_connection';
       const response = await fetch(service,{
-        method:'POST',redirect:'error',signal:AbortSignal.timeout(22000),
-        headers:{'Content-Type':'application/json',Authorization:'Bearer '+env.BEATAPI_API_KEY},
+        method:'POST',redirect:'manual',signal:controller.signal,
+        headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
         body:JSON.stringify({model:env.BEATAPI_MODEL,messages,max_tokens:420,stream:false})
       });
-      if(response.status===401 || response.status===403) return send(502,{error:'provider_access'});
-      if(!response.ok) return fail(response.status===429?429:502);
+      if(response.status>=300 && response.status<400) return send(502,{error:'provider_redirect'});
+      if(response.status===401 || response.status===403){
+        // Only expose known classifications. Never forward provider messages or identifiers.
+        const detail=(await response.json().catch(()=>null))?.error;
+        const msg=typeof detail?.message==='string'?detail.message:'';
+        let error='provider_http_'+response.status;
+        if(detail?.code==='invalid_api_key'){
+          error=/quota/i.test(msg)?'key_quota':/expired/i.test(msg)?'key_expired':/disabled/i.test(msg)?'key_disabled':'invalid_key';
+        }else if(detail?.code==='missing_api_key') error='missing_key';
+        else if(detail?.code==='forbidden'){
+          error=/\bIP\b/i.test(msg)?'ip_restricted':/model|group/i.test(msg)?'model_restricted':'forbidden';
+        }
+        return send(502,{error});
+      }
+      if(response.status===429) return fail(429);
+      if(!response.ok) return send(502,{error:'provider_http_'+response.status});
+      stage='provider_format';
       const answer=(await response.json())?.choices?.[0]?.message?.content;
-      if(typeof answer!=='string') return fail(502);
+      if(typeof answer!=='string') return send(502,{error:'provider_format'});
       const reply=answer.replace(/<think>[\s\S]*?<\/think>/gi,'').trim().slice(0,400);
-      if(!reply || /https?:\/\/|www\.|<think>|safety\.html/i.test(reply)) return fail(502);
+      if(!reply) return send(502,{error:'empty_reply'});
+      if(/https?:\/\/|www\.|<think>|safety\.html/i.test(reply)) return fail(502);
       return send(200,{reply});
-    } catch { return fail(503); }
+    } catch {
+      return send(503,{error:controller.signal.aborted?'provider_timeout':stage});
+    } finally { clearTimeout(timeout); }
   }
 };
