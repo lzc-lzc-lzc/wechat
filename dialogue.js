@@ -61,6 +61,10 @@ const talk=(()=>{
    for(const row of threads.get(id)||[]){
     bubble(row.text,true);
     if(row.reply)bubble(row.reply,false,row.clue);
+    if(row.local&&endpoint){
+     const label=document.createElement('div');
+     label.className='talkLocal';label.textContent='预设回复';extra.append(label);
+    }
     if(row.error){
      const note=document.createElement('div');note.className='talkError';note.textContent=row.error;
      const retry=document.createElement('button');retry.textContent='重发';retry.type='button';
@@ -68,7 +72,8 @@ const talk=(()=>{
      note.append(retry);extra.append(note);
     }
    }
-   status.textContent=busy.has(id)?'对方正在输入…':hint;
+   const fallback=endpoint&&threads.get(id)?.at(-1)?.local;
+   status.textContent=busy.has(id)?'对方正在输入…':fallback?'实时服务暂不可用 · 下条消息将重试 BeatAPI':hint;
    input.oninput();scroller.scrollTop=scroller.scrollHeight;
   }
   box.addEventListener('refresh',draw);
@@ -102,7 +107,12 @@ const talk=(()=>{
       else throw Error();
      }finally{clearTimeout(timer)}
     }
-   }catch{row.error ||= '暂时无法连接，请稍后再试。'}
+   }catch{
+    if(!row.error){
+     row.local=true;
+     row.reply=scripted(id,text,rows.length-1);
+    }
+   }
    finally{
     busy.delete(id);store(id,rows);
     const current=root.querySelector('.talkBox');

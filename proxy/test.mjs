@@ -24,7 +24,11 @@ try{
  };
  assert.equal((await call(q,{},'https://example.com')).status,403);
  assert.equal((await call(q,{},origin,'OPTIONS')).status,204);
- assert.equal((await call(q,{BEATAPI_API_KEY:''})).status,503);
+ for(const [overrides,error] of [[{BEATAPI_API_KEY:''},'missing_secret'],[{BEATAPI_MODEL:''},'missing_model'],[{GAME_LIMIT:null},'missing_limits']]){
+  const result=await call(q,overrides);
+  assert.equal(result.status,503);
+  assert.deepEqual(await result.json(),{error});
+ }
  assert.equal((await call({...q,id:'wx:陈实'})).status,400);
  assert.equal((await call({...q,id:'__proto__'})).status,400);
  assert.equal((await call({...q,text:'a'.repeat(401)})).status,400);
@@ -39,6 +43,8 @@ try{
  assert.equal(called,37);
  globalThis.fetch=async()=>{throw new Error('sensitive upstream details')};
  assert.deepEqual(await (await call(q)).json(),{error:'unavailable'});
+ globalThis.fetch=async()=>Response.json({error:'secret'},{status:401});
+ assert.deepEqual(await (await call(q)).json(),{error:'provider_access'});
  globalThis.fetch=async()=>Response.json({error:'secret'},{status:429});
  assert.equal((await call(q)).status,429);
  console.log('All roles, clue, validation, CORS, rate limit and upstream error checks passed.');

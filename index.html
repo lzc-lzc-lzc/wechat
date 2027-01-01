@@ -591,6 +591,8 @@ img.wxPhoto{background:none;object-fit:cover}
 .huThread small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .liveLines .huBubble>span:last-child{overflow-wrap:anywhere}
 .liveLines a{display:block;color:#36659a;user-select:text;-webkit-user-select:text}
+.talkLocal{font-size:.74em;line-height:1.6;color:#958488;margin:0 0 .65em 4.5em}
+#chatPage .talkLocal{color:#aaa}
 .talkError{font-size:.77em;color:#c96757;text-align:right;margin-right:3em}
 .talkError button{padding:.65em;text-decoration:underline}
 </style>
@@ -908,8 +910,8 @@ img.wxPhoto{background:none;object-fit:cover}
 </dialog>
 </div>
 </main>
-<script src="chat-config.js"></script>
-<script src="dialogue.js"></script>
+<script src="chat-config.js?v=worker1"></script>
+<script src="dialogue.js?v=worker1"></script>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);

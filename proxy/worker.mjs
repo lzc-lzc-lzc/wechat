@@ -43,7 +43,9 @@ export default {
         || !Array.isArray(history) || history.length > 5
         || !history.every(h=>Array.isArray(h) && h.length===2 && h.every(allowedText))) return fail(400);
     if (id === 'hu:神秘小驴友' && safety(text)) return send(200,{clue:'safety'});
-    if (!env.BEATAPI_API_KEY || !env.BEATAPI_MODEL || !env.PLAYER_LIMIT || !env.GAME_LIMIT) return fail(503);
+    if (!env.BEATAPI_API_KEY?.trim()) return send(503,{error:'missing_secret'});
+    if (!env.BEATAPI_MODEL?.trim()) return send(503,{error:'missing_model'});
+    if (!env.PLAYER_LIMIT || !env.GAME_LIMIT) return send(503,{error:'missing_limits'});
     const person = id.slice(3);
     const player = id.startsWith('wx:') ? '微信里找你的陈诺' : '用陈实账号发私信的网友';
     const prompt = [
@@ -64,6 +66,7 @@ export default {
         headers:{'Content-Type':'application/json',Authorization:'Bearer '+env.BEATAPI_API_KEY},
         body:JSON.stringify({model:env.BEATAPI_MODEL,messages,max_tokens:420,stream:false})
       });
+      if(response.status===401 || response.status===403) return send(502,{error:'provider_access'});
       if(!response.ok) return fail(response.status===429?429:502);
       const answer=(await response.json())?.choices?.[0]?.message?.content;
       if(typeof answer!=='string') return fail(502);
